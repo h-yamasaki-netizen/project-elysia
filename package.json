@@ -1,6 +1,6 @@
 {
   "name": "project-elysia",
-  "version": "0.2.0",
+  "version": "0.4.0",
   "description": "",
   "directories": {
     "doc": "docs"
@@ -10,6 +10,7 @@
     "dev": "vite",
     "build": "tsc && vite build",
     "smoke": "node smoke.mjs",
+    "quality": "node tools/quality.mjs docs/quality/current --full && node tools/studio-test.mjs",
     "capture": "node capture.mjs"
   },
   "keywords": [],

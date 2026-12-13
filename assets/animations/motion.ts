@@ -1,5 +1,6 @@
+import { stride, firstCut, evade, strides } from "./steps";
 import * as T from "three";
-import { pi } from "../../src/render";
+import { pi } from "../../src/actorContext";
 import { abilities } from "../../src/combat";
 type Pose = Record<string, number[]>;
 const { sin, cos, max, abs } = Math;
@@ -21,10 +22,12 @@ function pose(mode: string, t: number): Pose {
   const slash = attack ? sin(pi * t) : 0,
     spin = k === 3 || combo === 5 || k === 5;
   const side = combo % 2 ? 1 : -1;
-  const beat = abilities[k].beats.reduce(
-    (a, b) => a + Math.exp(-((t - b) ** 2) / 0.004),
-    0,
-  );
+  const beat = !attack
+    ? 0
+    : abilities[k].beats.reduce(
+        (a, b) => a + Math.exp(-((t - b) ** 2) / 0.004),
+        0,
+      );
   const twist = attack
     ? side * (0.75 * sin(t * 2 * pi) - 0.34 * beat)
     : wave * pace * 0.24;
@@ -118,6 +121,24 @@ function pose(mode: string, t: number): Pose {
         p[h + digit + j] = [0, 0, -s * angle];
     p[h + "ThumbProximal"] = [0, s * 0.55, -s * 0.52];
   }
+  if (moving) stride(p, gait, t);
+  if (mode === "strike01") firstCut(p, t);
+  if (mode === "dodge") evade(p, t);
+  if (mode === "idle") {
+    p.offset = [0.012 + 0.009 * wave, -0.006 + 0.0035 * wave, 0];
+    p.hips = [0, 0.042, 0.007 * wave];
+    p.spine = [0.023, -0.056, 0.017];
+    p.head = [
+      -0.012 + 0.02 * wave,
+      0.023 * step,
+      0.022 * sin(2 * pi * t + 0.8),
+    ];
+    p.leftUpperLeg = [0.035, 0, 0.057];
+    p.rightUpperLeg = [-0.156, 0.06, -0.097];
+    p.rightLowerLeg = [0.142, 0, 0];
+    p.rightFoot = [0.014, -0.071, 0.097];
+    p.leftFoot = [-0.035, 0.056, -0.057];
+  }
   return p;
 }
 export function choreography(scene: T.Group, bone: (n: string) => T.Object3D) {
@@ -125,8 +146,11 @@ export function choreography(scene: T.Group, bone: (n: string) => T.Object3D) {
     clips = new Map<string, T.AnimationAction>();
   const rest = bone("hips").position.clone();
   function make(name: string) {
-    const frames = Array.from({ length: 41 }, (_, i) => pose(name, i / 40)),
-      times = frames.map((_, i) => i / 40);
+    const steps = name === "strike01" ? 100 : 60;
+    const frames = Array.from({ length: steps + 1 }, (_, i) =>
+        pose(name, i / steps),
+      ),
+      times = frames.map((_, i) => i / steps);
     const tracks: T.KeyframeTrack[] = [];
     for (const n of Object.keys(frames[0])) {
       if (n === "offset") {
@@ -199,6 +223,7 @@ export function choreography(scene: T.Group, bone: (n: string) => T.Object3D) {
     k: number,
     combo: number,
     land: number,
+    sample?: number,
   ) => {
     const mode = dead
       ? "death"
@@ -220,6 +245,10 @@ export function choreography(scene: T.Group, bone: (n: string) => T.Object3D) {
                       ? "walk"
                       : "idle";
     const next = clips.get(mode)!;
+    if (sample !== undefined && active !== next) {
+      mixer.stopAllAction();
+      active = undefined;
+    }
     if (next !== active) {
       age = 0;
       next.reset().play();
@@ -228,7 +257,7 @@ export function choreography(scene: T.Group, bone: (n: string) => T.Object3D) {
     }
     age += dt;
     phase =
-      (phase + (dt * speed) / (speed < 3 ? 1.7 : speed < 6 ? 3.35 : 4.2)) % 1;
+      (phase + (dt * speed) / strides[speed <= 3 ? 0 : speed <= 6 ? 1 : 2]) % 1;
     next.paused = true;
     next.time = dead
       ? Math.min(0.999, age / 0.82)
@@ -244,6 +273,7 @@ export function choreography(scene: T.Group, bone: (n: string) => T.Object3D) {
                 : mode === "idle"
                   ? (age / 3.6) % 1
                   : phase);
+    if (sample !== undefined) next.time = sample;
     mixer.update(dt);
   };
 }

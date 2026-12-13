@@ -23,7 +23,7 @@ import { portrait } from "./hero";
 import { Howler } from "howler";
 import "./style.css";
 if (import.meta.env.DEV) Object.assign(window, { rendering });
-const face = portrait(player.root, renderer);
+const face = portrait(player.root, renderer, rendering.scene);
 resize();
 const paths = [
   "M7 10L41 44M41 10L7 44",

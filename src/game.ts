@@ -16,7 +16,7 @@ import {
   number,
   effects,
 } from "../assets/vfx/effects";
-export const player = hero(),
+export const player = hero(scene),
   p = player.root.position,
   c = new Combat(),
   foes = [
