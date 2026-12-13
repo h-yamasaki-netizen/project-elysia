@@ -51,6 +51,7 @@ try {
       await page.locator(".help").waitFor();
       await page.getByLabel("閉じる").tap();
       await page.locator(".help").waitFor({ state: "hidden" });
+      assert.equal(await page.locator(".skill.dim").count(), 0);
       await page.getByLabel("攻撃", { exact: true }).tap();
     }
     await page.screenshot({

@@ -1,3 +1,4 @@
+import { frameSeconds } from "./src/timestep.ts";
 import { Combat } from "./src/combat.ts";
 import assert from "node:assert/strict";
 const c = new Combat();
@@ -16,4 +17,11 @@ c.tick(0.6, () => {});
 assert.ok(c.damage(1200));
 assert.equal(c.hp, 0);
 assert.equal(c.start(0), false);
+const cold = new Combat();
+cold.tick(frameSeconds(5100, 1100), () => assert.fail("unexpected hit"));
+assert.deepEqual(cold.cd, [0, 0, 0, 0, 0, 0]);
+assert.equal(cold.dodge, 0);
+assert.ok(cold.start(0));
+assert.equal(frameSeconds(5100, 5116), 0.016);
+assert.equal(frameSeconds(5100, 15100), 0.067);
 console.log("combat ok");

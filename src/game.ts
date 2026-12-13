@@ -1,3 +1,4 @@
+import { frameSeconds } from "./timestep";
 import * as T from "three";
 import R from "@dimforge/rapier3d-compat";
 import { V, scene, camera, quality, time, sun, render, canvas } from "./render";
@@ -395,8 +396,8 @@ export function loop(update: () => void) {
   let last = performance.now(),
     ui = 0;
   function frame(now: number) {
-    const dt = Math.min(0.067, (now - last) / 1000);
-    last = now;
+    const dt = frameSeconds(last, now);
+    last = Math.max(last, now);
     if (!state.menu) {
       const n = Math.max(1, Math.ceil(dt * 60));
       for (let i = 0; i < n; i++) step(dt / n);

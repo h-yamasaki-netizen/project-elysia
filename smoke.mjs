@@ -14,6 +14,7 @@ try {
   page.on("pageerror", (e) => errors.push(e.message));
   await page.goto("http://127.0.0.1:4173/");
   await page.waitForSelector(".map");
+  assert.equal(await page.locator(".skill.dim").count(), 0);
   await page.getByLabel("操作方法").tap();
   await page.locator(".help").waitFor();
   await page.getByLabel("閉じる").tap();
