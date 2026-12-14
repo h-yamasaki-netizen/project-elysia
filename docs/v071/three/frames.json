@@ -1,0 +1,2833 @@
+[
+  {
+    "file": "Before-left15-guard.png",
+    "params": {
+      "version": "Before",
+      "view": "left",
+      "angle": 15,
+      "mode": "color",
+      "pose": "guard",
+      "phase": 0,
+      "hair": true,
+      "swords": true,
+      "legacyLow": false,
+      "expression": "Neutral"
+    },
+    "stats": {
+      "frame": 1,
+      "calls": 3,
+      "triangles": 8004,
+      "points": 0,
+      "lines": 0
+    }
+  },
+  {
+    "file": "Before-right15-guard.png",
+    "params": {
+      "version": "Before",
+      "view": "right",
+      "angle": 15,
+      "mode": "color",
+      "pose": "guard",
+      "phase": 0,
+      "hair": true,
+      "swords": true,
+      "legacyLow": false,
+      "expression": "Neutral"
+    },
+    "stats": {
+      "frame": 2,
+      "calls": 3,
+      "triangles": 8004,
+      "points": 0,
+      "lines": 0
+    }
+  },
+  {
+    "file": "Before-body0.png",
+    "params": {
+      "version": "Before",
+      "view": "body",
+      "angle": 0,
+      "mode": "color",
+      "pose": "T",
+      "phase": 0,
+      "hair": true,
+      "swords": false,
+      "expression": "Neutral"
+    },
+    "stats": {
+      "frame": 3,
+      "calls": 52,
+      "triangles": 300576,
+      "points": 0,
+      "lines": 0
+    }
+  },
+  {
+    "file": "Before-body30.png",
+    "params": {
+      "version": "Before",
+      "view": "body",
+      "angle": 30,
+      "mode": "color",
+      "pose": "T",
+      "phase": 0,
+      "hair": true,
+      "swords": false,
+      "expression": "Neutral"
+    },
+    "stats": {
+      "frame": 4,
+      "calls": 52,
+      "triangles": 300576,
+      "points": 0,
+      "lines": 0
+    }
+  },
+  {
+    "file": "Before-body45.png",
+    "params": {
+      "version": "Before",
+      "view": "body",
+      "angle": 45,
+      "mode": "color",
+      "pose": "T",
+      "phase": 0,
+      "hair": true,
+      "swords": false,
+      "expression": "Neutral"
+    },
+    "stats": {
+      "frame": 5,
+      "calls": 52,
+      "triangles": 300576,
+      "points": 0,
+      "lines": 0
+    }
+  },
+  {
+    "file": "Before-body90.png",
+    "params": {
+      "version": "Before",
+      "view": "body",
+      "angle": 90,
+      "mode": "color",
+      "pose": "T",
+      "phase": 0,
+      "hair": true,
+      "swords": false,
+      "expression": "Neutral"
+    },
+    "stats": {
+      "frame": 6,
+      "calls": 52,
+      "triangles": 300576,
+      "points": 0,
+      "lines": 0
+    }
+  },
+  {
+    "file": "Before-body180.png",
+    "params": {
+      "version": "Before",
+      "view": "body",
+      "angle": 180,
+      "mode": "color",
+      "pose": "T",
+      "phase": 0,
+      "hair": true,
+      "swords": false,
+      "expression": "Neutral"
+    },
+    "stats": {
+      "frame": 7,
+      "calls": 52,
+      "triangles": 300576,
+      "points": 0,
+      "lines": 0
+    }
+  },
+  {
+    "file": "Before-face0.png",
+    "params": {
+      "version": "Before",
+      "view": "face",
+      "angle": 0,
+      "mode": "color",
+      "pose": "T",
+      "phase": 0,
+      "hair": true,
+      "swords": false,
+      "expression": "Neutral"
+    },
+    "stats": {
+      "frame": 8,
+      "calls": 52,
+      "triangles": 300576,
+      "points": 0,
+      "lines": 0
+    }
+  },
+  {
+    "file": "Before-face90.png",
+    "params": {
+      "version": "Before",
+      "view": "face",
+      "angle": 90,
+      "mode": "color",
+      "pose": "T",
+      "phase": 0,
+      "hair": true,
+      "swords": false,
+      "expression": "Neutral"
+    },
+    "stats": {
+      "frame": 9,
+      "calls": 52,
+      "triangles": 300576,
+      "points": 0,
+      "lines": 0
+    }
+  },
+  {
+    "file": "Before-hair0.png",
+    "params": {
+      "version": "Before",
+      "view": "hair",
+      "angle": 0,
+      "mode": "color",
+      "pose": "T",
+      "phase": 0,
+      "hair": true,
+      "swords": false,
+      "expression": "Neutral"
+    },
+    "stats": {
+      "frame": 10,
+      "calls": 52,
+      "triangles": 300576,
+      "points": 0,
+      "lines": 0
+    }
+  },
+  {
+    "file": "Before-hair45.png",
+    "params": {
+      "version": "Before",
+      "view": "hair",
+      "angle": 45,
+      "mode": "color",
+      "pose": "T",
+      "phase": 0,
+      "hair": true,
+      "swords": false,
+      "expression": "Neutral"
+    },
+    "stats": {
+      "frame": 11,
+      "calls": 52,
+      "triangles": 300576,
+      "points": 0,
+      "lines": 0
+    }
+  },
+  {
+    "file": "Before-hair90.png",
+    "params": {
+      "version": "Before",
+      "view": "hair",
+      "angle": 90,
+      "mode": "color",
+      "pose": "T",
+      "phase": 0,
+      "hair": true,
+      "swords": false,
+      "expression": "Neutral"
+    },
+    "stats": {
+      "frame": 12,
+      "calls": 52,
+      "triangles": 300576,
+      "points": 0,
+      "lines": 0
+    }
+  },
+  {
+    "file": "Before-hair180.png",
+    "params": {
+      "version": "Before",
+      "view": "hair",
+      "angle": 180,
+      "mode": "color",
+      "pose": "T",
+      "phase": 0,
+      "hair": true,
+      "swords": false,
+      "expression": "Neutral"
+    },
+    "stats": {
+      "frame": 13,
+      "calls": 52,
+      "triangles": 300576,
+      "points": 0,
+      "lines": 0
+    }
+  },
+  {
+    "file": "Before-mount0.png",
+    "params": {
+      "version": "Before",
+      "view": "mount",
+      "angle": 0,
+      "mode": "color",
+      "pose": "T",
+      "phase": 0,
+      "hair": true,
+      "swords": false,
+      "expression": "Neutral"
+    },
+    "stats": {
+      "frame": 14,
+      "calls": 52,
+      "triangles": 300576,
+      "points": 0,
+      "lines": 0
+    }
+  },
+  {
+    "file": "Before-mount45.png",
+    "params": {
+      "version": "Before",
+      "view": "mount",
+      "angle": 45,
+      "mode": "color",
+      "pose": "T",
+      "phase": 0,
+      "hair": true,
+      "swords": false,
+      "expression": "Neutral"
+    },
+    "stats": {
+      "frame": 15,
+      "calls": 52,
+      "triangles": 300576,
+      "points": 0,
+      "lines": 0
+    }
+  },
+  {
+    "file": "Before-mount90.png",
+    "params": {
+      "version": "Before",
+      "view": "mount",
+      "angle": 90,
+      "mode": "color",
+      "pose": "T",
+      "phase": 0,
+      "hair": true,
+      "swords": false,
+      "expression": "Neutral"
+    },
+    "stats": {
+      "frame": 16,
+      "calls": 52,
+      "triangles": 300576,
+      "points": 0,
+      "lines": 0
+    }
+  },
+  {
+    "file": "Before-neck0.png",
+    "params": {
+      "version": "Before",
+      "view": "neck",
+      "angle": 0,
+      "mode": "color",
+      "pose": "T",
+      "phase": 0,
+      "hair": true,
+      "swords": false,
+      "expression": "Neutral"
+    },
+    "stats": {
+      "frame": 17,
+      "calls": 52,
+      "triangles": 300576,
+      "points": 0,
+      "lines": 0
+    }
+  },
+  {
+    "file": "Before-neck90.png",
+    "params": {
+      "version": "Before",
+      "view": "neck",
+      "angle": 90,
+      "mode": "color",
+      "pose": "T",
+      "phase": 0,
+      "hair": true,
+      "swords": false,
+      "expression": "Neutral"
+    },
+    "stats": {
+      "frame": 18,
+      "calls": 52,
+      "triangles": 300576,
+      "points": 0,
+      "lines": 0
+    }
+  },
+  {
+    "file": "Before-arm0.png",
+    "params": {
+      "version": "Before",
+      "view": "arm",
+      "angle": 0,
+      "mode": "color",
+      "pose": "T",
+      "phase": 0,
+      "hair": true,
+      "swords": false,
+      "expression": "Neutral"
+    },
+    "stats": {
+      "frame": 19,
+      "calls": 50,
+      "triangles": 296932,
+      "points": 0,
+      "lines": 0
+    }
+  },
+  {
+    "file": "Before-hang0-stand.png",
+    "params": {
+      "version": "Before",
+      "view": "hang",
+      "angle": 0,
+      "mode": "color",
+      "pose": "stand",
+      "phase": 0,
+      "hair": true,
+      "swords": false,
+      "legacyLow": false,
+      "expression": "Neutral"
+    },
+    "stats": {
+      "frame": 20,
+      "calls": 50,
+      "triangles": 296932,
+      "points": 0,
+      "lines": 0
+    }
+  },
+  {
+    "file": "Before-body0-stand.png",
+    "params": {
+      "version": "Before",
+      "view": "body",
+      "angle": 0,
+      "mode": "color",
+      "pose": "stand",
+      "phase": 0,
+      "hair": true,
+      "swords": false,
+      "legacyLow": false,
+      "expression": "Neutral"
+    },
+    "stats": {
+      "frame": 21,
+      "calls": 52,
+      "triangles": 300576,
+      "points": 0,
+      "lines": 0
+    }
+  },
+  {
+    "file": "Before-body0-paired.png",
+    "params": {
+      "version": "Before",
+      "view": "body",
+      "angle": 0,
+      "mode": "color",
+      "pose": "T",
+      "phase": 0,
+      "hair": true,
+      "swords": true,
+      "legacyLow": false,
+      "expression": "Neutral"
+    },
+    "stats": {
+      "frame": 22,
+      "calls": 53,
+      "triangles": 311008,
+      "points": 0,
+      "lines": 0
+    }
+  },
+  {
+    "file": "Before-action30-guard.png",
+    "params": {
+      "version": "Before",
+      "view": "action",
+      "angle": 30,
+      "mode": "color",
+      "pose": "guard",
+      "phase": 0,
+      "hair": true,
+      "swords": true,
+      "legacyLow": false,
+      "expression": "Neutral"
+    },
+    "stats": {
+      "frame": 23,
+      "calls": 53,
+      "triangles": 311008,
+      "points": 0,
+      "lines": 0
+    }
+  },
+  {
+    "file": "Before-right0-guard.png",
+    "params": {
+      "version": "Before",
+      "view": "right",
+      "angle": 0,
+      "mode": "color",
+      "pose": "guard",
+      "phase": 0,
+      "hair": true,
+      "swords": true,
+      "legacyLow": false,
+      "expression": "Neutral"
+    },
+    "stats": {
+      "frame": 24,
+      "calls": 3,
+      "triangles": 8004,
+      "points": 0,
+      "lines": 0
+    }
+  },
+  {
+    "file": "Before-right45-guard.png",
+    "params": {
+      "version": "Before",
+      "view": "right",
+      "angle": 45,
+      "mode": "color",
+      "pose": "guard",
+      "phase": 0,
+      "hair": true,
+      "swords": true,
+      "legacyLow": false,
+      "expression": "Neutral"
+    },
+    "stats": {
+      "frame": 25,
+      "calls": 3,
+      "triangles": 8004,
+      "points": 0,
+      "lines": 0
+    }
+  },
+  {
+    "file": "Before-right90-guard.png",
+    "params": {
+      "version": "Before",
+      "view": "right",
+      "angle": 90,
+      "mode": "color",
+      "pose": "guard",
+      "phase": 0,
+      "hair": true,
+      "swords": true,
+      "legacyLow": false,
+      "expression": "Neutral"
+    },
+    "stats": {
+      "frame": 26,
+      "calls": 3,
+      "triangles": 8004,
+      "points": 0,
+      "lines": 0
+    }
+  },
+  {
+    "file": "Before-left0-guard.png",
+    "params": {
+      "version": "Before",
+      "view": "left",
+      "angle": 0,
+      "mode": "color",
+      "pose": "guard",
+      "phase": 0,
+      "hair": true,
+      "swords": true,
+      "legacyLow": false,
+      "expression": "Neutral"
+    },
+    "stats": {
+      "frame": 27,
+      "calls": 3,
+      "triangles": 8004,
+      "points": 0,
+      "lines": 0
+    }
+  },
+  {
+    "file": "Before-left45-guard.png",
+    "params": {
+      "version": "Before",
+      "view": "left",
+      "angle": 45,
+      "mode": "color",
+      "pose": "guard",
+      "phase": 0,
+      "hair": true,
+      "swords": true,
+      "legacyLow": false,
+      "expression": "Neutral"
+    },
+    "stats": {
+      "frame": 28,
+      "calls": 3,
+      "triangles": 8004,
+      "points": 0,
+      "lines": 0
+    }
+  },
+  {
+    "file": "Before-left90-guard.png",
+    "params": {
+      "version": "Before",
+      "view": "left",
+      "angle": 90,
+      "mode": "color",
+      "pose": "guard",
+      "phase": 0,
+      "hair": true,
+      "swords": true,
+      "legacyLow": false,
+      "expression": "Neutral"
+    },
+    "stats": {
+      "frame": 29,
+      "calls": 3,
+      "triangles": 8004,
+      "points": 0,
+      "lines": 0
+    }
+  },
+  {
+    "file": "Game-left15-guard.png",
+    "params": {
+      "version": "Game",
+      "view": "left",
+      "angle": 15,
+      "mode": "color",
+      "pose": "guard",
+      "phase": 0,
+      "hair": true,
+      "swords": true,
+      "legacyLow": false,
+      "expression": "Neutral"
+    },
+    "stats": {
+      "frame": 1,
+      "calls": 2,
+      "triangles": 3042,
+      "points": 0,
+      "lines": 0
+    }
+  },
+  {
+    "file": "Game-right15-guard.png",
+    "params": {
+      "version": "Game",
+      "view": "right",
+      "angle": 15,
+      "mode": "color",
+      "pose": "guard",
+      "phase": 0,
+      "hair": true,
+      "swords": true,
+      "legacyLow": false,
+      "expression": "Neutral"
+    },
+    "stats": {
+      "frame": 2,
+      "calls": 2,
+      "triangles": 3042,
+      "points": 0,
+      "lines": 0
+    }
+  },
+  {
+    "file": "Game-body0.png",
+    "params": {
+      "version": "Game",
+      "view": "body",
+      "angle": 0,
+      "mode": "color",
+      "pose": "T",
+      "phase": 0,
+      "hair": true,
+      "swords": false,
+      "expression": "Neutral"
+    },
+    "stats": {
+      "frame": 3,
+      "calls": 10,
+      "triangles": 130554,
+      "points": 0,
+      "lines": 0
+    }
+  },
+  {
+    "file": "Game-body30.png",
+    "params": {
+      "version": "Game",
+      "view": "body",
+      "angle": 30,
+      "mode": "color",
+      "pose": "T",
+      "phase": 0,
+      "hair": true,
+      "swords": false,
+      "expression": "Neutral"
+    },
+    "stats": {
+      "frame": 4,
+      "calls": 10,
+      "triangles": 130554,
+      "points": 0,
+      "lines": 0
+    }
+  },
+  {
+    "file": "Game-body45.png",
+    "params": {
+      "version": "Game",
+      "view": "body",
+      "angle": 45,
+      "mode": "color",
+      "pose": "T",
+      "phase": 0,
+      "hair": true,
+      "swords": false,
+      "expression": "Neutral"
+    },
+    "stats": {
+      "frame": 5,
+      "calls": 10,
+      "triangles": 130554,
+      "points": 0,
+      "lines": 0
+    }
+  },
+  {
+    "file": "Game-body90.png",
+    "params": {
+      "version": "Game",
+      "view": "body",
+      "angle": 90,
+      "mode": "color",
+      "pose": "T",
+      "phase": 0,
+      "hair": true,
+      "swords": false,
+      "expression": "Neutral"
+    },
+    "stats": {
+      "frame": 6,
+      "calls": 10,
+      "triangles": 130554,
+      "points": 0,
+      "lines": 0
+    }
+  },
+  {
+    "file": "Game-body180.png",
+    "params": {
+      "version": "Game",
+      "view": "body",
+      "angle": 180,
+      "mode": "color",
+      "pose": "T",
+      "phase": 0,
+      "hair": true,
+      "swords": false,
+      "expression": "Neutral"
+    },
+    "stats": {
+      "frame": 7,
+      "calls": 10,
+      "triangles": 130554,
+      "points": 0,
+      "lines": 0
+    }
+  },
+  {
+    "file": "Game-face0.png",
+    "params": {
+      "version": "Game",
+      "view": "face",
+      "angle": 0,
+      "mode": "color",
+      "pose": "T",
+      "phase": 0,
+      "hair": true,
+      "swords": false,
+      "expression": "Neutral"
+    },
+    "stats": {
+      "frame": 8,
+      "calls": 10,
+      "triangles": 130554,
+      "points": 0,
+      "lines": 0
+    }
+  },
+  {
+    "file": "Game-face90.png",
+    "params": {
+      "version": "Game",
+      "view": "face",
+      "angle": 90,
+      "mode": "color",
+      "pose": "T",
+      "phase": 0,
+      "hair": true,
+      "swords": false,
+      "expression": "Neutral"
+    },
+    "stats": {
+      "frame": 9,
+      "calls": 10,
+      "triangles": 130554,
+      "points": 0,
+      "lines": 0
+    }
+  },
+  {
+    "file": "Game-hair0.png",
+    "params": {
+      "version": "Game",
+      "view": "hair",
+      "angle": 0,
+      "mode": "color",
+      "pose": "T",
+      "phase": 0,
+      "hair": true,
+      "swords": false,
+      "expression": "Neutral"
+    },
+    "stats": {
+      "frame": 10,
+      "calls": 10,
+      "triangles": 130554,
+      "points": 0,
+      "lines": 0
+    }
+  },
+  {
+    "file": "Game-hair45.png",
+    "params": {
+      "version": "Game",
+      "view": "hair",
+      "angle": 45,
+      "mode": "color",
+      "pose": "T",
+      "phase": 0,
+      "hair": true,
+      "swords": false,
+      "expression": "Neutral"
+    },
+    "stats": {
+      "frame": 11,
+      "calls": 10,
+      "triangles": 130554,
+      "points": 0,
+      "lines": 0
+    }
+  },
+  {
+    "file": "Game-hair90.png",
+    "params": {
+      "version": "Game",
+      "view": "hair",
+      "angle": 90,
+      "mode": "color",
+      "pose": "T",
+      "phase": 0,
+      "hair": true,
+      "swords": false,
+      "expression": "Neutral"
+    },
+    "stats": {
+      "frame": 12,
+      "calls": 10,
+      "triangles": 130554,
+      "points": 0,
+      "lines": 0
+    }
+  },
+  {
+    "file": "Game-hair180.png",
+    "params": {
+      "version": "Game",
+      "view": "hair",
+      "angle": 180,
+      "mode": "color",
+      "pose": "T",
+      "phase": 0,
+      "hair": true,
+      "swords": false,
+      "expression": "Neutral"
+    },
+    "stats": {
+      "frame": 13,
+      "calls": 10,
+      "triangles": 130554,
+      "points": 0,
+      "lines": 0
+    }
+  },
+  {
+    "file": "Game-mount0.png",
+    "params": {
+      "version": "Game",
+      "view": "mount",
+      "angle": 0,
+      "mode": "color",
+      "pose": "T",
+      "phase": 0,
+      "hair": true,
+      "swords": false,
+      "expression": "Neutral"
+    },
+    "stats": {
+      "frame": 14,
+      "calls": 10,
+      "triangles": 130554,
+      "points": 0,
+      "lines": 0
+    }
+  },
+  {
+    "file": "Game-mount45.png",
+    "params": {
+      "version": "Game",
+      "view": "mount",
+      "angle": 45,
+      "mode": "color",
+      "pose": "T",
+      "phase": 0,
+      "hair": true,
+      "swords": false,
+      "expression": "Neutral"
+    },
+    "stats": {
+      "frame": 15,
+      "calls": 10,
+      "triangles": 130554,
+      "points": 0,
+      "lines": 0
+    }
+  },
+  {
+    "file": "Game-mount90.png",
+    "params": {
+      "version": "Game",
+      "view": "mount",
+      "angle": 90,
+      "mode": "color",
+      "pose": "T",
+      "phase": 0,
+      "hair": true,
+      "swords": false,
+      "expression": "Neutral"
+    },
+    "stats": {
+      "frame": 16,
+      "calls": 10,
+      "triangles": 130554,
+      "points": 0,
+      "lines": 0
+    }
+  },
+  {
+    "file": "Game-neck0.png",
+    "params": {
+      "version": "Game",
+      "view": "neck",
+      "angle": 0,
+      "mode": "color",
+      "pose": "T",
+      "phase": 0,
+      "hair": true,
+      "swords": false,
+      "expression": "Neutral"
+    },
+    "stats": {
+      "frame": 17,
+      "calls": 10,
+      "triangles": 130554,
+      "points": 0,
+      "lines": 0
+    }
+  },
+  {
+    "file": "Game-neck90.png",
+    "params": {
+      "version": "Game",
+      "view": "neck",
+      "angle": 90,
+      "mode": "color",
+      "pose": "T",
+      "phase": 0,
+      "hair": true,
+      "swords": false,
+      "expression": "Neutral"
+    },
+    "stats": {
+      "frame": 18,
+      "calls": 10,
+      "triangles": 130554,
+      "points": 0,
+      "lines": 0
+    }
+  },
+  {
+    "file": "Game-arm0.png",
+    "params": {
+      "version": "Game",
+      "view": "arm",
+      "angle": 0,
+      "mode": "color",
+      "pose": "T",
+      "phase": 0,
+      "hair": true,
+      "swords": false,
+      "expression": "Neutral"
+    },
+    "stats": {
+      "frame": 19,
+      "calls": 10,
+      "triangles": 130554,
+      "points": 0,
+      "lines": 0
+    }
+  },
+  {
+    "file": "Game-hang0-stand.png",
+    "params": {
+      "version": "Game",
+      "view": "hang",
+      "angle": 0,
+      "mode": "color",
+      "pose": "stand",
+      "phase": 0,
+      "hair": true,
+      "swords": false,
+      "legacyLow": false,
+      "expression": "Neutral"
+    },
+    "stats": {
+      "frame": 20,
+      "calls": 10,
+      "triangles": 130554,
+      "points": 0,
+      "lines": 0
+    }
+  },
+  {
+    "file": "Game-body0-stand.png",
+    "params": {
+      "version": "Game",
+      "view": "body",
+      "angle": 0,
+      "mode": "color",
+      "pose": "stand",
+      "phase": 0,
+      "hair": true,
+      "swords": false,
+      "legacyLow": false,
+      "expression": "Neutral"
+    },
+    "stats": {
+      "frame": 21,
+      "calls": 10,
+      "triangles": 130554,
+      "points": 0,
+      "lines": 0
+    }
+  },
+  {
+    "file": "Game-body0-paired.png",
+    "params": {
+      "version": "Game",
+      "view": "body",
+      "angle": 0,
+      "mode": "color",
+      "pose": "T",
+      "phase": 0,
+      "hair": true,
+      "swords": true,
+      "legacyLow": false,
+      "expression": "Neutral"
+    },
+    "stats": {
+      "frame": 22,
+      "calls": 11,
+      "triangles": 133558,
+      "points": 0,
+      "lines": 0
+    }
+  },
+  {
+    "file": "Game-action30-guard.png",
+    "params": {
+      "version": "Game",
+      "view": "action",
+      "angle": 30,
+      "mode": "color",
+      "pose": "guard",
+      "phase": 0,
+      "hair": true,
+      "swords": true,
+      "legacyLow": false,
+      "expression": "Neutral"
+    },
+    "stats": {
+      "frame": 23,
+      "calls": 11,
+      "triangles": 133558,
+      "points": 0,
+      "lines": 0
+    }
+  },
+  {
+    "file": "Game-right0-guard.png",
+    "params": {
+      "version": "Game",
+      "view": "right",
+      "angle": 0,
+      "mode": "color",
+      "pose": "guard",
+      "phase": 0,
+      "hair": true,
+      "swords": true,
+      "legacyLow": false,
+      "expression": "Neutral"
+    },
+    "stats": {
+      "frame": 24,
+      "calls": 2,
+      "triangles": 3042,
+      "points": 0,
+      "lines": 0
+    }
+  },
+  {
+    "file": "Game-right45-guard.png",
+    "params": {
+      "version": "Game",
+      "view": "right",
+      "angle": 45,
+      "mode": "color",
+      "pose": "guard",
+      "phase": 0,
+      "hair": true,
+      "swords": true,
+      "legacyLow": false,
+      "expression": "Neutral"
+    },
+    "stats": {
+      "frame": 25,
+      "calls": 2,
+      "triangles": 3042,
+      "points": 0,
+      "lines": 0
+    }
+  },
+  {
+    "file": "Game-right90-guard.png",
+    "params": {
+      "version": "Game",
+      "view": "right",
+      "angle": 90,
+      "mode": "color",
+      "pose": "guard",
+      "phase": 0,
+      "hair": true,
+      "swords": true,
+      "legacyLow": false,
+      "expression": "Neutral"
+    },
+    "stats": {
+      "frame": 26,
+      "calls": 2,
+      "triangles": 3042,
+      "points": 0,
+      "lines": 0
+    }
+  },
+  {
+    "file": "Game-left0-guard.png",
+    "params": {
+      "version": "Game",
+      "view": "left",
+      "angle": 0,
+      "mode": "color",
+      "pose": "guard",
+      "phase": 0,
+      "hair": true,
+      "swords": true,
+      "legacyLow": false,
+      "expression": "Neutral"
+    },
+    "stats": {
+      "frame": 27,
+      "calls": 2,
+      "triangles": 3042,
+      "points": 0,
+      "lines": 0
+    }
+  },
+  {
+    "file": "Game-left45-guard.png",
+    "params": {
+      "version": "Game",
+      "view": "left",
+      "angle": 45,
+      "mode": "color",
+      "pose": "guard",
+      "phase": 0,
+      "hair": true,
+      "swords": true,
+      "legacyLow": false,
+      "expression": "Neutral"
+    },
+    "stats": {
+      "frame": 28,
+      "calls": 2,
+      "triangles": 3042,
+      "points": 0,
+      "lines": 0
+    }
+  },
+  {
+    "file": "Game-left90-guard.png",
+    "params": {
+      "version": "Game",
+      "view": "left",
+      "angle": 90,
+      "mode": "color",
+      "pose": "guard",
+      "phase": 0,
+      "hair": true,
+      "swords": true,
+      "legacyLow": false,
+      "expression": "Neutral"
+    },
+    "stats": {
+      "frame": 29,
+      "calls": 2,
+      "triangles": 3042,
+      "points": 0,
+      "lines": 0
+    }
+  },
+  {
+    "file": "Game-body30-wire.png",
+    "params": {
+      "version": "Game",
+      "view": "body",
+      "angle": 30,
+      "mode": "wire",
+      "pose": "T",
+      "phase": 0,
+      "hair": true,
+      "swords": false,
+      "legacyLow": false,
+      "expression": "Neutral"
+    },
+    "stats": {
+      "frame": 30,
+      "calls": 10,
+      "triangles": 0,
+      "points": 0,
+      "lines": 391662
+    }
+  },
+  {
+    "file": "Game-face0-bare.png",
+    "params": {
+      "version": "Game",
+      "view": "face",
+      "angle": 0,
+      "mode": "color",
+      "pose": "T",
+      "phase": 0,
+      "hair": false,
+      "swords": false,
+      "legacyLow": false,
+      "expression": "Neutral"
+    },
+    "stats": {
+      "frame": 31,
+      "calls": 9,
+      "triangles": 106316,
+      "points": 0,
+      "lines": 0
+    }
+  },
+  {
+    "file": "Game-face0-blink.png",
+    "params": {
+      "version": "Game",
+      "view": "face",
+      "angle": 0,
+      "mode": "color",
+      "pose": "T",
+      "phase": 0,
+      "hair": true,
+      "swords": false,
+      "legacyLow": false,
+      "expression": "Blink"
+    },
+    "stats": {
+      "frame": 32,
+      "calls": 10,
+      "triangles": 130554,
+      "points": 0,
+      "lines": 0
+    }
+  },
+  {
+    "file": "Game-body45-clay.png",
+    "params": {
+      "version": "Game",
+      "view": "body",
+      "angle": 45,
+      "mode": "clay",
+      "pose": "T",
+      "phase": 0,
+      "hair": true,
+      "swords": false,
+      "legacyLow": false,
+      "expression": "Neutral"
+    },
+    "stats": {
+      "frame": 33,
+      "calls": 10,
+      "triangles": 130554,
+      "points": 0,
+      "lines": 0
+    }
+  },
+  {
+    "file": "Game-right45-run_18.png",
+    "params": {
+      "version": "Game",
+      "view": "right",
+      "angle": 45,
+      "mode": "color",
+      "pose": "run",
+      "phase": 0.18,
+      "hair": true,
+      "swords": true,
+      "legacyLow": false,
+      "expression": "Neutral"
+    },
+    "stats": {
+      "frame": 34,
+      "calls": 2,
+      "triangles": 3042,
+      "points": 0,
+      "lines": 0
+    }
+  },
+  {
+    "file": "Game-right45-dodge_52.png",
+    "params": {
+      "version": "Game",
+      "view": "right",
+      "angle": 45,
+      "mode": "color",
+      "pose": "dodge",
+      "phase": 0.52,
+      "hair": true,
+      "swords": true,
+      "legacyLow": false,
+      "expression": "Neutral"
+    },
+    "stats": {
+      "frame": 35,
+      "calls": 2,
+      "triangles": 3042,
+      "points": 0,
+      "lines": 0
+    }
+  },
+  {
+    "file": "Game-right45-strike_34.png",
+    "params": {
+      "version": "Game",
+      "view": "right",
+      "angle": 45,
+      "mode": "color",
+      "pose": "strike",
+      "phase": 0.34,
+      "hair": true,
+      "swords": true,
+      "legacyLow": false,
+      "expression": "Neutral"
+    },
+    "stats": {
+      "frame": 36,
+      "calls": 2,
+      "triangles": 3042,
+      "points": 0,
+      "lines": 0
+    }
+  },
+  {
+    "file": "Game-left45-run_18.png",
+    "params": {
+      "version": "Game",
+      "view": "left",
+      "angle": 45,
+      "mode": "color",
+      "pose": "run",
+      "phase": 0.18,
+      "hair": true,
+      "swords": true,
+      "legacyLow": false,
+      "expression": "Neutral"
+    },
+    "stats": {
+      "frame": 37,
+      "calls": 2,
+      "triangles": 3042,
+      "points": 0,
+      "lines": 0
+    }
+  },
+  {
+    "file": "Game-left45-dodge_52.png",
+    "params": {
+      "version": "Game",
+      "view": "left",
+      "angle": 45,
+      "mode": "color",
+      "pose": "dodge",
+      "phase": 0.52,
+      "hair": true,
+      "swords": true,
+      "legacyLow": false,
+      "expression": "Neutral"
+    },
+    "stats": {
+      "frame": 38,
+      "calls": 2,
+      "triangles": 3042,
+      "points": 0,
+      "lines": 0
+    }
+  },
+  {
+    "file": "Game-left45-strike_34.png",
+    "params": {
+      "version": "Game",
+      "view": "left",
+      "angle": 45,
+      "mode": "color",
+      "pose": "strike",
+      "phase": 0.34,
+      "hair": true,
+      "swords": true,
+      "legacyLow": false,
+      "expression": "Neutral"
+    },
+    "stats": {
+      "frame": 39,
+      "calls": 2,
+      "triangles": 3042,
+      "points": 0,
+      "lines": 0
+    }
+  },
+  {
+    "file": "Game-action0-stand_3.png",
+    "params": {
+      "version": "Game",
+      "view": "action",
+      "angle": 0,
+      "mode": "color",
+      "pose": "stand",
+      "phase": 0.03,
+      "hair": true,
+      "swords": false,
+      "legacyLow": false,
+      "expression": "Neutral"
+    },
+    "stats": {
+      "frame": 40,
+      "calls": 10,
+      "triangles": 130554,
+      "points": 0,
+      "lines": 0
+    }
+  },
+  {
+    "file": "Game-action0-stand_34.png",
+    "params": {
+      "version": "Game",
+      "view": "action",
+      "angle": 0,
+      "mode": "color",
+      "pose": "stand",
+      "phase": 0.34,
+      "hair": true,
+      "swords": false,
+      "legacyLow": false,
+      "expression": "Neutral"
+    },
+    "stats": {
+      "frame": 41,
+      "calls": 10,
+      "triangles": 130554,
+      "points": 0,
+      "lines": 0
+    }
+  },
+  {
+    "file": "Game-action0-stand_70.png",
+    "params": {
+      "version": "Game",
+      "view": "action",
+      "angle": 0,
+      "mode": "color",
+      "pose": "stand",
+      "phase": 0.7,
+      "hair": true,
+      "swords": false,
+      "legacyLow": false,
+      "expression": "Neutral"
+    },
+    "stats": {
+      "frame": 42,
+      "calls": 10,
+      "triangles": 130554,
+      "points": 0,
+      "lines": 0
+    }
+  },
+  {
+    "file": "Game-action30-guard_3.png",
+    "params": {
+      "version": "Game",
+      "view": "action",
+      "angle": 30,
+      "mode": "color",
+      "pose": "guard",
+      "phase": 0.03,
+      "hair": true,
+      "swords": true,
+      "legacyLow": false,
+      "expression": "Neutral"
+    },
+    "stats": {
+      "frame": 43,
+      "calls": 11,
+      "triangles": 133558,
+      "points": 0,
+      "lines": 0
+    }
+  },
+  {
+    "file": "Game-action30-guard_34.png",
+    "params": {
+      "version": "Game",
+      "view": "action",
+      "angle": 30,
+      "mode": "color",
+      "pose": "guard",
+      "phase": 0.34,
+      "hair": true,
+      "swords": true,
+      "legacyLow": false,
+      "expression": "Neutral"
+    },
+    "stats": {
+      "frame": 44,
+      "calls": 11,
+      "triangles": 133558,
+      "points": 0,
+      "lines": 0
+    }
+  },
+  {
+    "file": "Game-action30-guard_70.png",
+    "params": {
+      "version": "Game",
+      "view": "action",
+      "angle": 30,
+      "mode": "color",
+      "pose": "guard",
+      "phase": 0.7,
+      "hair": true,
+      "swords": true,
+      "legacyLow": false,
+      "expression": "Neutral"
+    },
+    "stats": {
+      "frame": 45,
+      "calls": 11,
+      "triangles": 133558,
+      "points": 0,
+      "lines": 0
+    }
+  },
+  {
+    "file": "Game-action64-run_3.png",
+    "params": {
+      "version": "Game",
+      "view": "action",
+      "angle": 64,
+      "mode": "color",
+      "pose": "run",
+      "phase": 0.03,
+      "hair": true,
+      "swords": true,
+      "legacyLow": false,
+      "expression": "Neutral"
+    },
+    "stats": {
+      "frame": 46,
+      "calls": 11,
+      "triangles": 133558,
+      "points": 0,
+      "lines": 0
+    }
+  },
+  {
+    "file": "Game-action64-run_18.png",
+    "params": {
+      "version": "Game",
+      "view": "action",
+      "angle": 64,
+      "mode": "color",
+      "pose": "run",
+      "phase": 0.18,
+      "hair": true,
+      "swords": true,
+      "legacyLow": false,
+      "expression": "Neutral"
+    },
+    "stats": {
+      "frame": 47,
+      "calls": 11,
+      "triangles": 133558,
+      "points": 0,
+      "lines": 0
+    }
+  },
+  {
+    "file": "Game-action64-run_34.png",
+    "params": {
+      "version": "Game",
+      "view": "action",
+      "angle": 64,
+      "mode": "color",
+      "pose": "run",
+      "phase": 0.34,
+      "hair": true,
+      "swords": true,
+      "legacyLow": false,
+      "expression": "Neutral"
+    },
+    "stats": {
+      "frame": 48,
+      "calls": 11,
+      "triangles": 133558,
+      "points": 0,
+      "lines": 0
+    }
+  },
+  {
+    "file": "Game-action64-run_52.png",
+    "params": {
+      "version": "Game",
+      "view": "action",
+      "angle": 64,
+      "mode": "color",
+      "pose": "run",
+      "phase": 0.52,
+      "hair": true,
+      "swords": true,
+      "legacyLow": false,
+      "expression": "Neutral"
+    },
+    "stats": {
+      "frame": 49,
+      "calls": 11,
+      "triangles": 133558,
+      "points": 0,
+      "lines": 0
+    }
+  },
+  {
+    "file": "Game-action64-run_70.png",
+    "params": {
+      "version": "Game",
+      "view": "action",
+      "angle": 64,
+      "mode": "color",
+      "pose": "run",
+      "phase": 0.7,
+      "hair": true,
+      "swords": true,
+      "legacyLow": false,
+      "expression": "Neutral"
+    },
+    "stats": {
+      "frame": 50,
+      "calls": 11,
+      "triangles": 133558,
+      "points": 0,
+      "lines": 0
+    }
+  },
+  {
+    "file": "Game-action64-run_89.png",
+    "params": {
+      "version": "Game",
+      "view": "action",
+      "angle": 64,
+      "mode": "color",
+      "pose": "run",
+      "phase": 0.89,
+      "hair": true,
+      "swords": true,
+      "legacyLow": false,
+      "expression": "Neutral"
+    },
+    "stats": {
+      "frame": 51,
+      "calls": 11,
+      "triangles": 133558,
+      "points": 0,
+      "lines": 0
+    }
+  },
+  {
+    "file": "Game-action30-dodge_3.png",
+    "params": {
+      "version": "Game",
+      "view": "action",
+      "angle": 30,
+      "mode": "color",
+      "pose": "dodge",
+      "phase": 0.03,
+      "hair": true,
+      "swords": true,
+      "legacyLow": false,
+      "expression": "Neutral"
+    },
+    "stats": {
+      "frame": 52,
+      "calls": 11,
+      "triangles": 133558,
+      "points": 0,
+      "lines": 0
+    }
+  },
+  {
+    "file": "Game-action30-dodge_18.png",
+    "params": {
+      "version": "Game",
+      "view": "action",
+      "angle": 30,
+      "mode": "color",
+      "pose": "dodge",
+      "phase": 0.18,
+      "hair": true,
+      "swords": true,
+      "legacyLow": false,
+      "expression": "Neutral"
+    },
+    "stats": {
+      "frame": 53,
+      "calls": 11,
+      "triangles": 133558,
+      "points": 0,
+      "lines": 0
+    }
+  },
+  {
+    "file": "Game-action30-dodge_34.png",
+    "params": {
+      "version": "Game",
+      "view": "action",
+      "angle": 30,
+      "mode": "color",
+      "pose": "dodge",
+      "phase": 0.34,
+      "hair": true,
+      "swords": true,
+      "legacyLow": false,
+      "expression": "Neutral"
+    },
+    "stats": {
+      "frame": 54,
+      "calls": 11,
+      "triangles": 133558,
+      "points": 0,
+      "lines": 0
+    }
+  },
+  {
+    "file": "Game-action30-dodge_52.png",
+    "params": {
+      "version": "Game",
+      "view": "action",
+      "angle": 30,
+      "mode": "color",
+      "pose": "dodge",
+      "phase": 0.52,
+      "hair": true,
+      "swords": true,
+      "legacyLow": false,
+      "expression": "Neutral"
+    },
+    "stats": {
+      "frame": 55,
+      "calls": 11,
+      "triangles": 133558,
+      "points": 0,
+      "lines": 0
+    }
+  },
+  {
+    "file": "Game-action30-dodge_70.png",
+    "params": {
+      "version": "Game",
+      "view": "action",
+      "angle": 30,
+      "mode": "color",
+      "pose": "dodge",
+      "phase": 0.7,
+      "hair": true,
+      "swords": true,
+      "legacyLow": false,
+      "expression": "Neutral"
+    },
+    "stats": {
+      "frame": 56,
+      "calls": 11,
+      "triangles": 133558,
+      "points": 0,
+      "lines": 0
+    }
+  },
+  {
+    "file": "Game-action30-dodge_89.png",
+    "params": {
+      "version": "Game",
+      "view": "action",
+      "angle": 30,
+      "mode": "color",
+      "pose": "dodge",
+      "phase": 0.89,
+      "hair": true,
+      "swords": true,
+      "legacyLow": false,
+      "expression": "Neutral"
+    },
+    "stats": {
+      "frame": 57,
+      "calls": 11,
+      "triangles": 133558,
+      "points": 0,
+      "lines": 0
+    }
+  },
+  {
+    "file": "Game-action25-strike_3.png",
+    "params": {
+      "version": "Game",
+      "view": "action",
+      "angle": 25,
+      "mode": "color",
+      "pose": "strike",
+      "phase": 0.03,
+      "hair": true,
+      "swords": true,
+      "legacyLow": false,
+      "expression": "Neutral"
+    },
+    "stats": {
+      "frame": 58,
+      "calls": 11,
+      "triangles": 133558,
+      "points": 0,
+      "lines": 0
+    }
+  },
+  {
+    "file": "Game-action25-strike_18.png",
+    "params": {
+      "version": "Game",
+      "view": "action",
+      "angle": 25,
+      "mode": "color",
+      "pose": "strike",
+      "phase": 0.18,
+      "hair": true,
+      "swords": true,
+      "legacyLow": false,
+      "expression": "Neutral"
+    },
+    "stats": {
+      "frame": 59,
+      "calls": 11,
+      "triangles": 133558,
+      "points": 0,
+      "lines": 0
+    }
+  },
+  {
+    "file": "Game-action25-strike_34.png",
+    "params": {
+      "version": "Game",
+      "view": "action",
+      "angle": 25,
+      "mode": "color",
+      "pose": "strike",
+      "phase": 0.34,
+      "hair": true,
+      "swords": true,
+      "legacyLow": false,
+      "expression": "Neutral"
+    },
+    "stats": {
+      "frame": 60,
+      "calls": 11,
+      "triangles": 133558,
+      "points": 0,
+      "lines": 0
+    }
+  },
+  {
+    "file": "Game-action25-strike_52.png",
+    "params": {
+      "version": "Game",
+      "view": "action",
+      "angle": 25,
+      "mode": "color",
+      "pose": "strike",
+      "phase": 0.52,
+      "hair": true,
+      "swords": true,
+      "legacyLow": false,
+      "expression": "Neutral"
+    },
+    "stats": {
+      "frame": 61,
+      "calls": 11,
+      "triangles": 133558,
+      "points": 0,
+      "lines": 0
+    }
+  },
+  {
+    "file": "Game-action25-strike_70.png",
+    "params": {
+      "version": "Game",
+      "view": "action",
+      "angle": 25,
+      "mode": "color",
+      "pose": "strike",
+      "phase": 0.7,
+      "hair": true,
+      "swords": true,
+      "legacyLow": false,
+      "expression": "Neutral"
+    },
+    "stats": {
+      "frame": 62,
+      "calls": 11,
+      "triangles": 133558,
+      "points": 0,
+      "lines": 0
+    }
+  },
+  {
+    "file": "Game-action25-strike_89.png",
+    "params": {
+      "version": "Game",
+      "view": "action",
+      "angle": 25,
+      "mode": "color",
+      "pose": "strike",
+      "phase": 0.89,
+      "hair": true,
+      "swords": true,
+      "legacyLow": false,
+      "expression": "Neutral"
+    },
+    "stats": {
+      "frame": 63,
+      "calls": 11,
+      "triangles": 133558,
+      "points": 0,
+      "lines": 0
+    }
+  },
+  {
+    "file": "Master-left15-guard.png",
+    "params": {
+      "version": "Master",
+      "view": "left",
+      "angle": 15,
+      "mode": "color",
+      "pose": "guard",
+      "phase": 0,
+      "hair": true,
+      "swords": true,
+      "legacyLow": false,
+      "expression": "Neutral"
+    },
+    "stats": {
+      "frame": 64,
+      "calls": 3,
+      "triangles": 11004,
+      "points": 0,
+      "lines": 0
+    }
+  },
+  {
+    "file": "Master-right15-guard.png",
+    "params": {
+      "version": "Master",
+      "view": "right",
+      "angle": 15,
+      "mode": "color",
+      "pose": "guard",
+      "phase": 0,
+      "hair": true,
+      "swords": true,
+      "legacyLow": false,
+      "expression": "Neutral"
+    },
+    "stats": {
+      "frame": 65,
+      "calls": 3,
+      "triangles": 11004,
+      "points": 0,
+      "lines": 0
+    }
+  },
+  {
+    "file": "Master-body0.png",
+    "params": {
+      "version": "Master",
+      "view": "body",
+      "angle": 0,
+      "mode": "color",
+      "pose": "T",
+      "phase": 0,
+      "hair": true,
+      "swords": false,
+      "expression": "Neutral"
+    },
+    "stats": {
+      "frame": 66,
+      "calls": 52,
+      "triangles": 305880,
+      "points": 0,
+      "lines": 0
+    }
+  },
+  {
+    "file": "Master-body30.png",
+    "params": {
+      "version": "Master",
+      "view": "body",
+      "angle": 30,
+      "mode": "color",
+      "pose": "T",
+      "phase": 0,
+      "hair": true,
+      "swords": false,
+      "expression": "Neutral"
+    },
+    "stats": {
+      "frame": 67,
+      "calls": 52,
+      "triangles": 305880,
+      "points": 0,
+      "lines": 0
+    }
+  },
+  {
+    "file": "Master-body45.png",
+    "params": {
+      "version": "Master",
+      "view": "body",
+      "angle": 45,
+      "mode": "color",
+      "pose": "T",
+      "phase": 0,
+      "hair": true,
+      "swords": false,
+      "expression": "Neutral"
+    },
+    "stats": {
+      "frame": 68,
+      "calls": 52,
+      "triangles": 305880,
+      "points": 0,
+      "lines": 0
+    }
+  },
+  {
+    "file": "Master-body90.png",
+    "params": {
+      "version": "Master",
+      "view": "body",
+      "angle": 90,
+      "mode": "color",
+      "pose": "T",
+      "phase": 0,
+      "hair": true,
+      "swords": false,
+      "expression": "Neutral"
+    },
+    "stats": {
+      "frame": 69,
+      "calls": 52,
+      "triangles": 305880,
+      "points": 0,
+      "lines": 0
+    }
+  },
+  {
+    "file": "Master-body180.png",
+    "params": {
+      "version": "Master",
+      "view": "body",
+      "angle": 180,
+      "mode": "color",
+      "pose": "T",
+      "phase": 0,
+      "hair": true,
+      "swords": false,
+      "expression": "Neutral"
+    },
+    "stats": {
+      "frame": 70,
+      "calls": 52,
+      "triangles": 305880,
+      "points": 0,
+      "lines": 0
+    }
+  },
+  {
+    "file": "Master-face0.png",
+    "params": {
+      "version": "Master",
+      "view": "face",
+      "angle": 0,
+      "mode": "color",
+      "pose": "T",
+      "phase": 0,
+      "hair": true,
+      "swords": false,
+      "expression": "Neutral"
+    },
+    "stats": {
+      "frame": 71,
+      "calls": 52,
+      "triangles": 305880,
+      "points": 0,
+      "lines": 0
+    }
+  },
+  {
+    "file": "Master-face90.png",
+    "params": {
+      "version": "Master",
+      "view": "face",
+      "angle": 90,
+      "mode": "color",
+      "pose": "T",
+      "phase": 0,
+      "hair": true,
+      "swords": false,
+      "expression": "Neutral"
+    },
+    "stats": {
+      "frame": 72,
+      "calls": 52,
+      "triangles": 305880,
+      "points": 0,
+      "lines": 0
+    }
+  },
+  {
+    "file": "Master-hair0.png",
+    "params": {
+      "version": "Master",
+      "view": "hair",
+      "angle": 0,
+      "mode": "color",
+      "pose": "T",
+      "phase": 0,
+      "hair": true,
+      "swords": false,
+      "expression": "Neutral"
+    },
+    "stats": {
+      "frame": 73,
+      "calls": 52,
+      "triangles": 305880,
+      "points": 0,
+      "lines": 0
+    }
+  },
+  {
+    "file": "Master-hair45.png",
+    "params": {
+      "version": "Master",
+      "view": "hair",
+      "angle": 45,
+      "mode": "color",
+      "pose": "T",
+      "phase": 0,
+      "hair": true,
+      "swords": false,
+      "expression": "Neutral"
+    },
+    "stats": {
+      "frame": 74,
+      "calls": 52,
+      "triangles": 305880,
+      "points": 0,
+      "lines": 0
+    }
+  },
+  {
+    "file": "Master-hair90.png",
+    "params": {
+      "version": "Master",
+      "view": "hair",
+      "angle": 90,
+      "mode": "color",
+      "pose": "T",
+      "phase": 0,
+      "hair": true,
+      "swords": false,
+      "expression": "Neutral"
+    },
+    "stats": {
+      "frame": 75,
+      "calls": 52,
+      "triangles": 305880,
+      "points": 0,
+      "lines": 0
+    }
+  },
+  {
+    "file": "Master-hair180.png",
+    "params": {
+      "version": "Master",
+      "view": "hair",
+      "angle": 180,
+      "mode": "color",
+      "pose": "T",
+      "phase": 0,
+      "hair": true,
+      "swords": false,
+      "expression": "Neutral"
+    },
+    "stats": {
+      "frame": 76,
+      "calls": 52,
+      "triangles": 305880,
+      "points": 0,
+      "lines": 0
+    }
+  },
+  {
+    "file": "Master-mount0.png",
+    "params": {
+      "version": "Master",
+      "view": "mount",
+      "angle": 0,
+      "mode": "color",
+      "pose": "T",
+      "phase": 0,
+      "hair": true,
+      "swords": false,
+      "expression": "Neutral"
+    },
+    "stats": {
+      "frame": 77,
+      "calls": 52,
+      "triangles": 305880,
+      "points": 0,
+      "lines": 0
+    }
+  },
+  {
+    "file": "Master-mount45.png",
+    "params": {
+      "version": "Master",
+      "view": "mount",
+      "angle": 45,
+      "mode": "color",
+      "pose": "T",
+      "phase": 0,
+      "hair": true,
+      "swords": false,
+      "expression": "Neutral"
+    },
+    "stats": {
+      "frame": 78,
+      "calls": 52,
+      "triangles": 305880,
+      "points": 0,
+      "lines": 0
+    }
+  },
+  {
+    "file": "Master-mount90.png",
+    "params": {
+      "version": "Master",
+      "view": "mount",
+      "angle": 90,
+      "mode": "color",
+      "pose": "T",
+      "phase": 0,
+      "hair": true,
+      "swords": false,
+      "expression": "Neutral"
+    },
+    "stats": {
+      "frame": 79,
+      "calls": 52,
+      "triangles": 305880,
+      "points": 0,
+      "lines": 0
+    }
+  },
+  {
+    "file": "Master-neck0.png",
+    "params": {
+      "version": "Master",
+      "view": "neck",
+      "angle": 0,
+      "mode": "color",
+      "pose": "T",
+      "phase": 0,
+      "hair": true,
+      "swords": false,
+      "expression": "Neutral"
+    },
+    "stats": {
+      "frame": 80,
+      "calls": 52,
+      "triangles": 305880,
+      "points": 0,
+      "lines": 0
+    }
+  },
+  {
+    "file": "Master-neck90.png",
+    "params": {
+      "version": "Master",
+      "view": "neck",
+      "angle": 90,
+      "mode": "color",
+      "pose": "T",
+      "phase": 0,
+      "hair": true,
+      "swords": false,
+      "expression": "Neutral"
+    },
+    "stats": {
+      "frame": 81,
+      "calls": 52,
+      "triangles": 305880,
+      "points": 0,
+      "lines": 0
+    }
+  },
+  {
+    "file": "Master-arm0.png",
+    "params": {
+      "version": "Master",
+      "view": "arm",
+      "angle": 0,
+      "mode": "color",
+      "pose": "T",
+      "phase": 0,
+      "hair": true,
+      "swords": false,
+      "expression": "Neutral"
+    },
+    "stats": {
+      "frame": 82,
+      "calls": 50,
+      "triangles": 302236,
+      "points": 0,
+      "lines": 0
+    }
+  },
+  {
+    "file": "Master-hang0-stand.png",
+    "params": {
+      "version": "Master",
+      "view": "hang",
+      "angle": 0,
+      "mode": "color",
+      "pose": "stand",
+      "phase": 0,
+      "hair": true,
+      "swords": false,
+      "legacyLow": false,
+      "expression": "Neutral"
+    },
+    "stats": {
+      "frame": 83,
+      "calls": 50,
+      "triangles": 302236,
+      "points": 0,
+      "lines": 0
+    }
+  },
+  {
+    "file": "Master-body0-stand.png",
+    "params": {
+      "version": "Master",
+      "view": "body",
+      "angle": 0,
+      "mode": "color",
+      "pose": "stand",
+      "phase": 0,
+      "hair": true,
+      "swords": false,
+      "legacyLow": false,
+      "expression": "Neutral"
+    },
+    "stats": {
+      "frame": 84,
+      "calls": 52,
+      "triangles": 305880,
+      "points": 0,
+      "lines": 0
+    }
+  },
+  {
+    "file": "Master-body0-paired.png",
+    "params": {
+      "version": "Master",
+      "view": "body",
+      "angle": 0,
+      "mode": "color",
+      "pose": "T",
+      "phase": 0,
+      "hair": true,
+      "swords": true,
+      "legacyLow": false,
+      "expression": "Neutral"
+    },
+    "stats": {
+      "frame": 85,
+      "calls": 53,
+      "triangles": 316312,
+      "points": 0,
+      "lines": 0
+    }
+  },
+  {
+    "file": "Master-action30-guard.png",
+    "params": {
+      "version": "Master",
+      "view": "action",
+      "angle": 30,
+      "mode": "color",
+      "pose": "guard",
+      "phase": 0,
+      "hair": true,
+      "swords": true,
+      "legacyLow": false,
+      "expression": "Neutral"
+    },
+    "stats": {
+      "frame": 86,
+      "calls": 53,
+      "triangles": 316312,
+      "points": 0,
+      "lines": 0
+    }
+  },
+  {
+    "file": "Master-right0-guard.png",
+    "params": {
+      "version": "Master",
+      "view": "right",
+      "angle": 0,
+      "mode": "color",
+      "pose": "guard",
+      "phase": 0,
+      "hair": true,
+      "swords": true,
+      "legacyLow": false,
+      "expression": "Neutral"
+    },
+    "stats": {
+      "frame": 87,
+      "calls": 3,
+      "triangles": 11004,
+      "points": 0,
+      "lines": 0
+    }
+  },
+  {
+    "file": "Master-right45-guard.png",
+    "params": {
+      "version": "Master",
+      "view": "right",
+      "angle": 45,
+      "mode": "color",
+      "pose": "guard",
+      "phase": 0,
+      "hair": true,
+      "swords": true,
+      "legacyLow": false,
+      "expression": "Neutral"
+    },
+    "stats": {
+      "frame": 88,
+      "calls": 3,
+      "triangles": 11004,
+      "points": 0,
+      "lines": 0
+    }
+  },
+  {
+    "file": "Master-right90-guard.png",
+    "params": {
+      "version": "Master",
+      "view": "right",
+      "angle": 90,
+      "mode": "color",
+      "pose": "guard",
+      "phase": 0,
+      "hair": true,
+      "swords": true,
+      "legacyLow": false,
+      "expression": "Neutral"
+    },
+    "stats": {
+      "frame": 89,
+      "calls": 3,
+      "triangles": 11004,
+      "points": 0,
+      "lines": 0
+    }
+  },
+  {
+    "file": "Master-left0-guard.png",
+    "params": {
+      "version": "Master",
+      "view": "left",
+      "angle": 0,
+      "mode": "color",
+      "pose": "guard",
+      "phase": 0,
+      "hair": true,
+      "swords": true,
+      "legacyLow": false,
+      "expression": "Neutral"
+    },
+    "stats": {
+      "frame": 90,
+      "calls": 3,
+      "triangles": 11004,
+      "points": 0,
+      "lines": 0
+    }
+  },
+  {
+    "file": "Master-left45-guard.png",
+    "params": {
+      "version": "Master",
+      "view": "left",
+      "angle": 45,
+      "mode": "color",
+      "pose": "guard",
+      "phase": 0,
+      "hair": true,
+      "swords": true,
+      "legacyLow": false,
+      "expression": "Neutral"
+    },
+    "stats": {
+      "frame": 91,
+      "calls": 3,
+      "triangles": 11004,
+      "points": 0,
+      "lines": 0
+    }
+  },
+  {
+    "file": "Master-left90-guard.png",
+    "params": {
+      "version": "Master",
+      "view": "left",
+      "angle": 90,
+      "mode": "color",
+      "pose": "guard",
+      "phase": 0,
+      "hair": true,
+      "swords": true,
+      "legacyLow": false,
+      "expression": "Neutral"
+    },
+    "stats": {
+      "frame": 92,
+      "calls": 3,
+      "triangles": 11004,
+      "points": 0,
+      "lines": 0
+    }
+  },
+  {
+    "file": "Master-body30-wire.png",
+    "params": {
+      "version": "Master",
+      "view": "body",
+      "angle": 30,
+      "mode": "wire",
+      "pose": "T",
+      "phase": 0,
+      "hair": true,
+      "swords": false,
+      "legacyLow": false,
+      "expression": "Neutral"
+    },
+    "stats": {
+      "frame": 93,
+      "calls": 49,
+      "triangles": 0,
+      "points": 0,
+      "lines": 777516
+    }
+  },
+  {
+    "file": "Master-face0-bare.png",
+    "params": {
+      "version": "Master",
+      "view": "face",
+      "angle": 0,
+      "mode": "color",
+      "pose": "T",
+      "phase": 0,
+      "hair": false,
+      "swords": false,
+      "legacyLow": false,
+      "expression": "Neutral"
+    },
+    "stats": {
+      "frame": 94,
+      "calls": 46,
+      "triangles": 227528,
+      "points": 0,
+      "lines": 0
+    }
+  },
+  {
+    "file": "Master-face0-blink.png",
+    "params": {
+      "version": "Master",
+      "view": "face",
+      "angle": 0,
+      "mode": "color",
+      "pose": "T",
+      "phase": 0,
+      "hair": true,
+      "swords": false,
+      "legacyLow": false,
+      "expression": "Blink"
+    },
+    "stats": {
+      "frame": 95,
+      "calls": 52,
+      "triangles": 305880,
+      "points": 0,
+      "lines": 0
+    }
+  },
+  {
+    "file": "Master-body45-clay.png",
+    "params": {
+      "version": "Master",
+      "view": "body",
+      "angle": 45,
+      "mode": "clay",
+      "pose": "T",
+      "phase": 0,
+      "hair": true,
+      "swords": false,
+      "legacyLow": false,
+      "expression": "Neutral"
+    },
+    "stats": {
+      "frame": 96,
+      "calls": 49,
+      "triangles": 259172,
+      "points": 0,
+      "lines": 0
+    }
+  },
+  {
+    "file": "Master-right45-run_18.png",
+    "params": {
+      "version": "Master",
+      "view": "right",
+      "angle": 45,
+      "mode": "color",
+      "pose": "run",
+      "phase": 0.18,
+      "hair": true,
+      "swords": true,
+      "legacyLow": false,
+      "expression": "Neutral"
+    },
+    "stats": {
+      "frame": 97,
+      "calls": 3,
+      "triangles": 11004,
+      "points": 0,
+      "lines": 0
+    }
+  },
+  {
+    "file": "Master-right45-dodge_52.png",
+    "params": {
+      "version": "Master",
+      "view": "right",
+      "angle": 45,
+      "mode": "color",
+      "pose": "dodge",
+      "phase": 0.52,
+      "hair": true,
+      "swords": true,
+      "legacyLow": false,
+      "expression": "Neutral"
+    },
+    "stats": {
+      "frame": 98,
+      "calls": 3,
+      "triangles": 11004,
+      "points": 0,
+      "lines": 0
+    }
+  },
+  {
+    "file": "Master-right45-strike_34.png",
+    "params": {
+      "version": "Master",
+      "view": "right",
+      "angle": 45,
+      "mode": "color",
+      "pose": "strike",
+      "phase": 0.34,
+      "hair": true,
+      "swords": true,
+      "legacyLow": false,
+      "expression": "Neutral"
+    },
+    "stats": {
+      "frame": 99,
+      "calls": 3,
+      "triangles": 11004,
+      "points": 0,
+      "lines": 0
+    }
+  },
+  {
+    "file": "Master-left45-run_18.png",
+    "params": {
+      "version": "Master",
+      "view": "left",
+      "angle": 45,
+      "mode": "color",
+      "pose": "run",
+      "phase": 0.18,
+      "hair": true,
+      "swords": true,
+      "legacyLow": false,
+      "expression": "Neutral"
+    },
+    "stats": {
+      "frame": 100,
+      "calls": 3,
+      "triangles": 11004,
+      "points": 0,
+      "lines": 0
+    }
+  },
+  {
+    "file": "Master-left45-dodge_52.png",
+    "params": {
+      "version": "Master",
+      "view": "left",
+      "angle": 45,
+      "mode": "color",
+      "pose": "dodge",
+      "phase": 0.52,
+      "hair": true,
+      "swords": true,
+      "legacyLow": false,
+      "expression": "Neutral"
+    },
+    "stats": {
+      "frame": 101,
+      "calls": 3,
+      "triangles": 11004,
+      "points": 0,
+      "lines": 0
+    }
+  },
+  {
+    "file": "Master-left45-strike_34.png",
+    "params": {
+      "version": "Master",
+      "view": "left",
+      "angle": 45,
+      "mode": "color",
+      "pose": "strike",
+      "phase": 0.34,
+      "hair": true,
+      "swords": true,
+      "legacyLow": false,
+      "expression": "Neutral"
+    },
+    "stats": {
+      "frame": 102,
+      "calls": 3,
+      "triangles": 11004,
+      "points": 0,
+      "lines": 0
+    }
+  }
+]

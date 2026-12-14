@@ -1,0 +1,86 @@
+[
+  {
+    "file": "Five-neck0.png",
+    "params": {
+      "version": "Five",
+      "view": "neck",
+      "angle": 0,
+      "mode": "color",
+      "pose": "T",
+      "phase": 0,
+      "hair": true,
+      "swords": false,
+      "expression": "Neutral"
+    },
+    "stats": {
+      "frame": 1,
+      "calls": 10,
+      "triangles": 130554,
+      "points": 0,
+      "lines": 0
+    }
+  },
+  {
+    "file": "Five-neck90.png",
+    "params": {
+      "version": "Five",
+      "view": "neck",
+      "angle": 90,
+      "mode": "color",
+      "pose": "T",
+      "phase": 0,
+      "hair": true,
+      "swords": false,
+      "expression": "Neutral"
+    },
+    "stats": {
+      "frame": 2,
+      "calls": 10,
+      "triangles": 130554,
+      "points": 0,
+      "lines": 0
+    }
+  },
+  {
+    "file": "Ten-neck0.png",
+    "params": {
+      "version": "Ten",
+      "view": "neck",
+      "angle": 0,
+      "mode": "color",
+      "pose": "T",
+      "phase": 0,
+      "hair": true,
+      "swords": false,
+      "expression": "Neutral"
+    },
+    "stats": {
+      "frame": 3,
+      "calls": 10,
+      "triangles": 130554,
+      "points": 0,
+      "lines": 0
+    }
+  },
+  {
+    "file": "Ten-neck90.png",
+    "params": {
+      "version": "Ten",
+      "view": "neck",
+      "angle": 90,
+      "mode": "color",
+      "pose": "T",
+      "phase": 0,
+      "hair": true,
+      "swords": false,
+      "expression": "Neutral"
+    },
+    "stats": {
+      "frame": 4,
+      "calls": 10,
+      "triangles": 130554,
+      "points": 0,
+      "lines": 0
+    }
+  }
+]
