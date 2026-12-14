@@ -1,3 +1,9 @@
+# v0.7.1　セレナの全身と握り
+
+[報告書と検証URL](v071/IMPLEMENTATION_REPORT.md) ・ [Blender原型・GLBと再現手順](v071/README.md) ・ [比較用の連番](v071/motion.png)。専用ブランチで顔Cと旧版を維持し、ゲーム本体への適用を保留しています。
+
+---
+
 # PROJECT ELYSIA v0.7　セレナ全身
 
 [実装・検証報告](v07/IMPLEMENTATION_REPORT.md) ・ [3D検証室とモデル](v07/README.md) ・ [全身比較](v07/turn.png) ・ [顔と髪](v07/portrait.png) ・ [制作の経緯](v07/passes.png)。[指示書](NEXT_TASK_V07.md)に基づき、承認済みの顔Cを保全して2版を制作。全身の承認前につきゲームは保全。

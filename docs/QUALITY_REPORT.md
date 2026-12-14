@@ -1,3 +1,9 @@
+# v0.7.1　セレナの全身と握り
+
+[4方向](v071/turn.png) ・ [髪](v071/portrait.png) ・ [髪飾り](v071/mount.png) ・ [首の3案](v071/passes.png) ・ [腕](v071/arms.png) ・ [両手](v071/hands.png) ・ [テストと残課題](v071/IMPLEMENTATION_REPORT.md)。全身の確認待ちです。
+
+---
+
 # v0.7　全身の審査
 
 [全身5方向](v07/turn.png) ・ [髪と表情](v07/portrait.png) ・ [衣装・双剣](v07/tailoring.png) ・ [走行、回避、初段](v07/motion.png) ・ [LOD差](v07/lod.png) ・ [実装報告と測定値](v07/IMPLEMENTATION_REPORT.md)

@@ -1,0 +1,140 @@
+{
+  "assets": {
+    "Serena071-Master.glb": {
+      "bytes": 15842544,
+      "sha256": "4efa8ad3f9ae9736c5edce355cd35334723817c17cbc928c29ef21fcd653badb"
+    },
+    "Serena071-Game.glb": {
+      "bytes": 6720988,
+      "sha256": "e0a1f9e219ffebdb2e204bf4307d28eaf35fc097d577b0c24ee31d1ee1187e28"
+    },
+    "Serena07-Master.glb": {
+      "bytes": 15512628,
+      "sha256": "73812f9f1642c9fd81d7772e9b1625c34f2356f223ec32fa4560dcf50b77271d"
+    },
+    "Serena071-Master.blend": {
+      "bytes": 8479617,
+      "sha256": "3c25a031864d86e9fa4ab3b9eccc91eeb6b97f6c8f91549b02a615c4a4d13c89"
+    },
+    "Serena071-Game.blend": {
+      "bytes": 4551133,
+      "sha256": "660515f0979d8230aa8b26a53925ad29037c5ca0f8923d5e5310b30f910fcbc6"
+    },
+    "Serena07-Master.blend": {
+      "bytes": 8438700,
+      "sha256": "bc42fa9a6259b952b7b61cba38a8d13809bb1855ce082a442cf50d21ec341676"
+    },
+    "THIRD_PARTY_NOTICES.txt": {
+      "bytes": 28080,
+      "sha256": "bc46bf4e74c7d15f251176041c7335504638fedcbaaa18d28be4163cbe0fbed5"
+    },
+    "turn.png": {
+      "bytes": 2065930,
+      "sha256": "958a89db51bf2e13de6de3fbd11cb411287d140e1c950e16d5eca3761b9af997"
+    },
+    "portrait.png": {
+      "bytes": 4099555,
+      "sha256": "4778b7bd8c0e6ed4d601a3e9e7a640606e46923b7f40d6d175faf6d40cd018bb"
+    },
+    "mount.png": {
+      "bytes": 4201705,
+      "sha256": "01d96e99e28938712a1e9dd58cf2cbd99a93ccff5ce0f12f550d34b3c0f85c0a"
+    },
+    "neck.png": {
+      "bytes": 3402268,
+      "sha256": "201335c7f4b1fe0e866759dc12747c49212559b796ff8a5d1ab03cfeaff917cb"
+    },
+    "arms.png": {
+      "bytes": 2262875,
+      "sha256": "7a3e96fec9e35dae79bebdabf6d224b7bf4c53ecec481a1c822971c41d0cb716"
+    },
+    "hands.png": {
+      "bytes": 2243393,
+      "sha256": "da1470d2ef9738cf82a5c62820678d67aea0e12fd2ef0089efb413509c4bf317"
+    },
+    "motion.png": {
+      "bytes": 1563400,
+      "sha256": "808bb092e930ee232cbe6967f0b1aa64d3067185099111c91910444f343c3a38"
+    },
+    "lod.png": {
+      "bytes": 3552902,
+      "sha256": "4f5afc0fb13a72f8cc72de723328b27e51623157408dadcf064968a390ef96b8"
+    },
+    "passes.png": {
+      "bytes": 2230555,
+      "sha256": "f929f72dfdbf4c271710d3c0c71a07592a4a69928b60be72712c4fa20b651fd0"
+    },
+    "01_face_turnaround.webp": {
+      "bytes": 148674,
+      "sha256": "e2af4fe39e6789876a990462fc43e4d4c2f1ba445755e487051b1f7089514be1"
+    },
+    "02_head_base.webp": {
+      "bytes": 71926,
+      "sha256": "056cbfaec02a064756860cec9b51943faf35af48f05c50a4716a30dc9cd241f9"
+    },
+    "03_hair_breakdown.webp": {
+      "bytes": 121848,
+      "sha256": "280c4c97141ffa2266b911047ccb2186e36aaa649ec54880930f160a114689f6"
+    },
+    "04_facial_details.webp": {
+      "bytes": 96126,
+      "sha256": "126378f1ee4dab95ae85d5e4f4e82b1d4669b15170298a996877cba50a9c77db"
+    },
+    "05_fullbody.webp": {
+      "bytes": 133054,
+      "sha256": "6839217cd3c0cbdbb7ce197e30c8a874d6634996c5ae7137df59a9da38e03141"
+    },
+    "06_costume_parts.webp": {
+      "bytes": 127298,
+      "sha256": "e4d880be8843a69a6368e794a835f4e53f29edaaf35f6b01a5b94b39ed900504"
+    }
+  },
+  "versions": [
+    "GAME LOD",
+    "v0.7",
+    "MASTER"
+  ],
+  "panels": [
+    "turn",
+    "portrait",
+    "mount",
+    "neck",
+    "arms",
+    "hands",
+    "motion",
+    "lod",
+    "passes",
+    "01_face_turnaround",
+    "02_head_base",
+    "03_hair_breakdown",
+    "04_facial_details",
+    "05_fullbody",
+    "06_costume_parts"
+  ],
+  "errors": [],
+  "restoredViewBox": [
+    -487.597623089983,
+    -21,
+    975.195246179966,
+    710
+  ],
+  "poses": [
+    "guard",
+    "dodge",
+    "strike",
+    "run",
+    "T",
+    "run"
+  ],
+  "details": true,
+  "touch": [
+    [
+      390,
+      844
+    ],
+    [
+      844,
+      390
+    ]
+  ]
+}

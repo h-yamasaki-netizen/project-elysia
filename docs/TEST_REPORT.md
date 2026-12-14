@@ -1,3 +1,9 @@
+# v0.7.1　セレナの全身と握り
+
+[検証手順と結果](v071/IMPLEMENTATION_REPORT.md) ・ [3D表示確認](v071/published.json) ・ [描画計測](v071/memory.json) ・ [姿勢別の接触検査](v071/surfaces.json)。PCブラウザとタッチエミュレーションで検証。スマートフォン実機は未測定です。
+
+---
+
 # v0.6 動作試験
 
 [検証コマンドと結果](IMPLEMENTATION_REPORT.md) ・ [通常rAFと入力の分布](PERFORMANCE_REPORT.md) ・ [撮影資料](v06/README.md)。通常敵A、ボス、全敵経路、2種の画質の製品試験、タッチ、比較画面および公開先を検証。モバイルはChromiumエミュレーション。実端末および実GPUは未確認。
