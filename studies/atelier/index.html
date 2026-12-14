@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#faf9f6" />
+    <title>セレナ ｜ モデル比較室 ・ PROJECT ELYSIA</title>
+    <link rel="icon" href="../head/star.svg" />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <img src="../head/star.svg" width="27" height="32" alt="" />PROJECT
+        ELYSIA
+      </div>
+      <div class="group">
+        <button id="reset" aria-label="初期状態に戻す" title="初期状態に戻す">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 4v6h6M4 10a8.5 8.5 0 1 1 .4 6" /></svg
+          ><span>リセット</span>
+        </button>
+        <button id="ref" aria-haspopup="dialog">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14" />
+          </svg>
+          原案を見る
+        </button>
+      </div>
+    </header>
+    <main>
+      <section id="stage" aria-label="3Dプレビュー">
+        <svg class="orbit" viewBox="-400 -400 800 800" aria-hidden="true">
+          <defs>
+            <path
+              id="lightstar"
+              d="M0 -13 2 -3 10 0 2 3 0 13 -2 3 -10 0 -2 -3Z"
+            />
+            <g id="point">
+              <path d="M0 -16 11 0 0 16 -11 0Z" fill="none" />
+              <use href="#lightstar" />
+            </g>
+          </defs>
+          <g fill="none" stroke-width=".72">
+            <circle r="336" />
+            <circle r="343" stroke-dasharray="1 6" />
+            <circle r="296" />
+            <path d="M-375 0H375M0 -375V375" stroke-dasharray="1 5" />
+            <path d="M-336 0 0 -336 336 0 0 336Z" opacity=".5" />
+          </g>
+          <use href="#point" x="-336" />
+          <use href="#point" x="336" />
+          <use href="#lightstar" x="-291" y="-168" />
+          <use href="#lightstar" x="291" y="168" />
+          <use href="#lightstar" x="209" y="-209" />
+          <use href="#lightstar" x="-209" y="209" />
+          <circle cx="-290" cy="83" r="2" />
+          <circle cx="302" cy="-75" r="2" />
+        </svg>
+        <canvas
+          id="model"
+          tabindex="0"
+          aria-label="セレナの3Dモデル。左右にドラッグして回転、ピンチで拡大。キーボードの左右キーでも回転できます。"
+        ></canvas>
+        <div class="mark">
+          <span id="variant">B</span><span id="badge">GAME</span>
+        </div>
+        <output id="degrees" aria-live="off">0°</output>
+        <div id="loading" role="status">モデルを読み込み中…</div>
+        <div class="dock">
+          <nav aria-label="見る角度">
+            <button data-angle="-45">−45°</button>
+            <button data-angle="-30">−30°</button>
+            <button data-angle="0" aria-pressed="true">正面</button>
+            <button data-angle="30">30°</button>
+            <button data-angle="45">45°</button>
+            <button data-angle="90">横</button>
+            <button data-angle="180">後ろ</button>
+            <button
+              id="turn"
+              aria-pressed="false"
+              aria-label="自動回転"
+              title="自動回転"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M15 12 12 15 15 18M12 15c5.5 0 10-1.9 10-4.5S17.5 6 12 6 2 7.9 2 10.5c0 1.6 2 3 5.5 3.8"
+                />
+              </svg>
+            </button>
+          </nav>
+          <p class="hint">
+            左右にドラッグで回転<span>·</span><span class="mouse">ホイール</span
+            ><span class="touch">ピンチ</span>で拡大
+          </p>
+        </div>
+      </section>
+      <aside aria-label="比較と表示の設定">
+        <div class="heading">
+          <div class="kicker">CHARACTER ATELIER <i></i> 0.7.3</div>
+          <h1>Serena <small>セレナ</small></h1>
+        </div>
+        <div class="compare">
+          <div class="row split">
+            <h2><span class="mobile-title">セレナ ｜ </span>モデル比較</h2>
+            <button id="swap" aria-pressed="false">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 7h16l-4-4M20 17H4l4 4" />
+              </svg>
+              <span>A・Bを交互に表示</span>
+            </button>
+          </div>
+          <div class="row variants" role="group" aria-label="モデル比較">
+            <button data-variant="Old"><b>従来</b><small>v0.7.2</small></button>
+            <button data-variant="A"><b>A案</b><small>髪を調整</small></button>
+            <button data-variant="B" aria-pressed="true">
+              <b>B案</b><small>顔と髪を再造形</small>
+            </button>
+          </div>
+        </div>
+        <div class="view">
+          <div class="row select" role="group" aria-label="表示範囲">
+            <button data-view="face" aria-pressed="true">顔</button>
+            <button data-view="hair">上半身</button>
+            <button data-view="cloth">衣装</button>
+            <button data-view="body">全身</button>
+            <button data-view="action">動作</button>
+          </div>
+          <div class="row slider">
+            <label for="zoom">拡大</label>
+            <input
+              type="range"
+              id="zoom"
+              value="1"
+              min=".7"
+              max="2.2"
+              step=".01"
+            />
+            <button id="fit" aria-label="拡大率を100%に戻す" title="100%に戻す">
+              100%
+            </button>
+          </div>
+          <div class="row toggles">
+            <button id="hair" aria-pressed="true">髪を表示</button>
+            <button id="lines" aria-pressed="true">輪郭線</button>
+          </div>
+        </div>
+        <section>
+          <h2>表情と動き</h2>
+          <div class="row motion">
+            <select id="expression" aria-label="表情">
+              <option value="Neutral">通常</option>
+              <option value="Smile">微笑み</option>
+              <option value="Resolve">決意</option>
+              <option value="Blink">目を閉じる</option>
+              <option value="Open">口を開く</option>
+              <option value="GazeLeft">左を見る</option>
+              <option value="GazeRight">右を見る</option>
+            </select>
+            <select id="pose" aria-label="ポーズ">
+              <option value="stand">自然立ち</option>
+              <option value="T">Tポーズ</option>
+              <option value="idle">待機</option>
+              <option value="guard">構え</option>
+              <option value="run">走行</option>
+              <option value="dodge">回避</option>
+              <option value="strike">初段</option>
+            </select>
+            <button id="play" aria-pressed="false">
+              <svg viewBox="0 0 16 16" aria-hidden="true">
+                <path class="start" d="M4 2 14 8 4 14Z" />
+                <path class="pause" d="M4 2H7V14H4ZM10 2H13V14H10Z" />
+              </svg>
+              <span>再生</span>
+            </button>
+          </div>
+          <div class="row slider">
+            <label for="phase">コマ</label>
+            <input
+              type="range"
+              id="phase"
+              value="0"
+              min="0"
+              max="1"
+              step=".001"
+            />
+            <output id="position" for="phase" aria-live="off">0%</output>
+          </div>
+        </section>
+        <section>
+          <h2>色と光</h2>
+          <div class="row select" role="group" aria-label="描画">
+            <button data-mode="color" aria-pressed="true">仕上がり</button>
+            <button data-mode="base">元の色</button>
+            <button data-mode="shadow">影の分布</button>
+          </div>
+          <div class="row slider">
+            <label for="light">光源</label>
+            <input type="range" id="light" value="0" min="-130" max="130" />
+            <output id="lighting" for="light" aria-live="off">0°</output>
+          </div>
+          <div class="row select" role="group" aria-label="モデルの精度">
+            <button data-version="Game" aria-pressed="true">Game</button>
+            <button data-version="Master">Master</button>
+          </div>
+          <p id="info"></p>
+        </section>
+      </aside>
+    </main>
+    <dialog aria-label="セレナの原案">
+      <div class="row">
+        <select id="sheet" aria-label="設計原案"></select>
+        <button id="enlarge" aria-pressed="false">拡大</button>
+        <button id="close" aria-label="閉じる">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="m5 5 14 14M5 19 19 5" />
+          </svg>
+        </button>
+      </div>
+      <div id="sheetView"><img id="artwork" alt="セレナの設計原案" /></div>
+      <div class="row split">
+        <button id="prev">← 前へ</button>
+        <output id="sheetNo"></output>
+        <button id="next">次へ →</button>
+      </div>
+    </dialog>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>
