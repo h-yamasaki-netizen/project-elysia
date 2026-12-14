@@ -1,0 +1,60 @@
+@import "../head/style.css";
+#views button {
+  min-width: 66px;
+}
+#hint,
+.originals span {
+  font-size: 12px;
+  color: var(--secondary);
+}
+#hint {
+  margin: 9px 0 0;
+}
+#alpha .slider {
+  margin: 12px 0 0;
+}
+.originals {
+  margin-top: 10px;
+  align-items: center;
+}
+.originals span {
+  margin-right: 6px;
+}
+#stage {
+  min-height: 630px;
+}
+.section {
+  margin-top: 19px;
+  padding-top: 18px;
+}
+.poses button {
+  padding-inline: 9px;
+}
+@media (max-width: 800px) and (orientation: portrait),
+  (max-height: 560px) and (orientation: landscape) {
+  #stage {
+    min-height: 0;
+  }
+  #views button {
+    min-width: 52px;
+    padding-inline: 7px;
+  }
+  .segment button {
+    font-size: 12px;
+  }
+  .section {
+    margin-top: 12px;
+    padding-top: 11px;
+  }
+  .poses {
+    gap: 5px;
+  }
+  .poses button {
+    padding: 7px;
+  }
+}
+@media (max-width: 340px) {
+  #views button {
+    min-width: 46px;
+  }
+}

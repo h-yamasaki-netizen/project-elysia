@@ -1,0 +1,19 @@
+Python 3.12.14 Pillow 13.0.0
+ZIP byte comparison OK
+01_face_turnaround.webp 1536 864 OK
+02_head_base.webp 1536 864 OK
+03_hair_breakdown.webp 1536 864 OK
+04_facial_details.webp 1536 864 OK
+05_fullbody.webp 1536 864 OK
+06_costume_parts.webp 1536 864 OK
+Blender 4.3.2
+ZIP byte comparison OK
+01_face_turnaround.webp 1536 864 OK
+02_head_base.webp 1536 864 OK
+03_hair_breakdown.webp 1536 864 OK
+04_facial_details.webp 1536 864 OK
+05_fullbody.webp 1536 864 OK
+06_costume_parts.webp 1536 864 OK
+Blender 4.3.2
+
+Blender quit
