@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <title>Serena | PROJECT ELYSIA　頭部造形検証室</title>
+    <meta name="theme-color" content="#f7f6f3" />
+    <link rel="icon" type="image/svg+xml" href="./star.svg" />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="wordmark">
+        <img src="./star.svg" width="32" height="36" alt="" />PROJECT ELYSIA
+      </div>
+      <div class="divider"></div>
+      <div class="sub">Character Studies</div>
+      <nav>
+        <button id="compare">
+          <svg viewBox="0 0 24 24">
+            <rect x="2" y="4" width="8" height="16" rx="1" />
+            <rect x="14" y="4" width="8" height="16" rx="1" /></svg
+          >比較資料</button
+        ><a class="download" href="./SerenaHead.glb" download
+          ><svg viewBox="0 0 24 24">
+            <path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4" /></svg
+          >GLB</a
+        >
+      </nav>
+    </header>
+    <main>
+      <section id="stage">
+        <div class="live">
+          <span></span> 3D VIEW <i></i> <b id="modeltag">v0.6.1</b>
+        </div>
+        <div class="scale"><span id="degree">000°</span>　ORTHO</div>
+        <div id="plate">
+          <div class="target"></div>
+          <canvas
+            aria-label="セレナの3D頭部。ドラッグして回転、ホイールまたはピンチでズーム"
+            id="model"
+          ></canvas>
+          <svg
+            id="outline"
+            viewBox="-165 -165 330 330"
+            aria-hidden="true"
+          ></svg>
+        </div>
+        <p id="loading" role="status">モデルを読み込み中…</p>
+        <div id="tools">
+          <button id="zoomIn" aria-label="拡大">＋</button
+          ><button id="zoomOut" aria-label="縮小">−</button
+          ><button id="reset" aria-label="視点をリセット">
+            <svg viewBox="0 0 24 24">
+              <path d="M4 5v6h6M4 11a8 8 0 1 1 1 6" />
+            </svg>
+          </button>
+        </div>
+        <div id="views" class="segment" aria-label="視点">
+          <button data-angle="0" aria-pressed="true">正面</button
+          ><button data-angle="45">斜め 45°</button
+          ><button data-angle="90">側面</button
+          ><button data-angle="180">背面</button>
+        </div>
+      </section>
+      <aside>
+        <div class="intro">
+          <div class="index">01　/　HEAD STUDY</div>
+          <h1>Serena<span>セレナ</span></h1>
+          <p>頭部造形　<span>·</span>　PHASE A</p>
+        </div>
+        <div class="section">
+          <h2>モデル <small>VERSION</small></h2>
+          <div class="segment version">
+            <button data-version="052">v0.5.2</button
+            ><button data-version="060">v0.6</button
+            ><button data-version="061" aria-pressed="true">v0.6.1</button>
+          </div>
+        </div>
+        <div class="section">
+          <h2>表示 <small>SHADING</small></h2>
+          <div class="segment">
+            <button data-mode="color" aria-pressed="true">カラー</button
+            ><button data-mode="clay">石膏</button
+            ><button data-mode="wire">ワイヤー</button>
+          </div>
+          <label class="switch"
+            ><input type="checkbox" id="guide" /><span></span>設計図 ②
+            の輪郭を重ねる</label
+          >
+          <div id="diagnostic" hidden>
+            <button data-angle="30">補助 30°</button>
+            <button data-angle="45">指定 45°</button>
+            <span>図②の斜め顔と比較</span>
+          </div>
+          <div class="source">
+            <button type="button" id="pick">手元の原画②を重ねる</button
+            ><input
+              type="file"
+              accept="image/jpeg,image/png,image/webp"
+              id="upload"
+              hidden
+            />
+            <span id="info">端末内のみ</span>
+          </div>
+          <div id="alpha" hidden>
+            <div class="slider">
+              <label for="opacity">原画の濃さ</label
+              ><input
+                id="opacity"
+                type="range"
+                min="0"
+                max="100"
+                value="45"
+              /><button id="unload" title="原画を外す" aria-label="原画を外す">
+                外す
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="section" id="poses">
+          <h2>表情 <small>EXPRESSION</small></h2>
+          <div class="poses">
+            <button data-pose="Neutral" aria-pressed="true">通常</button
+            ><button data-pose="Smile">微笑</button
+            ><button data-pose="Blink">瞬き</button
+            ><button data-pose="Resolve">戦闘</button
+            ><button data-pose="Open">口を開く</button>
+          </div>
+          <div class="slider">
+            <label for="weight">表情の強さ</label
+            ><input
+              id="weight"
+              type="range"
+              min="0"
+              max="100"
+              value="100"
+            /><output id="strength">100%</output>
+          </div>
+          <div class="slider">
+            <label for="gaze">視線</label
+            ><input
+              id="gaze"
+              type="range"
+              min="-100"
+              max="100"
+              value="0"
+            /><output id="eye">正面</output>
+          </div>
+        </div>
+        <p class="legacy" hidden>
+          旧版は顔パーツの高さを揃えて表示します。v0.5.2の後頭部は髪と一緒に外れるため、側面・背面は顔の裏面が見えます。表情と視線の調整は
+          v0.6.1 で使えます。
+        </p>
+      </aside>
+    </main>
+    <footer>
+      <span>ドラッグで回転　 ·　 スクロールで拡大縮小</span
+      ><a href="./THIRD_PARTY_NOTICES.txt">ライセンス</a
+      ><a href="./SerenaHead.blend" download>Blender 原型を保存　↓</a>
+    </footer>
+    <dialog>
+      <section class="dialogTop">
+        <h2>比較資料</h2>
+        <button aria-label="閉じる" id="close">✕</button>
+      </section>
+      <div class="tabrow">
+        <button data-img="comparison" aria-pressed="true">旧版と新版</button
+        ><button data-img="overlay">輪郭の重ね合わせ</button
+        ><button data-img="blender">Blender</button
+        ><button data-img="expression">表情</button
+        ><button data-img="detail">目元</button
+        ><button data-img="topology">面の流れ</button
+        ><button data-img="passes">修正履歴</button>
+      </div>
+      <p>
+        設計図②の輪郭線は添付画像から手で採寸しました。画像を選ぶと原寸で開きます。
+      </p>
+      <div id="provided" hidden>
+        <p>原画②　端末内で選択した画像</p>
+        <img id="sheet" alt="手元の原画②" />
+      </div>
+      <a id="original" href="./comparison.jpg" target="_blank"
+        ><img id="board" alt="比較資料"
+      /></a>
+    </dialog>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>
