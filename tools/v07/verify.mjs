@@ -39,6 +39,23 @@ try {
       String(a).padStart(3, "0") + "°",
     );
   await angle(45);
+  await get("plate").evaluate(async (panel) => {
+    const tick = () =>
+      new Promise((resolve) =>
+        requestAnimationFrame(() => requestAnimationFrame(resolve)),
+      );
+    panel.style.display = "none";
+    await tick();
+    panel.style.display = "";
+    await tick();
+  });
+  const box = (await get("outline").getAttribute("viewBox"))
+    .split(" ")
+    .map(Number);
+  assert.ok(
+    box.length === 4 && box.every(Number.isFinite) && box[2] > 0 && box[3] > 0,
+  );
+  report.restoredViewBox = box;
   await page.locator('#views [data-angle="30"]').click();
   await angle(30);
   assert.equal(
@@ -110,11 +127,18 @@ try {
   }
   await get("phase").fill("65");
   assert.equal(await get("phaseLabel").textContent(), "65%");
-  await get("play").click();
-  await page.waitForFunction(
-    () => document.querySelector("#phase").value !== "65",
-  );
-  await get("play").evaluate((b) => b.click());
+  // Pause in the browser as soon as the first new frame arrives.
+  // This also works on slow software rendering hosts.
+  const updated = await get("play").evaluate(async (b) => {
+    b.click();
+    for (let i = 0; i < 10; i++) {
+      await new Promise((resolve) => requestAnimationFrame(resolve));
+      if (document.querySelector("#phase").value !== "65") break;
+    }
+    b.click();
+    return document.querySelector("#phase").value;
+  });
+  assert.notEqual(updated, "65");
   await get("sway").evaluate((b) => b.click());
   await page.locator('[data-pose="T"]').click();
   console.log("poses verified");
@@ -158,7 +182,10 @@ try {
     isMobile: true,
   });
   phone.on("pageerror", (e) => errors.push(e.message));
-  phone.setDefaultTimeout(80000);
+  phone.on("console", (m) => {
+    if (m.type() === "error") errors.push(m.text().slice(0, 300));
+  });
+  phone.setDefaultTimeout(120000);
   await phone.goto(base + "/?model=Game");
   await phone.locator("#loading").waitFor({ state: "hidden" });
   report.touch = [];

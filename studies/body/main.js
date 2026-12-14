@@ -40,6 +40,8 @@ const views = {
   detail: [165, 80],
 };
 function draw() {
+  // A hidden or transitioning stage can briefly have no drawable area.
+  if (!canvas.width || !canvas.height) return;
   const { view, angle, zoom = 1, pitch = 0 } = state;
   const [h, y, x = 0] = views[view];
   const aspect = canvas.width / canvas.height;
@@ -182,8 +184,18 @@ async function display(change) {
   draw();
 }
 function resize() {
-  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
-  renderer.setSize(plate.clientWidth, plate.clientHeight, false);
+  const width = plate.clientWidth,
+    height = plate.clientHeight;
+  if (!width || !height) return;
+  const ratio = Math.min(devicePixelRatio || 1, 2);
+  if (
+    renderer.getPixelRatio() === ratio &&
+    canvas.width === Math.floor(width * ratio) &&
+    canvas.height === Math.floor(height * ratio)
+  )
+    return;
+  renderer.setPixelRatio(ratio);
+  renderer.setSize(width, height, false);
   if (current && !busy) draw();
 }
 function animate(t) {
