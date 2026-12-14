@@ -1,0 +1,531 @@
+{
+  "browser": "131.0.6778.0",
+  "device": "Playwright, software rendering, fixed samples",
+  "samples": {
+    "face": {
+      "width": 670,
+      "height": 644,
+      "measures": [
+        {
+          "version": "Game",
+          "pose": "stand",
+          "angle": 0,
+          "phase": 0,
+          "view": "face",
+          "mode": "old",
+          "calls": 10,
+          "triangles": 130554
+        },
+        {
+          "version": "Game",
+          "pose": "stand",
+          "angle": 45,
+          "phase": 0,
+          "view": "face",
+          "mode": "old",
+          "calls": 10,
+          "triangles": 130554
+        },
+        {
+          "version": "Game",
+          "pose": "stand",
+          "angle": 0,
+          "phase": 0,
+          "view": "face",
+          "mode": "color",
+          "calls": 11,
+          "triangles": 173618
+        },
+        {
+          "version": "Game",
+          "pose": "stand",
+          "angle": 45,
+          "phase": 0,
+          "view": "face",
+          "mode": "color",
+          "calls": 11,
+          "triangles": 173618
+        }
+      ]
+    },
+    "hair": {
+      "width": 584,
+      "height": 576,
+      "measures": [
+        {
+          "version": "Game",
+          "pose": "stand",
+          "angle": 90,
+          "phase": 0,
+          "view": "face",
+          "mode": "old",
+          "calls": 10,
+          "triangles": 130554
+        },
+        {
+          "version": "Game",
+          "pose": "stand",
+          "angle": 180,
+          "phase": 0,
+          "view": "hair",
+          "mode": "old",
+          "calls": 10,
+          "triangles": 130554
+        },
+        {
+          "version": "Game",
+          "pose": "stand",
+          "angle": 0,
+          "phase": 0,
+          "view": "hair",
+          "mode": "old",
+          "calls": 10,
+          "triangles": 130554
+        },
+        {
+          "version": "Game",
+          "pose": "stand",
+          "angle": 90,
+          "phase": 0,
+          "view": "face",
+          "mode": "color",
+          "calls": 11,
+          "triangles": 173618
+        },
+        {
+          "version": "Game",
+          "pose": "stand",
+          "angle": 180,
+          "phase": 0,
+          "view": "hair",
+          "mode": "color",
+          "calls": 11,
+          "triangles": 173618
+        },
+        {
+          "version": "Game",
+          "pose": "stand",
+          "angle": 0,
+          "phase": 0,
+          "view": "hair",
+          "mode": "color",
+          "calls": 11,
+          "triangles": 173618
+        }
+      ]
+    },
+    "body": {
+      "width": 520,
+      "height": 916,
+      "measures": [
+        {
+          "version": "Game",
+          "pose": "stand",
+          "angle": 0,
+          "phase": 0,
+          "view": "body",
+          "mode": "old",
+          "calls": 10,
+          "triangles": 130554
+        },
+        {
+          "version": "Game",
+          "pose": "stand",
+          "angle": 180,
+          "phase": 0,
+          "view": "body",
+          "mode": "old",
+          "calls": 10,
+          "triangles": 130554
+        },
+        {
+          "version": "Game",
+          "pose": "stand",
+          "angle": 0,
+          "phase": 0,
+          "view": "body",
+          "mode": "color",
+          "calls": 10,
+          "triangles": 130554
+        },
+        {
+          "version": "Game",
+          "pose": "stand",
+          "angle": 180,
+          "phase": 0,
+          "view": "body",
+          "mode": "color",
+          "calls": 10,
+          "triangles": 130554
+        }
+      ]
+    },
+    "masks": {
+      "width": 438,
+      "height": 450,
+      "measures": [
+        {
+          "version": "Master",
+          "pose": "stand",
+          "angle": 25,
+          "phase": 0,
+          "view": "face",
+          "mode": "base",
+          "expression": "Smile",
+          "calls": 49,
+          "triangles": 259172
+        },
+        {
+          "version": "Master",
+          "pose": "stand",
+          "angle": 0,
+          "phase": 0,
+          "view": "face",
+          "mode": "base",
+          "expression": "Resolve",
+          "light": 95,
+          "calls": 49,
+          "triangles": 259172
+        },
+        {
+          "version": "Master",
+          "pose": "stand",
+          "angle": 0,
+          "phase": 0,
+          "view": "face",
+          "mode": "base",
+          "expression": "Blink",
+          "light": -65,
+          "calls": 49,
+          "triangles": 259172
+        },
+        {
+          "version": "Master",
+          "pose": "stand",
+          "angle": 25,
+          "phase": 0,
+          "view": "face",
+          "mode": "shadow",
+          "expression": "Smile",
+          "calls": 49,
+          "triangles": 259172
+        },
+        {
+          "version": "Master",
+          "pose": "stand",
+          "angle": 0,
+          "phase": 0,
+          "view": "face",
+          "mode": "shadow",
+          "expression": "Resolve",
+          "light": 95,
+          "calls": 49,
+          "triangles": 259172
+        },
+        {
+          "version": "Master",
+          "pose": "stand",
+          "angle": 0,
+          "phase": 0,
+          "view": "face",
+          "mode": "shadow",
+          "expression": "Blink",
+          "light": -65,
+          "calls": 49,
+          "triangles": 259172
+        },
+        {
+          "version": "Master",
+          "pose": "stand",
+          "angle": 25,
+          "phase": 0,
+          "view": "face",
+          "mode": "color",
+          "expression": "Smile",
+          "calls": 50,
+          "triangles": 302236
+        },
+        {
+          "version": "Master",
+          "pose": "stand",
+          "angle": 0,
+          "phase": 0,
+          "view": "face",
+          "mode": "color",
+          "expression": "Resolve",
+          "light": 95,
+          "calls": 50,
+          "triangles": 302236
+        },
+        {
+          "version": "Master",
+          "pose": "stand",
+          "angle": 0,
+          "phase": 0,
+          "view": "face",
+          "mode": "color",
+          "expression": "Blink",
+          "light": -65,
+          "calls": 50,
+          "triangles": 302236
+        }
+      ]
+    },
+    "motion": {
+      "width": 376,
+      "height": 412,
+      "measures": [
+        {
+          "version": "Game",
+          "pose": "idle",
+          "angle": 27,
+          "phase": 0.15,
+          "view": "action",
+          "mode": "color",
+          "calls": 10,
+          "triangles": 130554
+        },
+        {
+          "version": "Game",
+          "pose": "run",
+          "angle": 27,
+          "phase": 0.15,
+          "view": "action",
+          "mode": "color",
+          "calls": 11,
+          "triangles": 133558
+        },
+        {
+          "version": "Game",
+          "pose": "dodge",
+          "angle": 27,
+          "phase": 0.15,
+          "view": "action",
+          "mode": "color",
+          "calls": 11,
+          "triangles": 133558
+        },
+        {
+          "version": "Game",
+          "pose": "strike",
+          "angle": 27,
+          "phase": 0.15,
+          "view": "action",
+          "mode": "color",
+          "calls": 11,
+          "triangles": 133558
+        },
+        {
+          "version": "Game",
+          "pose": "idle",
+          "angle": 27,
+          "phase": 0.36,
+          "view": "action",
+          "mode": "color",
+          "calls": 10,
+          "triangles": 130554
+        },
+        {
+          "version": "Game",
+          "pose": "run",
+          "angle": 27,
+          "phase": 0.36,
+          "view": "action",
+          "mode": "color",
+          "calls": 11,
+          "triangles": 133558
+        },
+        {
+          "version": "Game",
+          "pose": "dodge",
+          "angle": 27,
+          "phase": 0.36,
+          "view": "action",
+          "mode": "color",
+          "calls": 11,
+          "triangles": 133558
+        },
+        {
+          "version": "Game",
+          "pose": "strike",
+          "angle": 27,
+          "phase": 0.36,
+          "view": "action",
+          "mode": "color",
+          "calls": 11,
+          "triangles": 133558
+        },
+        {
+          "version": "Game",
+          "pose": "idle",
+          "angle": 27,
+          "phase": 0.64,
+          "view": "action",
+          "mode": "color",
+          "calls": 10,
+          "triangles": 130554
+        },
+        {
+          "version": "Game",
+          "pose": "run",
+          "angle": 27,
+          "phase": 0.64,
+          "view": "action",
+          "mode": "color",
+          "calls": 11,
+          "triangles": 133558
+        },
+        {
+          "version": "Game",
+          "pose": "dodge",
+          "angle": 27,
+          "phase": 0.64,
+          "view": "action",
+          "mode": "color",
+          "calls": 11,
+          "triangles": 133558
+        },
+        {
+          "version": "Game",
+          "pose": "strike",
+          "angle": 27,
+          "phase": 0.64,
+          "view": "action",
+          "mode": "color",
+          "calls": 11,
+          "triangles": 133558
+        },
+        {
+          "version": "Game",
+          "pose": "idle",
+          "angle": 27,
+          "phase": 0.88,
+          "view": "action",
+          "mode": "color",
+          "calls": 10,
+          "triangles": 130554
+        },
+        {
+          "version": "Game",
+          "pose": "run",
+          "angle": 27,
+          "phase": 0.88,
+          "view": "action",
+          "mode": "color",
+          "calls": 11,
+          "triangles": 133558
+        },
+        {
+          "version": "Game",
+          "pose": "dodge",
+          "angle": 27,
+          "phase": 0.88,
+          "view": "action",
+          "mode": "color",
+          "calls": 11,
+          "triangles": 133558
+        },
+        {
+          "version": "Game",
+          "pose": "strike",
+          "angle": 27,
+          "phase": 0.88,
+          "view": "action",
+          "mode": "color",
+          "calls": 11,
+          "triangles": 133558
+        }
+      ]
+    }
+  },
+  "comparison": [
+    {
+      "version": "Master",
+      "mode": "old",
+      "view": "action",
+      "angle": 0,
+      "pose": "guard",
+      "width": 480,
+      "height": 480,
+      "calls": 53,
+      "triangles": 316312
+    },
+    {
+      "version": "Master",
+      "mode": "old",
+      "view": "face",
+      "angle": 0,
+      "pose": "guard",
+      "width": 590,
+      "height": 610,
+      "calls": 53,
+      "triangles": 316312
+    },
+    {
+      "version": "Master",
+      "mode": "color",
+      "view": "action",
+      "angle": 0,
+      "pose": "guard",
+      "width": 480,
+      "height": 480,
+      "calls": 50,
+      "triangles": 269604
+    },
+    {
+      "version": "Master",
+      "mode": "color",
+      "view": "face",
+      "angle": 0,
+      "pose": "guard",
+      "width": 590,
+      "height": 610,
+      "calls": 51,
+      "triangles": 312668
+    },
+    {
+      "version": "Game",
+      "mode": "old",
+      "view": "action",
+      "angle": 0,
+      "pose": "guard",
+      "width": 480,
+      "height": 480,
+      "calls": 11,
+      "triangles": 133558
+    },
+    {
+      "version": "Game",
+      "mode": "old",
+      "view": "face",
+      "angle": 0,
+      "pose": "guard",
+      "width": 590,
+      "height": 610,
+      "calls": 11,
+      "triangles": 133558
+    },
+    {
+      "version": "Game",
+      "mode": "color",
+      "view": "action",
+      "angle": 0,
+      "pose": "guard",
+      "width": 480,
+      "height": 480,
+      "calls": 11,
+      "triangles": 133558
+    },
+    {
+      "version": "Game",
+      "mode": "color",
+      "view": "face",
+      "angle": 0,
+      "pose": "guard",
+      "width": 590,
+      "height": 610,
+      "calls": 12,
+      "triangles": 176622
+    }
+  ]
+}
