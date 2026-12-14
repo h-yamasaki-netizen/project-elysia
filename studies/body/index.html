@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <title>Serena　全身の検証室 | PROJECT ELYSIA</title>
+    <link rel="icon" type="image/svg+xml" href="../head/star.svg" />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="wordmark">
+        <img src="../head/star.svg" width="32" height="36" alt="" />PROJECT
+        ELYSIA
+      </div>
+      <div class="divider"></div>
+      <div class="sub">Character Studies</div>
+      <nav>
+        <button id="compare">
+          <svg viewBox="0 0 24 24">
+            <rect x="2" y="4" width="8" height="16" rx="1" />
+            <rect x="14" y="4" width="8" height="16" rx="1" /></svg
+          >比較資料
+        </button>
+        <a id="save" class="download" href="./Serena07-Master.glb" download
+          ><svg viewBox="0 0 24 24">
+            <path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4" /></svg
+          >GLB</a
+        >
+      </nav>
+    </header>
+    <main>
+      <section id="stage">
+        <div class="live">
+          <span></span> 3D VIEW <i></i> <b id="modeltag">MASTER</b>
+        </div>
+        <div class="scale" id="degree">000°</div>
+        <div id="plate">
+          <div class="target"></div>
+          <canvas
+            id="model"
+            aria-label="セレナの全身。ドラッグで回転、ピンチかホイールで拡大"
+          ></canvas
+          ><svg id="outline" aria-hidden="true"></svg>
+        </div>
+        <p id="loading" role="status">モデルを読み込み中…</p>
+        <div id="tools">
+          <button id="zoomIn" aria-label="拡大">＋</button
+          ><button id="zoomOut" aria-label="縮小">−</button
+          ><button id="reset" aria-label="正面に戻す">
+            <svg viewBox="0 0 24 24">
+              <path d="M4 5v6h6M4 11a8 8 0 1 1 1 6" />
+            </svg>
+          </button>
+        </div>
+        <div id="views" class="segment" aria-label="視点">
+          <button data-angle="0">正面</button
+          ><button data-angle="30">30°</button
+          ><button data-angle="45">45°</button
+          ><button data-angle="90">側面</button
+          ><button data-angle="180">背面</button>
+        </div>
+      </section>
+      <aside>
+        <div class="intro">
+          <div class="index">V0.7　 /　 FULL BODY</div>
+          <h1>Serena<span>セレナ</span></h1>
+          <p>双剣使い　 ·　 全身の検証</p>
+        </div>
+        <div class="section">
+          <h2>モデル<small>VERSION</small></h2>
+          <div class="segment">
+            <button data-version="Master">マスター</button
+            ><button data-version="Game">ゲーム用</button
+            ><button data-version="Legacy">旧 v0.6</button>
+          </div>
+          <div id="stats"></div>
+        </div>
+        <div class="section">
+          <h2>表示<small>DETAIL</small></h2>
+          <div class="segment">
+            <button data-view="body">全身</button
+            ><button data-view="face">顔</button
+            ><button data-view="hair">髪</button
+            ><button data-view="suit">衣装</button
+            ><button data-view="boots">足元</button>
+          </div>
+          <div class="segment">
+            <button data-mode="color">カラー</button
+            ><button data-mode="clay">石膏</button
+            ><button data-mode="wire">ワイヤー</button>
+          </div>
+          <div class="toggles">
+            <label class="switch"
+              ><input id="hair" type="checkbox" checked /><span></span>髪</label
+            ><label class="switch"
+              ><input id="swords" type="checkbox" /><span></span>双剣</label
+            ><label class="switch"
+              ><input id="sway" type="checkbox" checked /><span></span
+              >揺れ</label
+            >
+          </div>
+          <label class="switch"
+            ><input id="guide" type="checkbox" /><span></span
+            >設計図⑤と重ねる</label
+          >
+          <div class="slider" id="alpha" hidden>
+            <label for="opacity">原画の濃さ</label
+            ><input
+              type="range"
+              min="0"
+              max="100"
+              id="opacity"
+              value="40"
+            /><output id="percent">40%</output>
+          </div>
+        </div>
+        <div class="section">
+          <h2>姿勢と動作<small>MOTION</small></h2>
+          <div class="poses">
+            <button data-pose="T">Tポーズ</button
+            ><button data-pose="stand">自然立ち</button
+            ><button data-pose="guard">構え</button
+            ><button data-pose="run">走行</button
+            ><button data-pose="dodge">回避</button
+            ><button data-pose="strike">攻撃</button>
+          </div>
+          <div class="slider">
+            <button id="play">▶ 再生</button
+            ><input
+              aria-label="動作の位置"
+              type="range"
+              min="0"
+              max="100"
+              id="phase"
+            /><output id="phaseLabel">0%</output>
+          </div>
+          <div class="picker">
+            <label for="expression">表情</label
+            ><select id="expression">
+              <option value="Neutral">通常</option>
+              <option value="Blink">まばたき</option>
+              <option value="Resolve">決意</option>
+              <option value="Smile">微笑み</option>
+              <option value="Open">開口</option>
+              <option value="GazeLeft">視線左</option>
+              <option value="GazeRight">視線右</option>
+            </select>
+          </div>
+        </div>
+      </aside>
+    </main>
+    <footer>
+      <span>ドラッグで回転　 ·　 スクロールで拡大縮小</span
+      ><a href="./THIRD_PARTY_NOTICES.txt">ライセンス</a
+      ><a id="blend" href="./Serena07-Master.blend" download
+        >Blender 原型を保存　↓</a
+      >
+    </footer>
+    <dialog>
+      <section class="dialogTop">
+        <h2>比較資料</h2>
+        <button aria-label="閉じる" id="close">✕</button>
+      </section>
+      <div class="tabrow">
+        <button data-img="turn">全身</button
+        ><button data-img="portrait">顔・髪</button
+        ><button data-img="tailoring">衣装・双剣</button
+        ><button data-img="overlay">重ね合わせ</button
+        ><button data-img="motion">動作</button
+        ><button data-img="lod">LOD</button
+        ><button data-img="passes">制作経過</button>
+      </div>
+      <div class="tabrow originals">
+        <span>原画</span> <button data-img="01_face_turnaround">① 顔</button
+        ><button data-img="02_head_base">② 頭部</button>
+        <button data-img="03_hair_breakdown">③ 髪</button
+        ><button data-img="04_facial_details">④ 目</button>
+        <button data-img="05_fullbody">⑤ 全身</button
+        ><button data-img="06_costume_parts">⑥ 衣装</button>
+      </div>
+      <p id="caption">画像を選択すると原寸で開きます。</p>
+      <a id="original" target="_blank" rel="noopener"
+        ><img id="board" alt="セレナの設計図と描画結果"
+      /></a>
+    </dialog>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>

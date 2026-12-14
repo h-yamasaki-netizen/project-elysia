@@ -1,0 +1,232 @@
+{
+  "0": {
+    "spans": {
+      "draw": {
+        "crown": 117,
+        "ornament": 104,
+        "hands": 450,
+        "waistAndHair": 201,
+        "hipDrapes": 171,
+        "drapes": 218,
+        "feet": 50
+      },
+      "Legacy": {
+        "crown": 121,
+        "ornament": 140,
+        "hands": 452,
+        "waistAndHair": 182,
+        "hipDrapes": 160,
+        "drapes": 221,
+        "feet": 101
+      },
+      "Master": {
+        "crown": 115,
+        "ornament": 95,
+        "hands": 440,
+        "waistAndHair": 200,
+        "hipDrapes": 175,
+        "drapes": 229,
+        "feet": 57
+      },
+      "Game": {
+        "crown": 115,
+        "ornament": 95,
+        "hands": 440,
+        "waistAndHair": 199,
+        "hipDrapes": 175,
+        "drapes": 229,
+        "feet": 57
+      }
+    },
+    "lodSilhouetteIoU": 0.9945,
+    "inkCoverage": {
+      "Legacy": 0.839,
+      "Master": 0.9535,
+      "Game": 0.9515
+    }
+  },
+  "30": {
+    "spans": {
+      "draw": {
+        "crown": 103,
+        "ornament": 106,
+        "hands": 379,
+        "waistAndHair": 197,
+        "hipDrapes": 163,
+        "drapes": 213,
+        "feet": 66
+      },
+      "Legacy": {
+        "crown": 105,
+        "ornament": 121,
+        "hands": 391,
+        "waistAndHair": 168,
+        "hipDrapes": 180,
+        "drapes": 217,
+        "feet": 109
+      },
+      "Master": {
+        "crown": 114,
+        "ornament": 100,
+        "hands": 383,
+        "waistAndHair": 186,
+        "hipDrapes": 188,
+        "drapes": 203,
+        "feet": 67
+      },
+      "Game": {
+        "crown": 114,
+        "ornament": 100,
+        "hands": 383,
+        "waistAndHair": 184,
+        "hipDrapes": 188,
+        "drapes": 203,
+        "feet": 67
+      }
+    },
+    "lodSilhouetteIoU": 0.9958,
+    "inkCoverage": {
+      "Legacy": 0.817,
+      "Master": 0.9015,
+      "Game": 0.9
+    }
+  },
+  "45": {
+    "spans": {
+      "draw": {
+        "crown": 103,
+        "ornament": 106,
+        "hands": 379,
+        "waistAndHair": 197,
+        "hipDrapes": 163,
+        "drapes": 213,
+        "feet": 66
+      },
+      "Legacy": {
+        "crown": 89,
+        "ornament": 108,
+        "hands": 320,
+        "waistAndHair": 172,
+        "hipDrapes": 189,
+        "drapes": 209,
+        "feet": 111
+      },
+      "Master": {
+        "crown": 108,
+        "ornament": 104,
+        "hands": 318,
+        "waistAndHair": 161,
+        "hipDrapes": 182,
+        "drapes": 184,
+        "feet": 72
+      },
+      "Game": {
+        "crown": 108,
+        "ornament": 103,
+        "hands": 317,
+        "waistAndHair": 161,
+        "hipDrapes": 181,
+        "drapes": 184,
+        "feet": 72
+      }
+    },
+    "lodSilhouetteIoU": 0.9932,
+    "inkCoverage": {
+      "Legacy": 0.8471,
+      "Master": 0.8671,
+      "Game": 0.8642
+    }
+  },
+  "90": {
+    "spans": {
+      "draw": {
+        "crown": 99,
+        "ornament": 108,
+        "hands": 118,
+        "waistAndHair": 142,
+        "hipDrapes": 101,
+        "drapes": 95,
+        "feet": 51
+      },
+      "Legacy": {
+        "crown": 88,
+        "ornament": 111,
+        "hands": 155,
+        "waistAndHair": 185,
+        "hipDrapes": 173,
+        "drapes": 177,
+        "feet": 86
+      },
+      "Master": {
+        "crown": 93,
+        "ornament": 100,
+        "hands": 147,
+        "waistAndHair": 152,
+        "hipDrapes": 108,
+        "drapes": 100,
+        "feet": 68
+      },
+      "Game": {
+        "crown": 93,
+        "ornament": 100,
+        "hands": 147,
+        "waistAndHair": 152,
+        "hipDrapes": 108,
+        "drapes": 100,
+        "feet": 67
+      }
+    },
+    "lodSilhouetteIoU": 0.992,
+    "inkCoverage": {
+      "Legacy": 0.9172,
+      "Master": 0.9093,
+      "Game": 0.9057
+    }
+  },
+  "180": {
+    "spans": {
+      "draw": {
+        "crown": 116,
+        "ornament": 96,
+        "hands": 444,
+        "waistAndHair": 183,
+        "hipDrapes": 172,
+        "drapes": 222,
+        "feet": 49
+      },
+      "Legacy": {
+        "crown": 121,
+        "ornament": 140,
+        "hands": 452,
+        "waistAndHair": 182,
+        "hipDrapes": 160,
+        "drapes": 221,
+        "feet": 101
+      },
+      "Master": {
+        "crown": 115,
+        "ornament": 95,
+        "hands": 440,
+        "waistAndHair": 199,
+        "hipDrapes": 175,
+        "drapes": 229,
+        "feet": 57
+      },
+      "Game": {
+        "crown": 115,
+        "ornament": 95,
+        "hands": 440,
+        "waistAndHair": 198,
+        "hipDrapes": 175,
+        "drapes": 229,
+        "feet": 57
+      }
+    },
+    "lodSilhouetteIoU": 0.9945,
+    "inkCoverage": {
+      "Legacy": 0.8458,
+      "Master": 0.9578,
+      "Game": 0.956
+    }
+  }
+}

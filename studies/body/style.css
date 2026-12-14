@@ -1,0 +1,109 @@
+@import "../contour/style.css";
+#stats {
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  font-size: 11px;
+  letter-spacing: 0.03em;
+  margin-top: 7px;
+  color: var(--secondary);
+}
+.segment + .segment {
+  margin-top: 9px;
+}
+.toggles,
+.picker {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.picker {
+  justify-content: space-between;
+  margin-top: 12px;
+  font-size: 13px;
+}
+select {
+  font: inherit;
+  border-radius: 6px;
+  padding: 6px 13px;
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  flex: 1;
+}
+#play {
+  border-radius: 5px;
+  background: #5b4a78;
+  color: white;
+  padding: 5px 8px;
+  white-space: nowrap;
+  font-size: 12px;
+}
+#play:disabled {
+  opacity: 0.45;
+}
+#plate {
+  inset: 38px 12px 65px;
+}
+#stage {
+  overflow: hidden;
+}
+#outline {
+  pointer-events: none;
+}
+#views button {
+  min-width: 55px;
+}
+#alpha[hidden] {
+  display: none;
+}
+#phase {
+  min-width: 60px;
+}
+.poses {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+}
+.poses button {
+  padding: 7px 3px;
+}
+aside {
+  padding: 21px 24px;
+}
+.section {
+  padding-top: 12px;
+  margin-top: 12px;
+}
+h1 {
+  font-size: 48px;
+  margin: 5px 0;
+}
+h2 {
+  margin-bottom: 9px;
+}
+@media (max-width: 800px), (max-height: 560px) {
+  #plate {
+    inset: 25px 4px 44px;
+  }
+  #views button {
+    min-width: 44px;
+  }
+  aside {
+    padding: 14px 16px;
+  }
+}
+@media (max-height: 560px) and (orientation: landscape) {
+  #views button {
+    min-width: 39px;
+  }
+  #plate {
+    inset: 15px 4px 37px;
+  }
+}
+@media (min-width: 801px) and (min-height: 561px) {
+  #stage {
+    min-height: 640px;
+  }
+}
+#tools {
+  z-index: 2;
+}
