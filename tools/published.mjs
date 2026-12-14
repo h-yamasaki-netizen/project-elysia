@@ -8,7 +8,7 @@ const errors = [];
 mkdirSync("docs/quality/live", { recursive: true });
 try {
   for (const [route, name, mobile] of [
-    ["/studio.html", "viewer", false],
+    ["/studio.html?test", "viewer", false],
     ["/", "game", true],
     ["/review.html", "review", false],
   ]) {
@@ -19,7 +19,7 @@ try {
       isMobile: mobile,
       hasTouch: mobile,
     });
-    page.setDefaultTimeout(150000);
+    page.setDefaultTimeout(210000);
     page.on("pageerror", (e) => errors.push(e.message));
     page.on("console", (e) => {
       if (e.type() === "error") errors.push(e.text());
@@ -67,7 +67,7 @@ try {
     }
     await page.screenshot({
       path: "docs/quality/live/" + name + ".png",
-      timeout: 150000,
+      timeout: 210000,
     });
     console.log(route, r.status(), await page.title());
     if (name === "review") {

@@ -1,7 +1,7 @@
 import before from "../docs/screenshots/before/timing.json";
 import after from "../docs/screenshots/after/timing.json";
 const frames = import.meta.glob<string>(
-  "../docs/screenshots/{before,after}/{play,side}*.jpg",
+  "../docs/screenshots/{before,after}/{play,side}[0-9][0-9].jpg",
   { eager: true, query: "?url", import: "default" },
 );
 const id = (s: string) => document.getElementById(s)!;
