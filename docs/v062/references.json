@@ -1,0 +1,61 @@
+{
+  "source": "serena_references.zip",
+  "bytes": 699646,
+  "sha256": "bc5887647d3123d75624bca204b172bdea00f3d3c981fa42d773e71c1b68a6ed",
+  "images": [
+    {
+      "path": "docs/references/serena/01_face_turnaround.webp",
+      "sheet": 1,
+      "spec": "IMG_9029.webp",
+      "width": 1536,
+      "height": 864,
+      "bytes": 148674,
+      "sha256": "e2af4fe39e6789876a990462fc43e4d4c2f1ba445755e487051b1f7089514be1"
+    },
+    {
+      "path": "docs/references/serena/02_head_base.webp",
+      "sheet": 2,
+      "spec": "IMG_9030.webp",
+      "width": 1536,
+      "height": 864,
+      "bytes": 71926,
+      "sha256": "056cbfaec02a064756860cec9b51943faf35af48f05c50a4716a30dc9cd241f9"
+    },
+    {
+      "path": "docs/references/serena/03_hair_breakdown.webp",
+      "sheet": 3,
+      "spec": "IMG_9031.webp",
+      "width": 1536,
+      "height": 864,
+      "bytes": 121848,
+      "sha256": "280c4c97141ffa2266b911047ccb2186e36aaa649ec54880930f160a114689f6"
+    },
+    {
+      "path": "docs/references/serena/04_facial_details.webp",
+      "sheet": 4,
+      "spec": "IMG_9032.webp",
+      "width": 1536,
+      "height": 864,
+      "bytes": 96126,
+      "sha256": "126378f1ee4dab95ae85d5e4f4e82b1d4669b15170298a996877cba50a9c77db"
+    },
+    {
+      "path": "docs/references/serena/05_fullbody.webp",
+      "sheet": 5,
+      "spec": "IMG_9033.webp",
+      "width": 1536,
+      "height": 864,
+      "bytes": 133054,
+      "sha256": "6839217cd3c0cbdbb7ce197e30c8a874d6634996c5ae7137df59a9da38e03141"
+    },
+    {
+      "path": "docs/references/serena/06_costume_parts.webp",
+      "sheet": 6,
+      "spec": "IMG_9034.webp",
+      "width": 1536,
+      "height": 864,
+      "bytes": 127298,
+      "sha256": "e4d880be8843a69a6368e794a835f4e53f29edaaf35f6b01a5b94b39ed900504"
+    }
+  ]
+}
