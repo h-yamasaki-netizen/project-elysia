@@ -1,0 +1,218 @@
+[
+  {
+    "file": "assets/characters/v073/Serena073-A-Game.glb",
+    "bytes": 6521764,
+    "sha256": "7b1891e3b7bcbc6857912039ce94aa328dcbb35209a662be8b00f60f8c5c8712",
+    "triangles": 133558,
+    "hairMeshTriangles": 24238,
+    "faceAttributesMatchedBytes": 1370212,
+    "unchangedRigAndClips": true,
+    "morphs": [
+      "Blink.L",
+      "Blink.R",
+      "GazeLeft",
+      "GazeRight",
+      "Lower.L",
+      "Lower.R",
+      "Open",
+      "Resolve",
+      "Smile",
+      "Upper.L",
+      "Upper.R"
+    ],
+    "joints": 71,
+    "images": [
+      {
+        "name": "Serena • Woven Light",
+        "sha256": "7a16ad86ddb6ec495c774184f3223df609183af3082e8eb10b00022d40c9c528"
+      },
+      {
+        "name": "Lagoon • 063",
+        "sha256": "a7ad434927be50e68072cde1ce75fdd954c8c83365f0e3ce8e594d9af5b657fb"
+      },
+      {
+        "name": "Sclera • 063",
+        "sha256": "6699fd054cb366c14b72b3f617f88959c1d4cf252cecfd453da2aedcf0fc701e"
+      },
+      {
+        "name": "Anthelix • baked",
+        "sha256": "15dee5f4d9f7de4ba8a9c525bba3646bd796fc5adbc103adb4c7228d963c43c2"
+      },
+      {
+        "name": "Porcelain • 062",
+        "sha256": "06a85ecbd7b0cb21b2fbd3e6293d32ae957a37c3f02b572f2afaf039b72834f3"
+      }
+    ],
+    "validation": {
+      "numErrors": 0,
+      "numWarnings": 3,
+      "numInfos": 3,
+      "codes": {
+        "UNUSED_OBJECT": 3,
+        "NODE_SKINNED_MESH_NON_ROOT": 3
+      }
+    }
+  },
+  {
+    "file": "assets/characters/v073/Serena073-B-Game.glb",
+    "bytes": 7043996,
+    "sha256": "81b1d1ce843a5e81b6e5f916d608e62f5cce2165c2441797194904b32204749d",
+    "triangles": 147688,
+    "hairMeshTriangles": 38368,
+    "faceAttributesMatchedBytes": 0,
+    "unchangedRigAndClips": true,
+    "morphs": [
+      "Blink.L",
+      "Blink.R",
+      "GazeLeft",
+      "GazeRight",
+      "Lower.L",
+      "Lower.R",
+      "Open",
+      "Resolve",
+      "Smile",
+      "Upper.L",
+      "Upper.R"
+    ],
+    "joints": 71,
+    "images": [
+      {
+        "name": "Serena • Woven Light",
+        "sha256": "0a985901da15a2d0ee7f9bb12206c5e86d90027ef4d27bf562e159bc492bbe7e"
+      },
+      {
+        "name": "B • Star lagoon",
+        "sha256": "e4d08f04d91dba8e6067300b686bfeeaa0baa3648bd71461cc5dd952eee1d44b"
+      },
+      {
+        "name": "B • Sclera",
+        "sha256": "3dc66b2dd769e1c71526122e26b2fed638db578564bc02249a354d07f6a48823"
+      },
+      {
+        "name": "Anthelix • baked",
+        "sha256": "15dee5f4d9f7de4ba8a9c525bba3646bd796fc5adbc103adb4c7228d963c43c2"
+      },
+      {
+        "name": "B • Apricot",
+        "sha256": "673dcd277c80002e4446c4d235bad38a7d1f4387bb07edffe94a97c576abe9cc"
+      }
+    ],
+    "validation": {
+      "numErrors": 0,
+      "numWarnings": 3,
+      "numInfos": 3,
+      "codes": {
+        "UNUSED_OBJECT": 3,
+        "NODE_SKINNED_MESH_NON_ROOT": 3
+      }
+    }
+  },
+  {
+    "file": "assets/characters/v073/Serena073-A-Master.glb",
+    "bytes": 14993008,
+    "sha256": "9af85c4870b6afe8a8b62f0f03fe645f754b4a14fc4c4b24f4d147d2ac15babb",
+    "triangles": 269604,
+    "hairMeshTriangles": 71552,
+    "faceAttributesMatchedBytes": 1296416,
+    "unchangedRigAndClips": true,
+    "morphs": [
+      "Blink.L",
+      "Blink.R",
+      "GazeLeft",
+      "GazeRight",
+      "Lower.L",
+      "Lower.R",
+      "Open",
+      "Resolve",
+      "Smile",
+      "Upper.L",
+      "Upper.R"
+    ],
+    "joints": 71,
+    "images": [
+      {
+        "name": "Serena • Woven Light",
+        "sha256": "4e5ff23452975d88fdfcc3b8c3a8f0863e5974607476bf5445785124e65eb015"
+      },
+      {
+        "name": "Lagoon • 063",
+        "sha256": "a7ad434927be50e68072cde1ce75fdd954c8c83365f0e3ce8e594d9af5b657fb"
+      },
+      {
+        "name": "Sclera • 063",
+        "sha256": "6699fd054cb366c14b72b3f617f88959c1d4cf252cecfd453da2aedcf0fc701e"
+      },
+      {
+        "name": "Anthelix • baked",
+        "sha256": "15dee5f4d9f7de4ba8a9c525bba3646bd796fc5adbc103adb4c7228d963c43c2"
+      },
+      {
+        "name": "Porcelain • 062",
+        "sha256": "06a85ecbd7b0cb21b2fbd3e6293d32ae957a37c3f02b572f2afaf039b72834f3"
+      }
+    ],
+    "validation": {
+      "numErrors": 0,
+      "numWarnings": 12,
+      "numInfos": 29,
+      "codes": {
+        "UNUSED_OBJECT": 29,
+        "NODE_SKINNED_MESH_NON_ROOT": 12
+      }
+    }
+  },
+  {
+    "file": "assets/characters/v073/Serena073-B-Master.glb",
+    "bytes": 16098364,
+    "sha256": "9e0a02f64af3745d0d56d8f521eb53dd6d86b38b6c0aac00921dbe11445cb52c",
+    "triangles": 298072,
+    "hairMeshTriangles": 100020,
+    "faceAttributesMatchedBytes": 0,
+    "unchangedRigAndClips": true,
+    "morphs": [
+      "Blink.L",
+      "Blink.R",
+      "GazeLeft",
+      "GazeRight",
+      "Lower.L",
+      "Lower.R",
+      "Open",
+      "Resolve",
+      "Smile",
+      "Upper.L",
+      "Upper.R"
+    ],
+    "joints": 71,
+    "images": [
+      {
+        "name": "Serena • Woven Light",
+        "sha256": "5227b061b02e0ca9631a794144f71dfe20f023c419adf726f2a0241e143e4eca"
+      },
+      {
+        "name": "B • Star lagoon",
+        "sha256": "e4d08f04d91dba8e6067300b686bfeeaa0baa3648bd71461cc5dd952eee1d44b"
+      },
+      {
+        "name": "B • Sclera",
+        "sha256": "3dc66b2dd769e1c71526122e26b2fed638db578564bc02249a354d07f6a48823"
+      },
+      {
+        "name": "Anthelix • baked",
+        "sha256": "15dee5f4d9f7de4ba8a9c525bba3646bd796fc5adbc103adb4c7228d963c43c2"
+      },
+      {
+        "name": "B • Apricot",
+        "sha256": "01f382cfefc01779da555ae3a10b4d2fe7f6ca47396eb7c2ceebac756464bc25"
+      }
+    ],
+    "validation": {
+      "numErrors": 0,
+      "numWarnings": 12,
+      "numInfos": 29,
+      "codes": {
+        "UNUSED_OBJECT": 29,
+        "NODE_SKINNED_MESH_NON_ROOT": 12
+      }
+    }
+  }
+]

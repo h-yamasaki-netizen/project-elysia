@@ -1,0 +1,1025 @@
+{
+  "browser": "131.0.6778.0",
+  "scope": "Game の静止姿勢。各モデル・各角度で、髪と髪飾りを非表示にした状態で奥の瞳の青色だった画素のうち、通常表示でも同じ位置で青色の条件を満たした割合。瞳の全体面積、形状の類似度、主観的な品質評価は含めない。描画環境や影で値は変動する。",
+  "settings": {
+    "width": 760,
+    "height": 760,
+    "view": "face",
+    "pose": "stand",
+    "phase": 0,
+    "expression": "Neutral",
+    "mode": "color",
+    "version": "Game"
+  },
+  "rule": "G − R > threshold, B − R > threshold, B > 106. crop = [x, y, width, height] from top left. Percent rounded to nearest integer. without counts eligible pixels with hair disabled, visible counts those still eligible with hair enabled.",
+  "measures": [
+    {
+      "variant": "Old",
+      "angle": 15,
+      "crop": [
+        164,
+        360,
+        190,
+        96
+      ],
+      "threshold": 40,
+      "without": 658,
+      "visible": 658,
+      "percent": 100,
+      "sensitivity": [
+        {
+          "threshold": 25,
+          "without": 725,
+          "visible": 725,
+          "percent": 100
+        },
+        {
+          "threshold": 55,
+          "without": 567,
+          "visible": 567,
+          "percent": 100
+        }
+      ]
+    },
+    {
+      "variant": "Old",
+      "angle": 25,
+      "crop": [
+        136,
+        360,
+        190,
+        96
+      ],
+      "threshold": 40,
+      "without": 571,
+      "visible": 571,
+      "percent": 100,
+      "sensitivity": [
+        {
+          "threshold": 25,
+          "without": 628,
+          "visible": 628,
+          "percent": 100
+        },
+        {
+          "threshold": 55,
+          "without": 494,
+          "visible": 494,
+          "percent": 100
+        }
+      ]
+    },
+    {
+      "variant": "Old",
+      "angle": 30,
+      "crop": [
+        136,
+        360,
+        190,
+        96
+      ],
+      "threshold": 40,
+      "without": 518,
+      "visible": 518,
+      "percent": 100,
+      "sensitivity": [
+        {
+          "threshold": 25,
+          "without": 568,
+          "visible": 568,
+          "percent": 100
+        },
+        {
+          "threshold": 55,
+          "without": 455,
+          "visible": 455,
+          "percent": 100
+        }
+      ]
+    },
+    {
+      "variant": "Old",
+      "angle": 35,
+      "crop": [
+        136,
+        360,
+        190,
+        96
+      ],
+      "threshold": 40,
+      "without": 461,
+      "visible": 426,
+      "percent": 92,
+      "sensitivity": [
+        {
+          "threshold": 25,
+          "without": 514,
+          "visible": 478,
+          "percent": 93
+        },
+        {
+          "threshold": 55,
+          "without": 403,
+          "visible": 376,
+          "percent": 93
+        }
+      ]
+    },
+    {
+      "variant": "Old",
+      "angle": 40,
+      "crop": [
+        136,
+        360,
+        190,
+        96
+      ],
+      "threshold": 40,
+      "without": 396,
+      "visible": 267,
+      "percent": 67,
+      "sensitivity": [
+        {
+          "threshold": 25,
+          "without": 460,
+          "visible": 304,
+          "percent": 66
+        },
+        {
+          "threshold": 55,
+          "without": 353,
+          "visible": 228,
+          "percent": 65
+        }
+      ]
+    },
+    {
+      "variant": "Old",
+      "angle": 45,
+      "crop": [
+        136,
+        360,
+        190,
+        96
+      ],
+      "threshold": 40,
+      "without": 336,
+      "visible": 116,
+      "percent": 35,
+      "sensitivity": [
+        {
+          "threshold": 25,
+          "without": 385,
+          "visible": 145,
+          "percent": 38
+        },
+        {
+          "threshold": 55,
+          "without": 298,
+          "visible": 100,
+          "percent": 34
+        }
+      ]
+    },
+    {
+      "variant": "Old",
+      "angle": -15,
+      "crop": [
+        406,
+        360,
+        190,
+        96
+      ],
+      "threshold": 40,
+      "without": 653,
+      "visible": 468,
+      "percent": 72,
+      "sensitivity": [
+        {
+          "threshold": 25,
+          "without": 715,
+          "visible": 528,
+          "percent": 74
+        },
+        {
+          "threshold": 55,
+          "without": 567,
+          "visible": 396,
+          "percent": 70
+        }
+      ]
+    },
+    {
+      "variant": "Old",
+      "angle": -25,
+      "crop": [
+        434,
+        360,
+        190,
+        96
+      ],
+      "threshold": 40,
+      "without": 553,
+      "visible": 178,
+      "percent": 32,
+      "sensitivity": [
+        {
+          "threshold": 25,
+          "without": 613,
+          "visible": 203,
+          "percent": 33
+        },
+        {
+          "threshold": 55,
+          "without": 491,
+          "visible": 148,
+          "percent": 30
+        }
+      ]
+    },
+    {
+      "variant": "Old",
+      "angle": -30,
+      "crop": [
+        434,
+        360,
+        190,
+        96
+      ],
+      "threshold": 40,
+      "without": 506,
+      "visible": 73,
+      "percent": 14,
+      "sensitivity": [
+        {
+          "threshold": 25,
+          "without": 561,
+          "visible": 89,
+          "percent": 16
+        },
+        {
+          "threshold": 55,
+          "without": 447,
+          "visible": 58,
+          "percent": 13
+        }
+      ]
+    },
+    {
+      "variant": "Old",
+      "angle": -35,
+      "crop": [
+        434,
+        360,
+        190,
+        96
+      ],
+      "threshold": 40,
+      "without": 455,
+      "visible": 139,
+      "percent": 31,
+      "sensitivity": [
+        {
+          "threshold": 25,
+          "without": 506,
+          "visible": 159,
+          "percent": 31
+        },
+        {
+          "threshold": 55,
+          "without": 398,
+          "visible": 120,
+          "percent": 30
+        }
+      ]
+    },
+    {
+      "variant": "Old",
+      "angle": -40,
+      "crop": [
+        434,
+        360,
+        190,
+        96
+      ],
+      "threshold": 40,
+      "without": 398,
+      "visible": 250,
+      "percent": 63,
+      "sensitivity": [
+        {
+          "threshold": 25,
+          "without": 443,
+          "visible": 274,
+          "percent": 62
+        },
+        {
+          "threshold": 55,
+          "without": 350,
+          "visible": 230,
+          "percent": 66
+        }
+      ]
+    },
+    {
+      "variant": "Old",
+      "angle": -45,
+      "crop": [
+        434,
+        360,
+        190,
+        96
+      ],
+      "threshold": 40,
+      "without": 338,
+      "visible": 291,
+      "percent": 86,
+      "sensitivity": [
+        {
+          "threshold": 25,
+          "without": 372,
+          "visible": 317,
+          "percent": 85
+        },
+        {
+          "threshold": 55,
+          "without": 293,
+          "visible": 263,
+          "percent": 90
+        }
+      ]
+    },
+    {
+      "variant": "A",
+      "angle": 15,
+      "crop": [
+        164,
+        360,
+        190,
+        96
+      ],
+      "threshold": 40,
+      "without": 658,
+      "visible": 658,
+      "percent": 100,
+      "sensitivity": [
+        {
+          "threshold": 25,
+          "without": 725,
+          "visible": 725,
+          "percent": 100
+        },
+        {
+          "threshold": 55,
+          "without": 567,
+          "visible": 567,
+          "percent": 100
+        }
+      ]
+    },
+    {
+      "variant": "A",
+      "angle": 25,
+      "crop": [
+        136,
+        360,
+        190,
+        96
+      ],
+      "threshold": 40,
+      "without": 571,
+      "visible": 571,
+      "percent": 100,
+      "sensitivity": [
+        {
+          "threshold": 25,
+          "without": 628,
+          "visible": 628,
+          "percent": 100
+        },
+        {
+          "threshold": 55,
+          "without": 494,
+          "visible": 494,
+          "percent": 100
+        }
+      ]
+    },
+    {
+      "variant": "A",
+      "angle": 30,
+      "crop": [
+        136,
+        360,
+        190,
+        96
+      ],
+      "threshold": 40,
+      "without": 518,
+      "visible": 518,
+      "percent": 100,
+      "sensitivity": [
+        {
+          "threshold": 25,
+          "without": 568,
+          "visible": 568,
+          "percent": 100
+        },
+        {
+          "threshold": 55,
+          "without": 455,
+          "visible": 455,
+          "percent": 100
+        }
+      ]
+    },
+    {
+      "variant": "A",
+      "angle": 35,
+      "crop": [
+        136,
+        360,
+        190,
+        96
+      ],
+      "threshold": 40,
+      "without": 461,
+      "visible": 461,
+      "percent": 100,
+      "sensitivity": [
+        {
+          "threshold": 25,
+          "without": 514,
+          "visible": 514,
+          "percent": 100
+        },
+        {
+          "threshold": 55,
+          "without": 403,
+          "visible": 403,
+          "percent": 100
+        }
+      ]
+    },
+    {
+      "variant": "A",
+      "angle": 40,
+      "crop": [
+        136,
+        360,
+        190,
+        96
+      ],
+      "threshold": 40,
+      "without": 396,
+      "visible": 396,
+      "percent": 100,
+      "sensitivity": [
+        {
+          "threshold": 25,
+          "without": 460,
+          "visible": 460,
+          "percent": 100
+        },
+        {
+          "threshold": 55,
+          "without": 353,
+          "visible": 353,
+          "percent": 100
+        }
+      ]
+    },
+    {
+      "variant": "A",
+      "angle": 45,
+      "crop": [
+        136,
+        360,
+        190,
+        96
+      ],
+      "threshold": 40,
+      "without": 336,
+      "visible": 336,
+      "percent": 100,
+      "sensitivity": [
+        {
+          "threshold": 25,
+          "without": 385,
+          "visible": 385,
+          "percent": 100
+        },
+        {
+          "threshold": 55,
+          "without": 298,
+          "visible": 298,
+          "percent": 100
+        }
+      ]
+    },
+    {
+      "variant": "A",
+      "angle": -15,
+      "crop": [
+        406,
+        360,
+        190,
+        96
+      ],
+      "threshold": 40,
+      "without": 653,
+      "visible": 653,
+      "percent": 100,
+      "sensitivity": [
+        {
+          "threshold": 25,
+          "without": 715,
+          "visible": 715,
+          "percent": 100
+        },
+        {
+          "threshold": 55,
+          "without": 567,
+          "visible": 567,
+          "percent": 100
+        }
+      ]
+    },
+    {
+      "variant": "A",
+      "angle": -25,
+      "crop": [
+        434,
+        360,
+        190,
+        96
+      ],
+      "threshold": 40,
+      "without": 553,
+      "visible": 553,
+      "percent": 100,
+      "sensitivity": [
+        {
+          "threshold": 25,
+          "without": 613,
+          "visible": 613,
+          "percent": 100
+        },
+        {
+          "threshold": 55,
+          "without": 491,
+          "visible": 491,
+          "percent": 100
+        }
+      ]
+    },
+    {
+      "variant": "A",
+      "angle": -30,
+      "crop": [
+        434,
+        360,
+        190,
+        96
+      ],
+      "threshold": 40,
+      "without": 506,
+      "visible": 506,
+      "percent": 100,
+      "sensitivity": [
+        {
+          "threshold": 25,
+          "without": 561,
+          "visible": 561,
+          "percent": 100
+        },
+        {
+          "threshold": 55,
+          "without": 447,
+          "visible": 447,
+          "percent": 100
+        }
+      ]
+    },
+    {
+      "variant": "A",
+      "angle": -35,
+      "crop": [
+        434,
+        360,
+        190,
+        96
+      ],
+      "threshold": 40,
+      "without": 455,
+      "visible": 454,
+      "percent": 100,
+      "sensitivity": [
+        {
+          "threshold": 25,
+          "without": 506,
+          "visible": 501,
+          "percent": 99
+        },
+        {
+          "threshold": 55,
+          "without": 398,
+          "visible": 393,
+          "percent": 99
+        }
+      ]
+    },
+    {
+      "variant": "A",
+      "angle": -40,
+      "crop": [
+        434,
+        360,
+        190,
+        96
+      ],
+      "threshold": 40,
+      "without": 398,
+      "visible": 373,
+      "percent": 94,
+      "sensitivity": [
+        {
+          "threshold": 25,
+          "without": 443,
+          "visible": 417,
+          "percent": 94
+        },
+        {
+          "threshold": 55,
+          "without": 350,
+          "visible": 324,
+          "percent": 93
+        }
+      ]
+    },
+    {
+      "variant": "A",
+      "angle": -45,
+      "crop": [
+        434,
+        360,
+        190,
+        96
+      ],
+      "threshold": 40,
+      "without": 339,
+      "visible": 316,
+      "percent": 93,
+      "sensitivity": [
+        {
+          "threshold": 25,
+          "without": 372,
+          "visible": 347,
+          "percent": 93
+        },
+        {
+          "threshold": 55,
+          "without": 294,
+          "visible": 276,
+          "percent": 94
+        }
+      ]
+    },
+    {
+      "variant": "B",
+      "angle": 15,
+      "crop": [
+        164,
+        360,
+        190,
+        96
+      ],
+      "threshold": 40,
+      "without": 716,
+      "visible": 716,
+      "percent": 100,
+      "sensitivity": [
+        {
+          "threshold": 25,
+          "without": 808,
+          "visible": 808,
+          "percent": 100
+        },
+        {
+          "threshold": 55,
+          "without": 573,
+          "visible": 573,
+          "percent": 100
+        }
+      ]
+    },
+    {
+      "variant": "B",
+      "angle": 25,
+      "crop": [
+        136,
+        360,
+        190,
+        96
+      ],
+      "threshold": 40,
+      "without": 625,
+      "visible": 625,
+      "percent": 100,
+      "sensitivity": [
+        {
+          "threshold": 25,
+          "without": 710,
+          "visible": 710,
+          "percent": 100
+        },
+        {
+          "threshold": 55,
+          "without": 494,
+          "visible": 494,
+          "percent": 100
+        }
+      ]
+    },
+    {
+      "variant": "B",
+      "angle": 30,
+      "crop": [
+        136,
+        360,
+        190,
+        96
+      ],
+      "threshold": 40,
+      "without": 573,
+      "visible": 573,
+      "percent": 100,
+      "sensitivity": [
+        {
+          "threshold": 25,
+          "without": 647,
+          "visible": 647,
+          "percent": 100
+        },
+        {
+          "threshold": 55,
+          "without": 450,
+          "visible": 450,
+          "percent": 100
+        }
+      ]
+    },
+    {
+      "variant": "B",
+      "angle": 35,
+      "crop": [
+        136,
+        360,
+        190,
+        96
+      ],
+      "threshold": 40,
+      "without": 514,
+      "visible": 514,
+      "percent": 100,
+      "sensitivity": [
+        {
+          "threshold": 25,
+          "without": 580,
+          "visible": 580,
+          "percent": 100
+        },
+        {
+          "threshold": 55,
+          "without": 408,
+          "visible": 408,
+          "percent": 100
+        }
+      ]
+    },
+    {
+      "variant": "B",
+      "angle": 40,
+      "crop": [
+        136,
+        360,
+        190,
+        96
+      ],
+      "threshold": 40,
+      "without": 459,
+      "visible": 459,
+      "percent": 100,
+      "sensitivity": [
+        {
+          "threshold": 25,
+          "without": 520,
+          "visible": 520,
+          "percent": 100
+        },
+        {
+          "threshold": 55,
+          "without": 365,
+          "visible": 365,
+          "percent": 100
+        }
+      ]
+    },
+    {
+      "variant": "B",
+      "angle": 45,
+      "crop": [
+        136,
+        360,
+        190,
+        96
+      ],
+      "threshold": 40,
+      "without": 443,
+      "visible": 442,
+      "percent": 100,
+      "sensitivity": [
+        {
+          "threshold": 25,
+          "without": 493,
+          "visible": 493,
+          "percent": 100
+        },
+        {
+          "threshold": 55,
+          "without": 361,
+          "visible": 361,
+          "percent": 100
+        }
+      ]
+    },
+    {
+      "variant": "B",
+      "angle": -15,
+      "crop": [
+        406,
+        360,
+        190,
+        96
+      ],
+      "threshold": 40,
+      "without": 714,
+      "visible": 714,
+      "percent": 100,
+      "sensitivity": [
+        {
+          "threshold": 25,
+          "without": 818,
+          "visible": 818,
+          "percent": 100
+        },
+        {
+          "threshold": 55,
+          "without": 567,
+          "visible": 567,
+          "percent": 100
+        }
+      ]
+    },
+    {
+      "variant": "B",
+      "angle": -25,
+      "crop": [
+        434,
+        360,
+        190,
+        96
+      ],
+      "threshold": 40,
+      "without": 616,
+      "visible": 616,
+      "percent": 100,
+      "sensitivity": [
+        {
+          "threshold": 25,
+          "without": 717,
+          "visible": 717,
+          "percent": 100
+        },
+        {
+          "threshold": 55,
+          "without": 500,
+          "visible": 500,
+          "percent": 100
+        }
+      ]
+    },
+    {
+      "variant": "B",
+      "angle": -30,
+      "crop": [
+        434,
+        360,
+        190,
+        96
+      ],
+      "threshold": 40,
+      "without": 566,
+      "visible": 566,
+      "percent": 100,
+      "sensitivity": [
+        {
+          "threshold": 25,
+          "without": 651,
+          "visible": 651,
+          "percent": 100
+        },
+        {
+          "threshold": 55,
+          "without": 446,
+          "visible": 446,
+          "percent": 100
+        }
+      ]
+    },
+    {
+      "variant": "B",
+      "angle": -35,
+      "crop": [
+        434,
+        360,
+        190,
+        96
+      ],
+      "threshold": 40,
+      "without": 503,
+      "visible": 503,
+      "percent": 100,
+      "sensitivity": [
+        {
+          "threshold": 25,
+          "without": 584,
+          "visible": 584,
+          "percent": 100
+        },
+        {
+          "threshold": 55,
+          "without": 403,
+          "visible": 403,
+          "percent": 100
+        }
+      ]
+    },
+    {
+      "variant": "B",
+      "angle": -40,
+      "crop": [
+        434,
+        360,
+        190,
+        96
+      ],
+      "threshold": 40,
+      "without": 443,
+      "visible": 432,
+      "percent": 98,
+      "sensitivity": [
+        {
+          "threshold": 25,
+          "without": 507,
+          "visible": 500,
+          "percent": 99
+        },
+        {
+          "threshold": 55,
+          "without": 354,
+          "visible": 347,
+          "percent": 98
+        }
+      ]
+    },
+    {
+      "variant": "B",
+      "angle": -45,
+      "crop": [
+        434,
+        360,
+        190,
+        96
+      ],
+      "threshold": 40,
+      "without": 434,
+      "visible": 413,
+      "percent": 95,
+      "sensitivity": [
+        {
+          "threshold": 25,
+          "without": 494,
+          "visible": 472,
+          "percent": 96
+        },
+        {
+          "threshold": 55,
+          "without": 357,
+          "visible": 331,
+          "percent": 93
+        }
+      ]
+    }
+  ]
+}
