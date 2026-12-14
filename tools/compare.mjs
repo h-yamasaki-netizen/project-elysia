@@ -35,10 +35,64 @@ try {
       .screenshot({ path: output + "/" + name + ".jpg", quality: 93 });
     console.log(name);
   }
-  for (const [mode, keys] of [
-    ["side", frames],
-    ["play", follow],
-  ]) {
+  if (existsSync("docs/phase-d/after/timing.json")) {
+    const paths = ["before", "after"].map((v) => "docs/phase-d/" + v + "/");
+    const phaseD = paths.map((v) =>
+      JSON.parse(readFileSync(v + "timing.json")),
+    );
+    const labels = ["改修前　 Phase C　・　885d538", "改修後　 Phase D"];
+    for (const [move, title, selected] of [
+      ["cross", "クロススラッシュ", [2, 3, 5, 6]],
+      ["eclipse", "エクリプスブレイカー", [8, 16, 22, 26, 30]],
+    ]) {
+      const shot = (column, i) => [
+        phaseD[column][move][i].ms +
+          " ms　　敵 HP " +
+          phaseD[column][move][i].hp,
+        paths[column] + move + String(i).padStart(2, "0") + ".jpg",
+      ];
+      await sheet(
+        "../phase-d/" + move,
+        title + "　｜　同時刻の戦闘画面",
+        labels,
+        selected.map((i) => paths.map((_, j) => shot(j, i))),
+      );
+      const sequence = phaseD[1][move].map((_, i) => shot(1, i)),
+        rows = [];
+      for (let i = 0; i < sequence.length; i += 4)
+        rows.push(sequence.slice(i, i + 4));
+      await sheet(
+        "../phase-d/" + move + "-frames",
+        title + "　｜　改修後・100 ms間隔",
+        ["", "", "", ""],
+        rows,
+        1820,
+      );
+    }
+    await sheet("../phase-d/field", "藤の石橋　｜　出発地点と川岸", labels, [
+      paths.map((p) => ["開始地点", p + "entry.jpg"]),
+      paths.map((p) => ["戦闘カメラ", p + "cross09.jpg"]),
+    ]);
+    await sheet(
+      "../phase-d/passes",
+      "演出の調整　｜　石橋の手前",
+      ["第1稿", "第2稿", "最終稿"],
+      ["cross05", "eclipse11", "eclipse25"].map((file) =>
+        ["pass1", "pass2", "after"].map((dir) => [
+          file.slice(-2) * 100 + " ms",
+          "docs/phase-d/" + dir + "/" + file + ".jpg",
+        ]),
+      ),
+      1880,
+    );
+  }
+
+  for (const [mode, keys] of process.argv.includes("--arts-only")
+    ? []
+    : [
+        ["side", frames],
+        ["play", follow],
+      ]) {
     const cols = mode === "side" ? 4 : 3;
     const selected =
       mode === "side" ? ["02", "03", "04", "05"] : ["00", "03", "04", "05"];

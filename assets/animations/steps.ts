@@ -1,5 +1,13 @@
 import { MathUtils } from "three";
-import { firstStrike, contact, displacement } from "../../src/combat";
+import {
+  firstStrike,
+  contact,
+  displacement,
+  crossSlash,
+  eclipse,
+  comboPoseTime,
+  comboTime,
+} from "../../src/combat";
 const { sin, acos, atan2, hypot, PI } = Math;
 type Pose = Record<string, number[]>;
 export const strides = [1.7, 3.35, 4.2];
@@ -244,10 +252,54 @@ export function evade(p: Pose, t: number) {
   }
 }
 // Preserve authored instants and add in-between IK samples for the curved path.
+export function followCut(p: Pose, combo: number, phase: number) {
+  const u = comboPoseTime(phase);
+  firstCut(p, u);
+  const w =
+    MathUtils.smoothstep(u, 0.03, 0.315) *
+    (1 - MathUtils.smoothstep(u, 0.47, 0.974));
+  if (combo === 3 || combo === 4) {
+    // Third cut scoops up; the left hand returns on a shallower plane.
+    p.rightUpperArm[2] +=
+      w *
+      (combo === 3 ? 0.24 : -0.164) *
+      MathUtils.clamp((0.345 - u) * 7, -1, 1);
+    p.rightHand[0] += (combo === 3 ? 0.16 : -0.125) * w;
+  }
+  if (combo === 5) {
+    p.leftUpperArm = [
+      0,
+      -p.rightUpperArm[1] - 0.171 * w,
+      -p.rightUpperArm[2] - 0.193 * w,
+    ];
+    p.leftLowerArm = [0, -p.rightLowerArm[1] - 0.089 * w, 0.06];
+    p.leftHand = [p.rightHand[0], -0.04, -0.13];
+    p.spine[0] += 0.09 * w;
+  }
+  if (combo % 2 === 0) {
+    const paired: Pose = {};
+    for (const [joint, v] of Object.entries(p)) {
+      const mirror = joint.startsWith("left")
+        ? "right" + joint.slice(4)
+        : joint.startsWith("right")
+          ? "left" + joint.slice(5)
+          : joint;
+      paired[mirror] =
+        joint === "offset" ? [-v[0], v[1], v[2]] : [v[0], -v[1], -v[2]];
+    }
+    Object.assign(p, paired);
+  }
+}
 export function samples(name: string) {
-  const times =
-    name === firstStrike.clip
-      ? [...feet, ...cut].map((x) => x[0] / firstStrike.duration)
+  const track = twinTracks[name];
+  const times = track
+    ? track.keys.flatMap((rows) => rows.map((k) => k[0] / track.plan.duration))
+    : name.startsWith("strike0")
+      ? [...feet, ...cut].map((x) =>
+          name === firstStrike.clip
+            ? x[0] / firstStrike.duration
+            : comboTime(x[0] / firstStrike.duration),
+        )
       : name === "dodge"
         ? dodge.map((k) => k[0])
         : ["walk", "run", "sprint"].includes(name)
@@ -256,4 +308,167 @@ export function samples(name: string) {
   return [
     ...new Set([...times, ...Array.from({ length: 41 }, (_, i) => i / 40)]),
   ].sort((a, b) => a - b);
+}
+
+// Seconds, pelvis yaw, chest yaw, drop, lean, side, spread, head pitch.
+// The right and left arm channels are independent so their tips cross the
+// centre line at different times. The last three values of each arm are
+// elevation, elbow flexion and wrist pitch, relative to a mirrored T-pose.
+const crossWeight = [
+  [0, 0, 0, 0.005, 0, 0, 0, 0],
+  [0.073, -0.12, -0.34, 0.043, -0.05, 0.031, 0.27, 0.018],
+  [0.154, -0.285, -0.83, 0.122, -0.035, 0.038, 0.68, 0.048],
+  [0.234, 0.215, 0.3, 0.141, 0.208, -0.059, 0.88, -0.1],
+  [0.282, 0.334, 0.632, 0.131, 0.181, -0.043, 1, -0.07],
+  [0.328, 0.19, 0.419, 0.116, 0.129, -0.026, 0.94, -0.09],
+  [0.38, -0.22, -0.296, 0.147, 0.238, 0.041, 1, -0.183],
+  [0.449, -0.321, -0.884, 0.169, 0.31, 0.054, 0.91, -0.153],
+  [0.535, -0.233, -0.668, 0.118, 0.206, 0.034, 0.63, -0.09],
+  [0.692, 0.047, 0.066, 0.03, 0.034, -0.014, 0.15, 0],
+  [0.78, 0, 0, 0.005, 0, 0, 0, 0],
+];
+const crossRight = [
+  [0, -0.14, 1.29, 0.18, 0],
+  [0.075, -0.37, 0.79, 0.55, -0.19],
+  [0.142, -0.47, -0.44, 0.76, -0.28],
+  [0.196, 0.27, -0.52, 0.4, -0.1],
+  [0.234, 1.043, -0.181, 0.19, 0.02],
+  [0.27, 1.54, 0.274, 0.3, 0.08],
+  [0.327, 1.86, 0.47, 0.58, 0.02],
+  [0.38, 1.72, 0.48, 0.68, -0.21],
+  [0.5, 0.64, 0.368, 0.413, -0.092],
+  [0.631, -0.49, 0.395, 0.21, 0.06],
+  [0.78, -0.14, 1.29, 0.18, 0],
+];
+const crossLeft = [
+  [0, -0.14, 1.29, 0.18, 0],
+  [0.096, -0.29, 1.13, 0.26, 0.15],
+  [0.178, -0.56, 0.621, 0.39, 0.106],
+  [0.249, -0.83, -0.068, 0.68, -0.26],
+  [0.307, -0.64, -0.52, 0.66, -0.31],
+  [0.342, 0.14, -0.53, 0.37, -0.14],
+  [0.38, 1.032, -0.19, 0.21, 0.02],
+  [0.418, 1.52, 0.28, 0.31, 0.14],
+  [0.473, 1.716, 0.392, 0.51, 0.12],
+  [0.554, 1.36, 0.426, 0.613, 0.11],
+  [0.679, 0.27, 0.684, 0.38, -0.056],
+  [0.78, -0.14, 1.29, 0.18, 0],
+];
+// World-space right and left footprints, lifts and rear heel angle.
+const crossFeet = [
+  [0, 0.052, 0, -0.022, 0, 0],
+  [0.077, 0.052, 0, -0.022, 0, 0],
+  [0.152, 0.367, 0.11, -0.022, 0.01, 0.1],
+  [0.222, 0.696, 0, 0.066, 0.044, 0.4],
+  [0.256, 0.696, 0, 0.129, 0.08, 0.42],
+  [0.318, 0.696, 0, 0.561, 0.19, 0.38],
+  [0.37, 0.696, 0, 0.963, 0, 0],
+  [0.465, 0.696, 0, 0.963, 0, 0],
+  [0.54, 0.698, 0.029, 0.963, 0, 0],
+  [0.6, 0.762, 0, 0.963, 0, 0],
+  [0.68, 0.762, 0, 0.78, 0.088, 0],
+  [0.78, 0.762, 0, 0.688, 0, 0],
+];
+const eclipseWeight = [
+  [0, 0, 0, 0.005, 0, 0, 0, 0],
+  [0.115, 0.104, 0.27, 0.046, -0.063, -0.04, 0.27, 0.037],
+  [0.243, 0.175, 0.31, 0.09, -0.101, -0.05, 0.59, 0.125],
+  [0.455, 0.08, 0.1, 0.067, -0.069, -0.016, 0.69, 0.044],
+  [0.56, 0.02, 0.04, 0.033, -0.119, 0, 0.76, -0.035],
+  [0.666, -0.19, -0.519, 0.097, -0.147, 0.021, 0.877, 0.03],
+  [0.789, -0.42, -1.04, 0.178, -0.12, 0.026, 0.91, 0.059],
+  [0.932, 0.13, 0.327, 0.143, 0.244, -0.061, 1, -0.169],
+  [1.017, 0.44, 1.218, 0.104, 0.212, -0.07, 0.98, -0.154],
+  [1.137, 0.38, 0.96, 0.051, -0.089, -0.05, 0.876, 0.018],
+  [1.223, 0.165, 0.52, 0.08, -0.136, -0.026, 1, 0.09],
+  [1.303, -0.17, -0.24, 0.19, 0.297, 0.025, 1, -0.2],
+  [1.374, -0.289, -0.72, 0.226, 0.414, 0.058, 1, -0.23],
+  [1.487, -0.249, -0.54, 0.179, 0.282, 0.053, 0.863, -0.206],
+  [1.62, 0.057, 0.103, 0.053, 0.043, -0.01, 0.34, 0.012],
+  [1.72, 0, 0, 0.005, 0, 0, 0, 0],
+];
+const eclipseRight = [
+  [0, -0.14, 1.29, 0.18, 0],
+  [0.164, 0.47, 0.713, 0.72, 0.16],
+  [0.256, 1.31, 0.358, 0.93, 0.18],
+  [0.436, 1.395, 0.207, 0.785, 0.144],
+  [0.604, 0.82, 0.033, 0.61, -0.095],
+  [0.741, -0.387, -0.27, 0.64, -0.29],
+  [0.816, -0.56, -0.54, 0.75, -0.32],
+  [0.932, 1.029, -0.173, 0.175, 0.02],
+  [1.052, 1.594, 0.321, 0.48, 0.195],
+  [1.194, 1.722, -0.73, 0.735, 0.13],
+  [1.303, 0.17, -0.189, 0.294, -0.13],
+  [1.412, -0.55, 0.705, 0.18, -0.24],
+  [1.573, -0.725, 0.935, 0.31, -0.11],
+  [1.72, -0.14, 1.29, 0.18, 0],
+];
+const eclipseLeft = [
+  [0, -0.14, 1.29, 0.18, 0],
+  [0.123, 0.28, 0.789, 0.421, 0.12],
+  [0.289, 1.24, 0.692, 1.12, -0.045],
+  [0.435, 1.258, 0.508, 1.018, 0.044],
+  [0.637, -0.374, 0.123, 0.53, 0.076],
+  [0.79, -0.461, 0.465, 0.24, 0.163],
+  [0.932, -0.931, 0.548, 0.36, 0.28],
+  [1.029, -0.65, 0.14, 0.497, -0.03],
+  [1.198, 0.089, -1.09, 0.871, -0.352],
+  [1.303, 1.074, -0.252, 0.18, 0.017],
+  [1.382, 1.563, 0.437, 0.43, 0.131],
+  [1.464, 1.49, 0.703, 0.571, 0.113],
+  [1.607, 0.285, 0.942, 0.459, 0.014],
+  [1.72, -0.14, 1.29, 0.18, 0],
+];
+const eclipseFeet = [
+  [0, 0.052, 0, -0.022, 0, 0],
+  [0.13, 0.052, 0, -0.022, 0, 0],
+  [0.201, 0.052, 0, -0.117, 0.049, 0.14],
+  [0.295, 0.052, 0, -0.202, 0, 0],
+  [0.575, 0.052, 0, -0.202, 0, 0],
+  [0.721, 0.143, 0.117, -0.202, 0, 0],
+  [0.902, 0.293, 0, -0.202, 0, 0],
+  [1.086, 0.293, 0, -0.202, 0.062, 0.44],
+  [1.171, 0.293, 0, -0.202, 0.069, 0.3],
+  [1.285, 0.293, 0, -0.202, 0, 0],
+  [1.471, 0.293, 0, -0.202, 0, 0],
+  [1.565, 0.131, 0.069, -0.202, 0, 0],
+  [1.623, 0.052, 0, -0.202, 0, 0],
+  [1.669, 0.052, 0, -0.08, 0.036, 0],
+  [1.72, 0.052, 0, -0.022, 0, 0],
+];
+const twinTracks = {
+  [crossSlash.clip]: {
+    plan: crossSlash,
+    keys: [crossWeight, crossRight, crossLeft, crossFeet],
+  },
+  [eclipse.clip]: {
+    plan: eclipse,
+    keys: [eclipseWeight, eclipseRight, eclipseLeft, eclipseFeet],
+  },
+};
+export function twinCut(p: Pose, name: string, phase: number) {
+  const {
+    plan,
+    keys: [weight, right, left, foot],
+  } = twinTracks[name];
+  const t = phase * plan.duration;
+  const [, yaw, chest, drop, lean, x, w, pitch] = sample(weight, t);
+  p.offset = [x, -drop, 0.25 * lean];
+  p.hips = [0, yaw, 0];
+  p.spine = [0.61 * lean, 0.45 * (chest - yaw), -0.65 * x];
+  p.chest = [0.39 * lean, 0.55 * (chest - yaw), -0.78 * x];
+  p.neck = [-0.28 * lean, -0.43 * chest, 0.4 * x];
+  p.head = [pitch, -0.41 * chest, 0.48 * x];
+  for (const s of [-1, 1]) {
+    const side = s > 0 ? "left" : "right";
+    const [, sweep, lift, bend, roll] = sample(s > 0 ? left : right, t);
+    p[side + "Shoulder"] = [0, 0, -s * 0.056];
+    p[side + "UpperArm"] = [0, -s * sweep, -s * lift];
+    p[side + "LowerArm"] = [0, -s * bend, s * 0.06];
+    p[side + "Hand"] = [roll, -s * 0.04, -s * 0.13];
+  }
+  const [, rz, ry, lz, ly, heel] = sample(foot, t),
+    root = displacement(t, plan.root);
+  plant(p, -1, (rz - root) / 1.14, ry, 0, 0.073 + w * 0.163);
+  plant(p, 1, (lz - root) / 1.14, ly, heel, 0.066 + w * 0.168);
 }

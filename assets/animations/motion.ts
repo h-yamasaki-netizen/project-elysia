@@ -1,18 +1,35 @@
-import { stride, firstCut, evade, strides, samples } from "./steps";
+import {
+  stride,
+  firstCut,
+  followCut,
+  twinCut,
+  evade,
+  strides,
+  samples,
+} from "./steps";
 import * as T from "three";
 import { pi } from "../../src/actorContext";
-import { abilities, dodgeSeconds, firstStrike } from "../../src/combat";
+import {
+  abilities,
+  dodgeSeconds,
+  firstStrike,
+  crossSlash,
+  eclipse,
+} from "../../src/combat";
 type Pose = Record<string, number[]>;
 const { sin, cos, max, abs } = Math;
 // Author in the VRM normalized T-pose. All tracks share a rest skeleton.
 function pose(mode: string, t: number): Pose {
   const gait = ["walk", "run", "sprint"].indexOf(mode),
     moving = gait >= 0;
-  if (moving || mode === firstStrike.clip || mode === "dodge") {
+  const twin = mode === crossSlash.clip || mode === eclipse.clip;
+  if (moving || twin || mode.startsWith("strike0") || mode === "dodge") {
     const p: Pose = {};
     if (moving) stride(p, gait, t);
     else if (mode === "dodge") evade(p, t);
-    else firstCut(p, t);
+    else if (twin) twinCut(p, mode, t);
+    else if (mode === firstStrike.clip) firstCut(p, t);
+    else followCut(p, +mode[7], t);
     return grip(p);
   }
   const wave = sin(t * 2 * pi),
@@ -210,11 +227,11 @@ export function choreography(scene: T.Group, bone: (n: string) => T.Object3D) {
     "strike03",
     "strike04",
     "strike05",
-    "strike10",
+    crossSlash.clip,
     "strike20",
     "strike30",
     "strike40",
-    "strike50",
+    eclipse.clip,
   ])
     make(name);
   let active: T.AnimationAction | undefined,

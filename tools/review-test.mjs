@@ -24,6 +24,34 @@ try {
     await page
       .locator("img")
       .evaluateAll((img) => Promise.all(img.map((i) => i.decode())));
+    assert.equal(await page.locator("#time").innerText(), "500 ms");
+    assert.equal(await page.locator("#now .stat").innerText(), "敵 HP 68");
+    await page.screenshot({
+      path: "docs/phase-d/review-" + w + ".jpg",
+      quality: 93,
+    });
+    await page.locator("#eclipse").click();
+    await page.locator("#now img").evaluate((o) => o.decode());
+    assert.equal(await page.locator("#time").innerText(), "2200 ms");
+    assert.equal(await page.locator("#now .stat").innerText(), "敵 HP 290");
+    assert.ok(
+      await page.evaluate(() => document.body.scrollWidth <= innerWidth),
+    );
+    await page.screenshot({
+      path: "docs/phase-d/review-ultimate-" + w + ".jpg",
+      quality: 93,
+    });
+    await page.keyboard.press("ArrowRight");
+    assert.equal(await page.locator("#time").innerText(), "2300 ms");
+    await page.reload();
+    assert.equal(
+      await page.locator("#eclipse").getAttribute("aria-pressed"),
+      "true",
+    );
+    await page.locator("#first").click();
+    await page
+      .locator("img")
+      .evaluateAll((imgs) => Promise.all(imgs.map((i) => i.decode())));
     assert.equal(await page.locator("#time").innerText(), "333 ms");
     assert.ok(
       await page.evaluate(() => document.body.scrollWidth <= innerWidth),

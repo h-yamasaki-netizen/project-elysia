@@ -1,7 +1,7 @@
 import * as T from "three";
 import { V, scene, camera, quality } from "../../src/render";
 import source from "../textures/aurora.webp?url";
-const atlas = await new T.TextureLoader().loadAsync(source);
+export const atlas = await new T.TextureLoader().loadAsync(source);
 atlas.colorSpace = T.SRGBColorSpace;
 export const vfxGroup = new T.Group();
 scene.add(vfxGroup);

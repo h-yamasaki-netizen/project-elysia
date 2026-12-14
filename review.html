@@ -8,7 +8,7 @@
     />
     <meta name="theme-color" content="#0a1425" />
     <link rel="icon" href="data:," />
-    <title>初段の比較 ｜ PROJECT ELYSIA</title>
+    <title>戦闘の比較 ｜ PROJECT ELYSIA</title>
     <style>
       * {
         box-sizing: border-box;
@@ -347,6 +347,84 @@
           height: 24px;
         }
       }
+      .switcher {
+        display: flex;
+        gap: 9px;
+        align-items: center;
+      }
+      #views:not([hidden]) {
+        display: flex;
+        gap: 4px;
+      }
+      #views button {
+        font-size: 13px;
+        padding: 5px 14px;
+        min-height: 34px;
+      }
+      @media (max-width: 930px) {
+        .switcher {
+          gap: 2px;
+        }
+        .head h1 {
+          font-size: 18px;
+          letter-spacing: 0;
+        }
+        .switcher button,
+        #views button {
+          font-size: 12px;
+          padding: 5px 10px;
+        }
+      }
+      @media (max-width: 740px) {
+        .head {
+          align-items: center;
+          flex-wrap: wrap;
+          gap: 6px;
+        }
+        .switcher {
+          flex-wrap: wrap;
+          gap: 7px;
+        }
+        #views button {
+          min-height: 28px;
+        }
+      }
+      @media (max-width: 560px) {
+        .head {
+          margin: 9px 0;
+        }
+        .head h1 {
+          width: 100%;
+          margin: 0;
+        }
+        .switcher {
+          width: 100%;
+          justify-content: space-between;
+          gap: 4px;
+        }
+        .switcher button,
+        #views button {
+          font-size: 11px;
+          padding: 4px 8px;
+        }
+        #views {
+          gap: 1px;
+        }
+        .stat {
+          letter-spacing: 0;
+        }
+      }
+      @media (max-height: 520px) and (orientation: landscape) {
+        .head h1 {
+          font-size: 16px;
+        }
+        .switcher button,
+        #views button {
+          min-height: 26px;
+          font-size: 11px;
+          padding: 4px 9px;
+        }
+      }
     </style>
   </head>
   <body>
@@ -372,12 +450,19 @@
       </nav>
       <div class="head">
         <div>
-          <small>COMBAT STUDY　 /　 01</small>
-          <h1>通常攻撃の初段</h1>
+          <small id="section">COMBAT STUDY　 /　 PHASE D</small>
+          <h1 id="move">クロススラッシュ</h1>
         </div>
-        <div class="key">
-          <button id="side" aria-pressed="true">固定視点</button
-          ><button id="play" aria-pressed="false">追従カメラ</button>
+        <div class="switcher">
+          <div class="key" role="group" aria-label="比較する動作">
+            <button id="cross" aria-pressed="true">スキル 1</button>
+            <button id="eclipse" aria-pressed="false">必殺技</button>
+            <button id="first" aria-pressed="false">通常攻撃</button>
+          </div>
+          <div id="views" hidden>
+            <button id="side" aria-pressed="true">固定視点</button
+            ><button id="play" aria-pressed="false">追従カメラ</button>
+          </div>
         </div>
       </div>
       <div class="grid">
@@ -420,10 +505,11 @@
           aria-label="比較するコマ"
         />
         <div class="numbers">
-          <span>0 ms</span><span>入力からの経過時間</span><span>917 ms</span>
+          <span>0 ms</span><span>入力からの経過時間</span
+          ><span id="end">1000 ms</span>
         </div>
       </div>
-      <div class="notes">
+      <div class="notes" id="notes">
         <p>
           <b>01　踏み込み</b
           >右足が接地するまでの腰と肩のひねりを、横から比較できます。

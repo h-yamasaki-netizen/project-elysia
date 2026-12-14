@@ -194,7 +194,11 @@ export function hero(scene: T.Scene, mtoon = false) {
     const exp = avatar.expressionManager!;
     exp.setValue(
       "blink",
-      dead ? 1 : k === 5 && a && a < 0.41 ? 0.23 : 0.09 + 0.91 * blink,
+      dead
+        ? 1
+        : k === 5 && a
+          ? 0.12 + 0.82 * (1 - T.MathUtils.smoothstep(a, 0.116, 0.225))
+          : 0.09 + 0.91 * blink,
     );
     exp.setValue(
       "angry",
@@ -208,14 +212,24 @@ export function hero(scene: T.Scene, mtoon = false) {
       "relaxed",
       k === 5 && a && a < 0.41 ? 0.34 : a || hit ? 0 : 0.05,
     );
-    flare.value = k === 5 && a ? Math.sin(Math.min(1, a * 1.8) * pi) : 0;
+    flare.value =
+      k === 5 && a
+        ? T.MathUtils.smoothstep(a, 0.145, 0.26) *
+          (1 - T.MathUtils.smoothstep(a, 0.74, 0.97))
+        : 0;
     hair(
       Math.min(
         1,
         speed / 6 + (dodge > 0 ? 0.63 : 0) + Math.sin(Math.PI * a) * 0.65,
       ),
     );
-    outfit.update(speed, a, flare.value, k === 0 && combo === 1);
+    outfit.update(
+      speed,
+      a,
+      flare.value,
+      k === 0 && combo === 1,
+      k === 1 || k === 5 || (k === 0 && combo > 1),
+    );
     root.updateMatrixWorld(true);
     if (dt > 0) avatar.update(Math.min(0.034, dt));
     else if (sample !== undefined) {

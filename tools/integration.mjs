@@ -1,6 +1,6 @@
 import { browser, open } from "../check.mjs";
 import assert from "node:assert/strict";
-import { mkdir } from "node:fs/promises";
+import { mkdir, writeFile } from "node:fs/promises";
 const dest = "docs/screenshots/after";
 await mkdir(dest, { recursive: true });
 try {
@@ -146,6 +146,151 @@ try {
   );
   assert.ok(log.reduced);
   await p.screenshot({ path: dest + "/touch.jpg", quality: 94 });
+  // Target one ordinary enemy without changing its behaviour. Raise its
+  // test HP only for the ultimate, which otherwise kills it on the first beat.
+  const d = await p.evaluate(() => {
+    const r = window.rendering,
+      g = window.game;
+    const { resetEncounter: reset, step, c, action, foes, world } = g;
+    const enemy = foes[0];
+    const snap = () => ({
+      hp: enemy.hp,
+      hits: enemy.hits,
+      clock: c.elapsed,
+      freeze: g.freeze,
+      cut: document.body.classList.contains("cutin"),
+      hud: !document.body.classList.contains("eclipsing"),
+      layer: r.camera.layers.mask,
+      light: r.eclipseLight.value,
+      fov: r.camera.fov,
+      energy: c.energy,
+      position: [...document.querySelectorAll(".damage")].map((n) => [
+        n.style.left,
+        n.style.top,
+      ]),
+    });
+    reset(2.35);
+    c.energy = 0;
+    action(1);
+    step(0.233);
+    const before = snap();
+    step(0.001);
+    const right = snap();
+    step(0.048);
+    const hold = snap();
+    step(0.147);
+    const left = snap();
+    step(0.58);
+    const done = snap();
+    reset(2.35);
+    action(1);
+    step(0.24);
+    action(7);
+    step(0.51);
+    const cancelled = snap();
+    reset(8);
+    action(1);
+    step(0.42);
+    const miss = snap();
+    reset(2.35);
+    const wall = g.wall();
+    action(1);
+    step(0.42);
+    const blocked = snap();
+    world.removeCollider(wall, true);
+    function ultimate(count) {
+      reset(2.35);
+      enemy.hp = 500;
+      action(5);
+      const points = [];
+      let last = 0;
+      for (const t of [0.863, 1.712, 2.093, 2.53, 3.19]) {
+        const n = Math.max(1, Math.ceil((t - last) * count));
+        for (let j = 0; j < n; j++) step((t - last) / n);
+        points.push(snap());
+        last = t;
+      }
+      return points;
+    }
+    const coarse = ultimate(0),
+      fine = ultimate(120);
+    reset(2.35);
+    action(5);
+    step(0.84);
+    const pause = c.elapsed;
+    g.state.menu = "設定";
+    step(1);
+    const paused = c.elapsed === pause;
+    g.state.menu = "";
+    c.iframe = 0;
+    c.damage(2000);
+    step(0.05);
+    const death = snap();
+    reset();
+    action(5);
+    step(0.84);
+    reset();
+    const restored = snap();
+    return {
+      before,
+      right,
+      hold,
+      left,
+      done,
+      cancelled,
+      miss,
+      blocked,
+      coarse,
+      fine,
+      paused,
+      death,
+      restored,
+    };
+  });
+  console.log("Phase D metrics", JSON.stringify(d));
+  assert.equal(d.before.hp, 166);
+  assert.equal(d.right.hp, 117);
+  assert.equal(d.hold.hp, 117);
+  assert.equal(d.right.freeze, 0.049);
+  assert.equal(d.right.clock, d.hold.clock);
+  assert.ok(
+    d.right.position[0].every((x) => x.endsWith("px") && parseFloat(x) > 0),
+  );
+  assert.equal(d.left.hp, 68);
+  assert.equal(d.left.hits, 2);
+  assert.equal(d.done.energy, 18);
+  assert.equal(d.cancelled.hits, 1);
+  for (const name of ["miss", "blocked"])
+    assert.ok(
+      !d[name].hits && !d[name].freeze && !d[name].position.length,
+      name,
+    );
+  for (const samples of [d.coarse, d.fine]) {
+    assert.deepEqual(
+      samples.map((s) => s.hp),
+      [500, 500, 290, 80, 80],
+    );
+    assert.ok(
+      samples[0].cut &&
+        samples[0].layer === 2 &&
+        !samples[0].hud &&
+        samples[0].energy === 0,
+    );
+    assert.ok(
+      !samples[1].cut && samples[1].layer === 1 && samples[1].light > 0.98,
+    );
+  }
+  assert.ok(d.paused);
+  for (const [i, frame] of d.coarse.entries())
+    assert.ok(Math.abs(frame.clock - d.fine[i].clock) < 1e-6);
+  for (const frame of [d.death, d.restored, d.coarse.at(-1), d.fine.at(-1)])
+    assert.ok(
+      frame.hud && !frame.cut && frame.layer === 1 && frame.light === 0,
+    );
+  await writeFile(
+    "docs/phase-d/measurements.json",
+    JSON.stringify(d, null, 2) + "\n",
+  );
   await p.getByLabel("設定").tap();
   await p.evaluate(() => window.update());
   await p.getByRole("button", { name: /揺れ軽減/ }).tap();

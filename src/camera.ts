@@ -1,5 +1,6 @@
 import { MathUtils, Vector3, type Quaternion } from "three";
 import R from "@dimforge/rapier3d-compat";
+import { eclipse, tempo } from "./combat";
 import { camera, mobile } from "./render";
 import { world, height } from "../assets/environment/valley";
 
@@ -16,43 +17,67 @@ const ray = (yaw: number, pitch: number) =>
   );
 const up = new Vector3(0, 1, 0);
 
-// A normalized shot track over the existing ultimate, including a short
-// portrait cut. Evaluation is stateless: cancellation cannot strand the HUD.
+// Seconds on the attack clock. Two intentional cuts: to the portrait
+// and back to the overhead blade path. The follow rig keeps integrating.
 export class CinematicDirector {
   rate(t: number) {
-    return t > 0 && t < 0.56 ? 0.47 : 1;
+    return tempo(t * eclipse.duration);
   }
   shot(
-    t: number,
+    phase: number,
     actor: Actor,
     position: Vector3,
     focus: Vector3,
     fov: number,
+    reduced: boolean,
   ) {
-    const portrait = t > 0 && t < 0.41;
+    const t = phase * eclipse.duration;
+    const portrait = t > 0 && t < 0.675;
+    const active = t > 0 && t < 1.46;
     document.body.classList.toggle("cutin", portrait);
+    document.body.classList.toggle("eclipsing", active);
     if (portrait) {
       const face = actor.face(),
-        u = t / 0.41;
-      const offset = new Vector3(
-        lerp(-0.12, 0.08, ease(u, 0, 1)),
-        0.017 - 0.024 * u,
-        0.56 - 0.278 * ease(u, 0, 0.64) + 0.092 * ease(u, 0.8, 1),
-      ).applyQuaternion(actor.gaze());
-      position.copy(face).add(offset);
-      focus.copy(face).addScaledVector(up, 0.009);
-      fov = 43 - 6 * ease(u, 0.07, 0.79);
-    } else if (t > 0.41) {
-      const weight = 1 - ease(t, 0.73, 1);
-      const arm = position
-        .clone()
-        .sub(focus)
-        .applyAxisAngle(up, weight * lerp(-0.49, 0.33, ease(t, 0.41, 0.69)));
-      const wide = ease(t, 0.41, 0.56);
-      arm.multiplyScalar(1 + weight * (wide * 0.75 - 0.18));
-      arm.y += weight * (0.53 + 1.88 * wide);
+        q = actor.gaze();
+      const reveal = ease(t, 0.025, 0.268),
+        charge = ease(t, 0.257, 0.502),
+        pull = ease(t, 0.553, 0.675);
+      // Shoulder-height charge, eyes opening, then the blades separate.
+      const width = Math.max(1, 1.48 / camera.aspect);
+      const distance =
+        (1.22 - 0.643 * reveal - 0.258 * charge + 0.556 * pull) * width;
+      const turn = -0.485 + 0.403 * reveal + 0.066 * charge + 0.406 * pull;
+      const eye = new Vector3(
+        Math.sin(turn) * distance,
+        0.011 - 0.16 * (1 - reveal) - 0.075 * pull,
+        Math.cos(turn) * distance,
+      ).applyQuaternion(q);
+      position.copy(face).add(eye);
+      focus
+        .copy(face)
+        .add(
+          new Vector3(
+            0.035 * (1 - reveal),
+            0.009 - 0.173 * (1 - reveal) - 0.125 * pull,
+            0,
+          ).applyQuaternion(q),
+        );
+      fov = 43 - 5 * charge + 9 * pull;
+    } else if (t >= 0.675) {
+      const w = 1 - ease(t, 1.315, eclipse.duration),
+        wind = ease(t, 0.675, 0.951),
+        rise = ease(t, 1.078, 1.315);
+      const arm = position.clone().sub(focus),
+        direction = arm.clone().normalize();
+      const turn = lerp(-0.746, 0.074, wind) - rise * 0.162;
+      direction.applyAxisAngle(up, turn * (reduced ? 0.42 : 1));
+      direction.y = 0.105 + wind * 0.36 + rise * 0.24;
+      const boom = lerp(3.75, 7.26, wind) + 1.61 * rise;
+      const target = direction.normalize().multiplyScalar(boom);
+      arm.lerp(target, w);
+      focus.y += w * (0.236 - 0.455 * rise);
       position.copy(focus).add(arm);
-      fov += weight * lerp(-4, 12, wide);
+      fov += w * (-5 + 13.3 * wind + 2.5 * rise);
     }
     return { portrait, fov };
   }
@@ -94,7 +119,7 @@ export class CameraDirector {
     this.age = 1;
     this.lens = 51;
     this.distance = 5.18;
-    document.body.classList.remove("cutin");
+    document.body.classList.remove("cutin", "eclipsing");
   }
   update(
     real: number,
@@ -159,7 +184,14 @@ export class CameraDirector {
       10,
       real,
     );
-    const shot = this.cinema.shot(t, actor, pos, focus, this.lens);
+    const shot = this.cinema.shot(
+      t,
+      actor,
+      pos,
+      focus,
+      this.lens,
+      this.reduced,
+    );
     if (!shot.portrait) {
       const actual = pos.clone().sub(focus);
       const d = actual.length();

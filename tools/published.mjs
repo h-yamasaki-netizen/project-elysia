@@ -37,11 +37,17 @@ try {
     }
     if (name === "review") {
       await page.locator("#now img").evaluate((o) => o.decode());
+      assert.equal(await page.locator("#time").innerText(), "500 ms");
+      await page.locator("#eclipse").click();
+      await page.locator("#now img").evaluate((o) => o.decode());
+      assert.equal(await page.locator("#time").innerText(), "2200 ms");
+      await page.locator("#first").click();
       await page.locator("#play").click();
       await page.locator("#prev").click();
       assert.equal(await page.locator("#time").innerText(), "250 ms");
       await page.locator("#next").click();
       assert.equal(await page.locator("#time").innerText(), "333 ms");
+      await page.locator("#eclipse").click();
       await page
         .locator("figure:not([hidden]) img")
         .evaluateAll((imgs) => Promise.all(imgs.map((i) => i.decode())));

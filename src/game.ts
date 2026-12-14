@@ -1,7 +1,17 @@
 import { frameSeconds } from "./timestep";
 import * as T from "three";
 import R from "@dimforge/rapier3d-compat";
-import { V, scene, camera, quality, time, sun, render, canvas } from "./render";
+import {
+  V,
+  scene,
+  camera,
+  quality,
+  time,
+  sun,
+  render,
+  canvas,
+  solarEclipse,
+} from "./render";
 import { height, field, world, body, move } from "../assets/environment/valley";
 import { hero } from "./hero";
 import {
@@ -11,6 +21,8 @@ import {
   hitSeconds,
   stopSeconds,
 } from "./combat";
+import { arts } from "../assets/vfx/arts";
+import { contactShadows } from "../assets/environment/contact";
 import { CameraDirector } from "./camera";
 import {
   axis,
@@ -31,6 +43,7 @@ import {
   burst,
   number,
   effects,
+  projectDamage,
 } from "../assets/vfx/effects";
 export const player = hero(scene),
   p = player.root.position,
@@ -55,16 +68,26 @@ export const boss = foes[4],
 const twilight = new T.Mesh(
   new T.PlaneGeometry(4, 3),
   new T.ShaderMaterial({
-    uniforms: { time },
+    uniforms: { time, reveal: { value: 0 } },
     vertexShader: `varying vec2 q;void main(){q=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
-    fragmentShader: `uniform float time;varying vec2 q;void main(){
+    fragmentShader: `uniform float time,reveal;varying vec2 q;void main(){
  vec2 p=(q-.5)*vec2(4.,3.);
+ p.y+=.035;
  float sky=.14+.42*exp(-abs(p.y+.24)*6.);
  vec3 c=mix(vec3(.009,.006,.054),vec3(.13,.045,.4),sky);
  vec2 cells=p*10.+vec2(-time*.34,time*.41);
  float v=fract(sin(dot(floor(cells),vec2(23.7,54.9)))*3632.2);
  vec2 d=abs(fract(cells)-v);
  c+=vec3(.93,.68,1.)*step(.74,v)*pow(max(0.,1.-length(d)*9.),4.);
+ vec2 z=p+vec2(.168,.006);
+ float radius=.207+.089*reveal;
+ float r=length(z), angle=atan(z.y,z.x);
+ float ticks=abs(fract(angle*15.27887+time*.11)-.5);
+ float arc=exp(-abs(r-radius)*291.);
+ float rim=exp(-abs(r-radius)*42.)*(.5+.35*sin(angle+time));
+ float shafts=exp(-ticks*18.)*exp(-abs(r-radius-.037)*81.);
+ c+=vec3(1.,.46,.112)*(arc+rim+.48*shafts)+vec3(.17,.035,.6)*exp(-abs(r-radius)*12.);
+ c+=vec3(1.,.61,.21)*exp(-abs(p.y-.023)*250.)*reveal*.52;
  gl_FragColor=vec4(c,1.);
  #include <colorspace_fragment>
  }`,
@@ -72,11 +95,18 @@ const twilight = new T.Mesh(
 );
 twilight.visible = false;
 scene.add(twilight);
+const shadows = contactShadows(player, foes);
+// The portrait pass excludes foreground enemies, leaves and foliage. The
+// character and the environment still use the same VRM, lens and renderer.
+player.root.traverse((o) => o.layers.enable(1));
+twilight.layers.enable(1);
+scene.children.forEach((o) => {
+  if (o instanceof T.Light) o.layers.enable(1);
+});
 export const director = new CameraDirector();
 const traces = player.blades.map(() => trail());
 let lastBlade: Axis | undefined;
-let lastEcho = 0,
-  charged = false;
+let lastEcho = 0;
 const collider = body(0.32),
   keys = new Set<string>(),
   dash = new V(),
@@ -113,6 +143,7 @@ export function action(k: number) {
     }
   } else if (k === 7) {
     if (c.evade()) {
+      arts.clear();
       dash.copy(dir());
       if (!dash.length()) dash.copy(facing());
       dash.normalize();
@@ -122,9 +153,9 @@ export function action(k: number) {
     const enemy = aim();
     if (enemy)
       player.root.rotation.y = Math.atan2(p.x - enemy.p.x, p.z - enemy.p.z);
-    charged = false;
+    if (k === 5) arts.clear();
     if (k === 3 || k === 4) sigil(p, 3, false);
-    if (!c.first) sound(k === 5 ? 3 : k ? 2 : 0);
+    if (k > 0 && k !== 5) sound(2);
   }
 }
 function nearestContact(blade: Axis, enemy: Enemy) {
@@ -157,28 +188,28 @@ function nearestContact(blade: Axis, enemy: Enemy) {
 function strike(n: number, r: number, i: number, blade: Axis) {
   const kind = c.kind,
     a = player.root.rotation.y;
-  if (!c.first)
+  const special = kind === 1 || kind === 5;
+  if (kind > 1 && !special)
     wave(
       p,
       r,
       a,
       kind >= 3 ? 0 : (i + c.combo) % 2 ? 0.69 : -0.69,
       kind >= 4,
-      kind === 5 ? 0xffbf64 : 0x55ecff,
+      0x55ecff,
     );
-  if (kind === 3 || kind === 5)
-    wave(p, r, a + Math.PI, 0.09, false, kind === 5 ? 0xffcb61 : 0x57cfff);
-  if (kind === 4 || kind === 5) {
-    if (!i) sigil(p, r * 0.82, kind === 5);
-    if (kind === 4 || i === 0) pillars(p, r * 0.78);
-    wave(p, r * 0.74, a + 0.84, 0.59, false, kind === 5 ? 0xff8629 : 0x55cbff);
-    wave(p, r * 0.82, a - 0.64, -0.65, false, kind === 5 ? 0xffce56 : 0x72faff);
-  }
-  if (kind >= 4) {
+  if (kind === 3) wave(p, r, a + Math.PI, 0.09, false, 0x57cfff);
+  if (kind === 4) {
+    sigil(p, r * 0.82, false);
+    pillars(p, r * 0.78);
+    wave(p, r * 0.74, a + 0.84, 0.59, false, 0x55cbff);
+    wave(p, r * 0.82, a - 0.64, -0.65, false, 0x72faff);
     burst(p);
     director.kick(0.155);
     sound(3);
   }
+  if (kind === 5) sound(i === 0 ? 3 : 5);
+  let landed = false;
   for (const e of foes) {
     const dist = e.p.distanceTo(p);
     if (
@@ -204,11 +235,30 @@ function strike(n: number, r: number, i: number, blade: Axis) {
     e.hurt(n);
     number(e.p, n);
     if (contact) contactFx(contact, a);
-    else burst(e.p);
-    sound(1);
+    else if (special || kind === 0) {
+      const center = e.p
+        .clone()
+        .addScaledVector(up, e.type === 2 ? 1.46 : 1.12);
+      if (kind <= 1 && center.distanceTo(blade.tip) < 0.85)
+        center.lerp(blade.tip, 0.32);
+      contactFx(center, a);
+    } else burst(e.p);
+    // Keep clustered impacts at the volume of a single confirmed beat.
+    if (!landed) sound(1);
+    landed = true;
     if (kind !== 5) c.energy = Math.min(100, c.energy + 9);
     freeze = stopSeconds;
-    director.kick(c.first ? 0.086 : 0.068);
+    director.kick(
+      c.first
+        ? 0.086
+        : kind === 5
+          ? i
+            ? 0.171
+            : 0.115
+          : kind === 1
+            ? 0.102
+            : 0.068,
+    );
     if (!e.hp) c.hp = Math.min(1200, c.hp + 125);
   }
 }
@@ -308,7 +358,10 @@ export function step(real: number) {
       c.active && c.kind === 5 ? director.cinema.rate(c.progress || 1e-6) : 1;
     const boundary = c.nextBoundary;
     const poseStep =
-      c.first && c.elapsed >= c.plan.windup[1] && c.elapsed < c.plan.recovery[0]
+      c.active &&
+      (c.kind <= 1 || c.kind === 5) &&
+      c.elapsed >= c.plan.windup[1] &&
+      c.elapsed < c.plan.recovery[0]
         ? 1 / 120
         : 1 / 60;
     const dt = Math.min(
@@ -321,10 +374,12 @@ export function step(real: number) {
     updateCamera(dt / rate);
   }
   field();
+  shadows();
 }
 function advance(dt: number) {
   time.value += dt;
   let paceNow = 0;
+  let release: number | undefined;
   let strikeEvent: [number, number, number] | undefined;
   if (c.hp && !state.won) {
     const d = dir(),
@@ -343,8 +398,8 @@ function advance(dt: number) {
     d.normalize().multiplyScalar(
       speed *
         dt *
-        (c.first
-          ? T.MathUtils.smoothstep(c.elapsed, 0.49, 0.75)
+        (c.active && (c.kind <= 1 || c.kind === 5)
+          ? T.MathUtils.smoothstep(c.elapsed, c.plan.cancel[0], c.duration)
           : c.active
             ? 0.26
             : 1),
@@ -383,7 +438,9 @@ function advance(dt: number) {
       (n, r, i) => {
         strikeEvent = [n, r, i];
       },
-      (cue) => {
+      (cue, index) => {
+        if (cue === "charge") sound(4);
+        if (cue === "release") release = index;
         if (cue === "swing") sound(0);
         if (cue === "push") director.anticipate();
       },
@@ -410,13 +467,27 @@ function advance(dt: number) {
   );
   // VRM update and world matrices must be current before any sweep or VFX.
   const axes = player.blades.map(axis);
+  if (release !== undefined && c.hp) {
+    const enemy = aim();
+    arts.fire(
+      release,
+      p,
+      player.root.rotation.y,
+      c.kind === 5,
+      enemy ? enemy.p.distanceTo(p) : 2.35,
+      axes[release],
+    );
+  }
   traces.forEach((trace, i) =>
     trace.sample(
       time.value,
-      (c.trail && (!c.first || i === 0)) || !!c.dodge,
+      (c.trail &&
+        (c.kind !== 0 || c.combo === 5 || i === (c.combo + 1) % 2) &&
+        (c.kind !== 1 || (i === 0 ? c.elapsed < 0.319 : c.elapsed > 0.276))) ||
+        !!c.dodge,
       c.dodge ? -1 : c.id,
       axes[i],
-      c.first,
+      c.active && c.kind <= 1,
     ),
   );
   if (
@@ -426,16 +497,22 @@ function advance(dt: number) {
     lastEcho = time.value;
     echo(player.root);
   }
-  if (c.active && c.kind === 5 && !charged && c.progress > 0.39) {
-    charged = true;
-    sigil(p, 4.6, true);
-    burst(p, 0xffda84);
-  }
   effects(dt);
   tickContacts(dt);
-  if (strikeEvent && c.hp) strike(...strikeEvent, axes[0]);
+  if (strikeEvent && c.hp)
+    strike(
+      ...strikeEvent,
+      axes[
+        c.kind === 1 ? strikeEvent[2] : c.kind === 0 ? (c.combo + 1) % 2 : 0
+      ],
+    );
   lastBlade = axes[0];
   if (!boss.hp) state.won = true;
+  arts.tick(
+    dt,
+    !state.won && c.hp && c.active && c.kind === 5 ? c.elapsed : 0,
+    p,
+  );
 }
 function updateCamera(real: number) {
   const enemy = aim();
@@ -450,7 +527,16 @@ function updateCamera(real: number) {
     c.hp && !state.won && c.kind === 5 ? c.progress : 0,
     player,
   );
+  projectDamage();
+  const phase = c.hp && !state.won && c.kind === 5 ? c.progress : 0;
+  solarEclipse(phase);
+  twilight.material.uniforms.reveal.value = T.MathUtils.smoothstep(
+    phase,
+    0.17,
+    0.3,
+  );
   twilight.visible = !!close;
+  camera.layers.set(close ? 1 : 0);
   if (close) {
     twilight.position
       .copy(close)
@@ -549,6 +635,7 @@ export function resetEncounter(distance = 1.87) {
   pause("");
   effects(3);
   resetContacts();
+  arts.clear();
   vfxGroup.visible = true;
   traces.forEach((t) => t.clear());
   lastBlade = undefined;

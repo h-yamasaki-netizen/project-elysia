@@ -515,7 +515,13 @@ export function costume(bone: (n: string) => T.Object3D) {
   }
   return {
     blades,
-    update(speed: number, a: number, flare: number, first: boolean) {
+    update(
+      speed: number,
+      a: number,
+      flare: number,
+      first: boolean,
+      twin: boolean,
+    ) {
       drape(speed);
       for (const [i, t] of panels.entries()) {
         t.rotation.x =
@@ -532,11 +538,16 @@ export function costume(bone: (n: string) => T.Object3D) {
           T.MeshBasicMaterial
         >;
         edge.material.color.setRGB(1 + flare * 4, 1 + flare * 1.8, 1 + flare);
-        if (first && i === 0 && a > 0) {
+        if ((twin || (first && i === 0)) && a > 0) {
           const extend =
-            T.MathUtils.smoothstep(a, 0.04, 0.28) *
-            (1 - T.MathUtils.smoothstep(a, 0.61, 0.98));
-          b.rotation.set(-0.53 * (1 - extend), 0, 0.64 + extend * 0.9, "ZXY");
+            T.MathUtils.smoothstep(a, 0.04, twin ? 0.19 : 0.28) *
+            (1 - T.MathUtils.smoothstep(a, twin ? 0.724 : 0.61, 0.98));
+          b.rotation.set(
+            -0.53 * (1 - extend),
+            0,
+            -s * (0.64 + extend * 0.9),
+            "ZXY",
+          );
         } else
           b.rotation.set(
             -0.53 + f * 1.21 + flare * 0.45,

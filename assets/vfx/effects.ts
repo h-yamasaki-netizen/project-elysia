@@ -245,6 +245,10 @@ export function project(p: T.Vector3) {
     display: a.z > 1 || a.z < 0 ? "none" : "block",
   };
 }
+const labels = new Set<() => void>();
+export function projectDamage() {
+  for (const update of labels) update();
+}
 let lane = 0;
 export function number(p: T.Vector3, n: number, red = false) {
   const div = document.createElement("strong");
@@ -255,11 +259,10 @@ export function number(p: T.Vector3, n: number, red = false) {
   const pt = p.clone();
   pt.y += 1.85;
   const dx = 48 + (lane++ % 3) * 17;
-  Object.assign(div.style, project(pt));
   let t = 0;
-  fx.push((dt) => {
-    t += dt;
-    pt.y += dt * 1.33;
+  // Reproject after camera motion, even during contact stop. Numeric style
+  // values assigned directly to the DOM are otherwise rejected by CSS.
+  const place = () => {
     const a = project(pt);
     Object.assign(div.style, {
       left: a.left + dx + "px",
@@ -267,7 +270,14 @@ export function number(p: T.Vector3, n: number, red = false) {
       display: a.display,
       opacity: String(Math.min(1, (0.95 - t) * 3)),
     });
+  };
+  labels.add(place);
+  place();
+  fx.push((dt) => {
+    t += dt;
+    pt.y += dt * 1.33;
     if (t < 0.95) return false;
+    labels.delete(place);
     div.remove();
     return true;
   });
