@@ -1,3 +1,11 @@
+# PROJECT ELYSIA v0.6.2　セレナの顔
+
+[実装報告](v062/IMPLEMENTATION_REPORT.md) ・ [検証室の起動とA/Bの原型](v062/README.md) ・ [4方向](v062/comparison.png) ・ [重ね合わせ](v062/overlay.png) ・ [原画6点](references/serena/)
+
+[3D検証室](https://rapid-marimba-kf6w43p.tmp.now/) の公開期限は2026年12月14日21時48分14秒（日本時間）。[指示書](NEXT_TASK_V062.md) に従い、髪なし頭部を2案作成。顔の承認待ち。
+
+---
+
 # PROJECT ELYSIA v0.6.1　Phase A
 
 [髪なし頭部の実装報告](v061/IMPLEMENTATION_REPORT.md) ・ [BlenderとGLB、起動手順](v061/README.md) ・ [設計線と旧2版の比較](v061/comparison.jpg) ・ [素材台帳](v061/ASSET_LICENSES.md)
