@@ -1,0 +1,60 @@
+{
+  "assets": {
+    "SerenaHead.blend": {
+      "bytes": 2233189,
+      "sha256": "9cd235b2c1e1e971f64bcb1fbac655134c351d72546d648dae2bfe89d6b98cac"
+    },
+    "SerenaHead.glb": {
+      "bytes": 5628696,
+      "sha256": "7d3e5a59c2af3f44399ede00a9716d74c368bd30762afc315242c0b0ac6cc1d4"
+    },
+    "THIRD_PARTY_NOTICES.txt": {
+      "bytes": 28080,
+      "sha256": "bc46bf4e74c7d15f251176041c7335504638fedcbaaa18d28be4163cbe0fbed5"
+    },
+    "comparison.jpg": {
+      "bytes": 379168,
+      "sha256": "d1f290126222388544131d65131ee9b5eaf9c76214e86bf3afe63c5875414588"
+    },
+    "overlay.jpg": {
+      "bytes": 378032,
+      "sha256": "663acb6a34a01cdfcb3cb12926e8f7c2e8126ef62e4382a59b95c142cd26731b"
+    },
+    "blender.jpg": {
+      "bytes": 346289,
+      "sha256": "ade6455dd71b0a29ab56fb8661f0efdae4ff3fa20355c4f741cea73baaba9826"
+    },
+    "expression.jpg": {
+      "bytes": 410479,
+      "sha256": "f1f401b956a7fffa046ba5fac630a9d8352c786adf5b440360aef85dc4b81149"
+    },
+    "detail.jpg": {
+      "bytes": 539153,
+      "sha256": "34941e13346d91d5afaa5e78de3a9193c628431ed788a338002dfbfac3ad2882"
+    },
+    "topology.jpg": {
+      "bytes": 1224336,
+      "sha256": "9af93620a6c8c66066807d66e0b325d960b8941dc51cc5c63f2bce4a307a7afd"
+    },
+    "passes.jpg": {
+      "bytes": 468636,
+      "sha256": "773d5e2660853e3b55d9b46f4b3849fbda009269f0dec4b554aaacbaec18355a"
+    }
+  },
+  "versions": [
+    "v0.5.2",
+    "v0.6",
+    "v0.6.1"
+  ],
+  "panels": [
+    "comparison",
+    "overlay",
+    "blender",
+    "expression",
+    "detail",
+    "topology",
+    "passes"
+  ],
+  "errors": [],
+  "referenceHTTP": 0
+}

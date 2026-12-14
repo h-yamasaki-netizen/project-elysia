@@ -121,12 +121,19 @@ try {
     "THIRD_PARTY_NOTICES.txt",
     ...panelNames.map((k) => k + ".jpg"),
   ]) {
-    const response = await page.request.get(new URL("/" + file, base).href, {
-      timeout: 90000,
-    });
-    assert.equal(response.status(), 200);
-    const body = await response.body();
-    const sha256 = createHash("sha256").update(body).digest("hex");
+    // Use the browser's network path for downloads as well as rendering.
+    const { status, bytes, sha256 } = await page.evaluate(async (path) => {
+      const response = await fetch("./" + path, {
+        signal: AbortSignal.timeout(90000),
+      });
+      const body = await response.arrayBuffer();
+      const digest = await crypto.subtle.digest("SHA-256", body);
+      const sha256 = Array.from(new Uint8Array(digest), (b) =>
+        b.toString(16).padStart(2, "0"),
+      ).join("");
+      return { status: response.status, bytes: body.byteLength, sha256 };
+    }, file);
+    assert.equal(status, 200, file);
     assert.equal(
       sha256,
       createHash("sha256")
@@ -134,8 +141,8 @@ try {
         .digest("hex"),
       file,
     );
-    report.assets[file] = { bytes: body.length, sha256 };
-    console.log(file, body.length);
+    report.assets[file] = { bytes, sha256 };
+    console.log(file, bytes);
   }
   assert.deepEqual(errors, []);
   writeFileSync(

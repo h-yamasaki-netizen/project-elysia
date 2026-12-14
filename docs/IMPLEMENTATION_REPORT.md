@@ -1,3 +1,11 @@
+# PROJECT ELYSIA v0.6.1　Phase A
+
+[髪なし頭部の実装報告](v061/IMPLEMENTATION_REPORT.md) ・ [BlenderとGLB、起動手順](v061/README.md) ・ [設計線と旧2版の比較](v061/comparison.jpg) ・ [素材台帳](v061/ASSET_LICENSES.md)
+
+[検証室](https://brisk-aspen-bw52c0n.tmp.now/) の公開期限は2026年12月14日19時13分38秒（日本時間）。[指示書](NEXT_TASK_V061.md) に従い、承認前の作業は頭部のみ。ゲームは以下のv0.6を維持した。
+
+---
+
 # PROJECT ELYSIA v0.6　実装報告
 
 2026年12月14日。対象は [NEXT_TASK_V06.md](NEXT_TASK_V06.md) の P0、P1、P2の走行と初段、P3の通常敵A、および比較と動作試験。**評価用の小規模戦闘デモ。操作応答と造形の品質は継続検証中。**

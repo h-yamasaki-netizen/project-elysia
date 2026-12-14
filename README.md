@@ -1,5 +1,7 @@
 # PROJECT ELYSIA v0.6　セレナと魔晶獣
 
+**v0.6.1 Phase A**　[髪なし頭部の検証室・原型・GLB](docs/v061/README.md) ・ [4方向の比較](docs/v061/comparison.jpg) ・ [実装報告](docs/v061/IMPLEMENTATION_REPORT.md)。承認前の頭部はゲームから分離している。検証室のみのビルドは `node tools/v061/build.mjs`。
+
 銀髪の双剣使いセレナを操作して、草原の奥に浮かぶ星環へ向かう短編3DアクションRPG。通常敵4体を倒すと1体につきHPが125回復する。星環の守護者を倒すとクリア。
 
 [改修の記録](docs/IMPLEMENTATION_REPORT.md) ・ [比較画像と連番](docs/v06/README.md) ・ [品質評価](docs/QUALITY_REPORT.md)
