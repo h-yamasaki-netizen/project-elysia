@@ -1,0 +1,198 @@
+{
+  "environment": "Linux, Chromium 156, software WebGL. Desktop and touch emulation.",
+  "timingUnit": "seconds",
+  "samplesUnit": "visible index count, not number of blade poses",
+  "integration": {
+    "series": {
+      "windup": {
+        "hp": 166,
+        "hits": 0,
+        "elapsed": 0.25700000000000006,
+        "id": 1,
+        "freeze": 0,
+        "combo": 1,
+        "samples": 1050,
+        "contacts": 0
+      },
+      "hit": {
+        "hp": 140,
+        "hits": 1,
+        "elapsed": 0.258,
+        "id": 1,
+        "freeze": 0.049,
+        "combo": 1,
+        "samples": 1050,
+        "contacts": 1
+      },
+      "frozen": {
+        "hp": 140,
+        "hits": 1,
+        "elapsed": 0.258,
+        "id": 1,
+        "freeze": 0.0010000000000000009,
+        "combo": 1,
+        "samples": 1050,
+        "contacts": 1
+      },
+      "resumed": {
+        "hp": 140,
+        "hits": 1,
+        "elapsed": 0.259,
+        "id": 1,
+        "freeze": 0,
+        "combo": 1,
+        "samples": 1134,
+        "contacts": 1
+      },
+      "tail": {
+        "hp": 140,
+        "hits": 1,
+        "elapsed": 0.4290000000000003,
+        "id": 1,
+        "freeze": 0,
+        "combo": 1,
+        "samples": 1092,
+        "contacts": 1
+      },
+      "rest": {
+        "hp": 140,
+        "hits": 1,
+        "elapsed": 0.75,
+        "id": 1,
+        "freeze": 0,
+        "combo": 1,
+        "samples": 0,
+        "contacts": 0
+      },
+      "whiff": {
+        "hp": 166,
+        "hits": 0,
+        "elapsed": 0.2700000000000001,
+        "id": 1,
+        "freeze": 0,
+        "combo": 1,
+        "samples": 1134,
+        "contacts": 0
+      },
+      "evade": {
+        "hp": 166,
+        "hits": 0,
+        "elapsed": 0.17900000000000002,
+        "id": 1,
+        "freeze": 0,
+        "combo": 1,
+        "samples": 420,
+        "contacts": 0,
+        "dodge": 0.22000000000000003
+      },
+      "escaped": {
+        "hp": 166,
+        "hits": 0,
+        "elapsed": 0.17900000000000002,
+        "id": 1,
+        "freeze": 0,
+        "combo": 1,
+        "samples": 0,
+        "contacts": 0
+      },
+      "chain": {
+        "hp": 140,
+        "hits": 1,
+        "elapsed": 0.0780000000000001,
+        "id": 2,
+        "freeze": 0,
+        "combo": 2,
+        "samples": 210,
+        "contacts": 1
+      },
+      "coarse": {
+        "hp": 140,
+        "hits": 1,
+        "elapsed": 0.30100000000000016,
+        "id": 1,
+        "freeze": 0,
+        "combo": 1,
+        "samples": 1470,
+        "contacts": 1
+      },
+      "fine": {
+        "hp": 140,
+        "hits": 1,
+        "elapsed": 0.3010000000000001,
+        "id": 1,
+        "freeze": 0,
+        "combo": 1,
+        "samples": 1512,
+        "contacts": 1
+      },
+      "blocked": {
+        "hp": 166,
+        "hits": 0,
+        "elapsed": 0.3300000000000003,
+        "id": 1,
+        "freeze": 0,
+        "combo": 1,
+        "samples": 924,
+        "contacts": 0
+      },
+      "close": 1.8251779074387575,
+      "return": 3.4444390452298914,
+      "portrait": true,
+      "cutCancelled": true,
+      "death": {
+        "hp": 0,
+        "cut": false,
+        "fov": 50.99523689069977
+      },
+      "normal": {
+        "cut": false,
+        "fov": 50.991894942505034
+      }
+    },
+    "reduced": true
+  },
+  "officialClient": {
+    "p": [
+      0,
+      0,
+      0
+    ],
+    "hp": 1200,
+    "target": 166,
+    "combo": 1,
+    "attack": 1,
+    "clip": "strike01",
+    "elapsed": 0.03333333333333333,
+    "trail": false,
+    "freeze": 0,
+    "axes": "Y up, -Z forward"
+  },
+  "echoCPUms": {
+    "prior": [
+      56.40000000037253,
+      27,
+      23.09999999962747,
+      47.80000000074506,
+      44.59999999962747,
+      70.80000000074506,
+      25.299999998882413,
+      28.700000001117587,
+      37.90000000037253,
+      26.40000000037253,
+      29.5
+    ],
+    "current": [
+      9.699999999254942,
+      3.099999999627471,
+      2.100000001490116,
+      1.5,
+      1.599999999627471,
+      1.299999998882413,
+      1.199999999254942,
+      1.099999999627471,
+      2,
+      1.700000001117587,
+      2
+    ]
+  }
+}

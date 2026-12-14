@@ -1,3 +1,5 @@
+> ここからは v0.2 の履歴です。現在の仕様と検証結果は [初段仕様](COMBAT_SPEC.md) と [実装報告](IMPLEMENTATION_REPORT.md) を参照してください。
+
 # PROJECT ELYSIA システム仕様 v0.2
 
 ## 体験と初期値

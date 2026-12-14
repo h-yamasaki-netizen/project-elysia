@@ -1,8 +1,10 @@
-# PROJECT ELYSIA v0.2
+# PROJECT ELYSIA v0.5.2　初段レビュー
 
 銀髪の双剣使いセレナを操作して、草原の奥に浮かぶ星環へ向かう短編3DアクションRPG。通常敵4体を倒すと1体につきHPが125回復する。星環の守護者を倒すとクリア。
 
-![星環の草原](docs/field.png)
+[改修の記録](docs/IMPLEMENTATION_REPORT.md) ・ [比較画像と連番](docs/screenshots/README.md) ・ [品質評価](docs/QUALITY_REPORT.md)
+
+![通常攻撃の変更前と変更後](docs/screenshots/review-1360.jpg)
 
 ## 起動
 
@@ -47,25 +49,36 @@ npm run smoke
 
 npm test は開発サーバーがポート3000で起動した状態で別の端末から実行する。npm run smoke はビルド済み dist をポート4173で一時的に配信する。Chromium の場所は CHROME 環境変数で指定できる。
 
-Vercel はルートをプロジェクト直下にし、vercel.json を利用する。ビルドコマンドは npm run build、配信対象は dist。外部公開は未実施。
+Vercel はルートをプロジェクト直下にし、vercel.json を利用する。ビルドコマンドは npm run build、配信対象は dist。今回の確認には期限付きのプレビューを利用する。
 
 - [システム仕様・初期値](docs/SYSTEM_SPEC.md)
 - [素材とライセンス](docs/ASSET_LICENSES.md)
 - [動作検証と既知の制約](docs/TEST_REPORT.md)
 
-## v0.2 のビジュアル検証
+## v0.5.2 の検証
 
-[改修前後を比較](docs/comparison.png) ・ [全身](docs/front.png) ・ [必殺技のカットイン](docs/cinematic.png) ・ [発動](docs/ultimate.png)
+- [比較ページ](http://localhost:3000/review.html) で旧版と新版の初段を再生。前後のコマは矢印キーでも移動する。
+- [キャラクター検証室](http://localhost:3000/studio.html) で正面・側面・背面・顔・動作を確認。初段のシーク値344が打点。
+- [開発用Combat Lab](http://localhost:3000/?lab) で1対1の同じシーンを再現。VFX・判定・速度・対象・視点を切替。通常のゲームは / で始まる。
+- /?test は開発専用の固定ステップ。確認ページは通常の配信先でも /review.html と /studio.html で開く。Vercelでの公開は dist のみ。共有先は [実装報告](docs/IMPLEMENTATION_REPORT.md) 参照。
 
-初回は約6.6 MB の VRM を読み込む。スマートフォンでは低画質で開始する。星形の必殺技ボタンまたは R で、最初の戦闘から演出を確認できる。設定画面で画質を変更できる。
-
-開発サーバーの起動中に次のコマンドで撮影と追加試験を実行できる。
+開発サーバーをポート3000で動かし、別端末で以下を実行する。UIと実際のGPU負荷を見るときは通常ループを使う。Chromium実行ファイルの指定は CHROME が利用可能。
 
 ```sh
+node combat.test.mjs
+npm test
+npm run integration
 npm run capture
 node tools/profile.mjs
 node tools/route.mjs
+npm run sequence
+node tools/quality.mjs docs/screenshots/mtoon --mtoon
+npm run quality
 node tools/compare.mjs
+sh tools/clip.sh
+npm run build
+npm run smoke
+node tools/review-test.mjs
 ```
 
-撮影は開発用の固定ステップ制御を使う。比較画像には v0.1 時点の docs/before を使用。モデルの加工と再配布条件は docs/ASSET_LICENSES.md を参照。
+比較の基準は docs/screenshots/before に固定。画像を撮り直すときは [撮影条件](docs/screenshots/README.md) を参照。動画の再生成時だけ FFmpeg と libx264・drawtext を使用する。自動再読込の混入を避けるため、撮影中はソースや設定を編集しない。外部のアセットとモデル加工手順は [素材台帳](docs/ASSET_LICENSES.md) に記載。

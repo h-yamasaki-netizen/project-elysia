@@ -1,4 +1,4 @@
-# 素材台帳 v0.2
+# 素材台帳 v0.5.2
 
 ## 人体モデル
 
@@ -14,18 +14,26 @@
 
 |パス|bytes|内容|
 |---|---:|---|
-|assets/animations/motion.ts|6,924|正規化ボーン用のモーション生成|
+|assets/animations/steps.ts|9,312|独自手付けの初段・歩行・走行・回避のカーブと二関節IK|
+|assets/characters/sculpt.ts|3,191|正規化前の形状補正|
+|assets/characters/locks.ts|9,607|前髪と横髪のメッシュ|
+|assets/textures/astral.ts|4,817|衣装用の模様と生地|
+|assets/textures/aurora.webp|653,146|本作向けimagegen生成。透過4領域。第三者素材の参照入力なし|
+|assets/vfx/aurora.ts|9,313|専用曲面、時刻履歴と接触粒子プール|
+|assets/animations/motion.ts|8,400|正規化ボーン用のモーション生成|
 |assets/audio/synthesis.ts|1,253|効果音の PCM 合成|
 |assets/characters/Serena.vrm|6,573,100|pixiv 提供の素体、表情、瞳等の埋め込みテクスチャ。上記 VRM 許諾|
-|assets/enemies/guardian.ts|6,600|敵の外殻・羽根・予兆|
+|assets/enemies/guardian.ts|6,925|敵の外殻・羽根・予兆|
 |assets/environment/valley.ts|17,692|地形、橋、樹木、花、遺跡、水面|
 |assets/textures/detail.ts|832|地表用タイルテクスチャ生成|
-|assets/vfx/effects.ts|9,546|軌跡、残像、魔法陣、光柱、火花|
-|assets/weapons/regalia.ts|6,369|双剣、スカート、髪飾り、リボン|
+|assets/vfx/effects.ts|8,756|軌跡、残像、魔法陣、光柱、火花|
+|assets/weapons/regalia.ts|16,004|双剣、スカート、髪飾り、リボン|
 |public/star.gltf|1,152|敵の星紋。gem.mjs から生成|
-|src/hero.ts|6,812|人物用シェーダー、VRM 制御、顔アイコン|
-|src/render.ts|5,242|空と雲、環境光、画面効果|
-|src/main.tsx|11,244|ゲーム内地図と技アイコンの SVG、HUD|
+|src/hero.ts|9,755|人物用シェーダー、VRM 制御、顔アイコン|
+|src/render.ts|5,593|空と雲、環境光、画面効果|
+|src/main.tsx|11,632|ゲーム内地図と技アイコンの SVG、HUD|
+
+[制作工程・選択移植元・候補ごとの権利](ASSET_PIPELINE.md)。独自制作分は本プロジェクトの成果物として同梱。生成アトラスは [OpenAI利用規約](https://openai.com/policies/terms-of-use/) の出力に関する条項に従う。独占性や独自のCC0許諾は主張しない。BREAKとSteamの素材・コードは同梱していない。
 
 ## ライブラリ
 

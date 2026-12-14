@@ -1,0 +1,14 @@
+# 参照先と確認範囲　v0.5.2
+
+優先した [統合指示書](../NEXT_TASK.md) は v0.4.5 / v0.5 / v0.5.1 を置換する。2026-12-14 UTC 作業時に確認した範囲。
+
+|資料|確認できた内容|利用範囲|
+|---|---|---|
+|[BREAK](https://action-3d.cheekygleam4096.chatgpt.site/)|公開ゲームを操作。W、J、横移動とShift、E。画面と公開レスポンス、JSを観察。|[36枚の観測内容](../BENCHMARK_BREAK.md)。速度やタイミングを抽出して転用せず、自作曲線を設計。|
+|[旧公開ゲーム](https://flying-jade-6u6fi21.tmp.now)|主人公、HUD、遠景とロードされたモジュール。|同一リポジトリの旧レビュー用作業とmainを区別。[比較元](../screenshots/before/side.jpg) はmain。|
+|[Steam Community](https://steamcommunity.com/app/3681810/screenshots/)|屋外、室内、強い遠近の腕と顔。|陰影と画面内の優先順位の参照に限定。再配布なし。|
+|[Steam Store](https://store.steampowered.com/app/3681810/)|Site Error。|画像未確認。|
+|会話で提供された3画面|黄金色の瞳の接写、赤金の放射、草原の探索画面。|視線・色分離・余白を比較。再掲載なし。|
+|ref.jpg、grid.jpg、elysia_ultimate.jpg、elysia_combat.jpg、elysia_movement.jpg|確認依頼済み。作業時に5ファイルの提供は確認できなかった。|未評価。これらとの一致は主張しない。|
+|[OpenAI plugins](https://github.com/openai/plugins/tree/main/plugins/game-studio)、[skills](https://github.com/openai/skills)、[MCP for Blender](https://github.com/ahujasid/mcp-for-blender)|公式文書と配布ファイルを確認。|実行範囲は [環境監査](../DEV_ENVIRONMENT_AUDIT.md)。|
+|素材候補と素体|公開条項、埋込ライセンス、モデル属性。|[調達経路](../ASSET_PIPELINE.md) と [台帳](../ASSET_LICENSES.md)。|

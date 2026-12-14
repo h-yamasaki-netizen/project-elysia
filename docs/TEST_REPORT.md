@@ -1,3 +1,5 @@
+> ここからは v0.2 の履歴です。現在の仕様と検証結果は [初段仕様](COMBAT_SPEC.md) と [実装報告](IMPLEMENTATION_REPORT.md) を参照してください。
+
 # PROJECT ELYSIA v0.2　検証記録
 
 2026-12-13 UTC ／ Linux ／ Node.js 24.22.3 ／ Chromium 156 ／ Playwright 1.66。ヘッドレス Chromium でソフトウェア WebGL を利用。参考の X 投稿は HTTP 403 のため再生できず、ユーザーから提供された3枚を目視評価の基準にした。
