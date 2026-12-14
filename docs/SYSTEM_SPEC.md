@@ -1,4 +1,8 @@
-> ここからは v0.2 の履歴です。現在の仕様と検証結果は [初段仕様](COMBAT_SPEC.md) と [実装報告](IMPLEMENTATION_REPORT.md) を参照してください。
+# v0.5.2 Phase D
+
+[戦闘時刻とカメラ](COMBAT_SPEC.md) ・ [描画と操作の変更](IMPLEMENTATION_REPORT.md) ・ [操作と再現手順](../README.md)
+
+> ここからは v0.2 の履歴です。現在の仕様と検証結果は [戦闘仕様](COMBAT_SPEC.md) と [実装報告](IMPLEMENTATION_REPORT.md) を参照してください。
 
 # PROJECT ELYSIA システム仕様 v0.2
 

@@ -1,4 +1,8 @@
-> ここからは v0.2 の履歴です。現在の仕様と検証結果は [初段仕様](COMBAT_SPEC.md) と [実装報告](IMPLEMENTATION_REPORT.md) を参照してください。
+# v0.5.2 Phase D
+
+[Phase Dの回帰試験と配信確認](IMPLEMENTATION_REPORT.md) ・ [停止、打点、復帰の測定値](phase-d/measurements.json) ・ [実画面比較](phase-d/README.md)
+
+> ここからは v0.2 の履歴です。現在の仕様と検証結果は [戦闘仕様](COMBAT_SPEC.md) と [実装報告](IMPLEMENTATION_REPORT.md) を参照してください。
 
 # PROJECT ELYSIA v0.2　検証記録
 

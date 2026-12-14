@@ -1,10 +1,12 @@
-# PROJECT ELYSIA v0.5.2　初段レビュー
+# PROJECT ELYSIA v0.5.2　Phase D
 
 銀髪の双剣使いセレナを操作して、草原の奥に浮かぶ星環へ向かう短編3DアクションRPG。通常敵4体を倒すと1体につきHPが125回復する。星環の守護者を倒すとクリア。
 
 [改修の記録](docs/IMPLEMENTATION_REPORT.md) ・ [比較画像と連番](docs/screenshots/README.md) ・ [品質評価](docs/QUALITY_REPORT.md)
 
-![通常攻撃の変更前と変更後](docs/screenshots/review-1360.jpg)
+石橋に向かって進み、近くの敵に **1** でクロススラッシュ、**R** でエクリプスブレイカー。タッチでは青の双剣と金の星。[同期比較の画像と動画](docs/phase-d/README.md) を確認できる。
+
+![エクリプスブレイカーの改修前後](docs/phase-d/review-ultimate-1360.jpg)
 
 ## 起動
 
@@ -57,7 +59,7 @@ Vercel はルートをプロジェクト直下にし、vercel.json を利用す�
 
 ## v0.5.2 の検証
 
-- [比較ページ](http://localhost:3000/review.html) で旧版と新版の初段を再生。前後のコマは矢印キーでも移動する。
+- [比較ページ](http://localhost:3000/review.html) でスキル1、必殺技、初段を切り替え。前後のコマは矢印キーでも移動する。
 - [キャラクター検証室](http://localhost:3000/studio.html) で正面・側面・背面・顔・動作を確認。初段のシーク値344が打点。
 - [開発用Combat Lab](http://localhost:3000/?lab) で1対1の同じシーンを再現。VFX・判定・速度・対象・視点を切替。通常のゲームは / で始まる。
 - /?test は開発専用の固定ステップ。確認ページは通常の配信先でも /review.html と /studio.html で開く。Vercelでの公開は dist のみ。共有先は [実装報告](docs/IMPLEMENTATION_REPORT.md) 参照。
@@ -72,13 +74,16 @@ npm run capture
 node tools/profile.mjs
 node tools/route.mjs
 npm run sequence
+node tools/phase-d.mjs after
+TOUCH=1 QUICK=1 node tools/phase-d.mjs phone
 node tools/quality.mjs docs/screenshots/mtoon --mtoon
 npm run quality
 node tools/compare.mjs
 sh tools/clip.sh
+sh tools/phase-clips.sh
 npm run build
 npm run smoke
 node tools/review-test.mjs
 ```
 
-比較の基準は docs/screenshots/before に固定。画像を撮り直すときは [撮影条件](docs/screenshots/README.md) を参照。動画の再生成時だけ FFmpeg と libx264・drawtext を使用する。自動再読込の混入を避けるため、撮影中はソースや設定を編集しない。外部のアセットとモデル加工手順は [素材台帳](docs/ASSET_LICENSES.md) に記載。
+初段の比較元は docs/screenshots/before、今回のスキルと必殺技の比較元は docs/phase-d/before に固定。画像を撮り直すときは [撮影条件](docs/screenshots/README.md) を参照。動画の再生成時だけ FFmpeg と libx264・drawtext を使用する。自動再読込の混入を避けるため、撮影中はソースや設定を編集しない。外部のアセットとモデル加工手順は [素材台帳](docs/ASSET_LICENSES.md) に記載。

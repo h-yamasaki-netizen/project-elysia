@@ -12,3 +12,5 @@
 |ref.jpg、grid.jpg、elysia_ultimate.jpg、elysia_combat.jpg、elysia_movement.jpg|確認依頼済み。作業時に5ファイルの提供は確認できなかった。|未評価。これらとの一致は主張しない。|
 |[OpenAI plugins](https://github.com/openai/plugins/tree/main/plugins/game-studio)、[skills](https://github.com/openai/skills)、[MCP for Blender](https://github.com/ahujasid/mcp-for-blender)|公式文書と配布ファイルを確認。|実行範囲は [環境監査](../DEV_ENVIRONMENT_AUDIT.md)。|
 |素材候補と素体|公開条項、埋込ライセンス、モデル属性。|[調達経路](../ASSET_PIPELINE.md) と [台帳](../ASSET_LICENSES.md)。|
+
+Phase Dでは前述のBREAKの観察記録と提供3画面を用いた。顔の接写では視線の明るさ、広域攻撃では放射状の光とキャラクターの輪郭、草原では進路と花の明度差を [実画面](../phase-d/README.md) で再点検した。今回の比較元は [GitHub の 885d538](https://github.com/h-yamasaki-netizen/project-elysia/commit/885d5383db64f7fd0726a5f8746f55a1f1303fb6)。

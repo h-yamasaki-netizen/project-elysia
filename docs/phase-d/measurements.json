@@ -1,0 +1,338 @@
+{
+  "before": {
+    "hp": 166,
+    "hits": 0,
+    "clock": 0.23300000000000004,
+    "freeze": 0,
+    "cut": false,
+    "hud": true,
+    "layer": 1,
+    "light": 0,
+    "fov": 46.326550562869336,
+    "energy": 0,
+    "position": []
+  },
+  "right": {
+    "hp": 117,
+    "hits": 1,
+    "clock": 0.234,
+    "freeze": 0.049,
+    "cut": false,
+    "hud": true,
+    "layer": 1,
+    "light": 0,
+    "fov": 46.324151523883764,
+    "energy": 9,
+    "position": [
+      [
+        "466.067px",
+        "114.845px"
+      ]
+    ]
+  },
+  "hold": {
+    "hp": 117,
+    "hits": 1,
+    "clock": 0.234,
+    "freeze": 0.0010000000000000009,
+    "cut": false,
+    "hud": true,
+    "layer": 1,
+    "light": 0,
+    "fov": 46.333477739949394,
+    "energy": 9,
+    "position": [
+      [
+        "464.22px",
+        "112.916px"
+      ]
+    ]
+  },
+  "left": {
+    "hp": 68,
+    "hits": 2,
+    "clock": 0.38,
+    "freeze": 0.049,
+    "cut": false,
+    "hud": true,
+    "layer": 1,
+    "light": 0,
+    "fov": 46.62894940210457,
+    "energy": 18,
+    "position": [
+      [
+        "462.683px",
+        "94.9475px"
+      ],
+      [
+        "479.774px",
+        "110.346px"
+      ]
+    ]
+  },
+  "done": {
+    "hp": 68,
+    "hits": 2,
+    "clock": 0.78,
+    "freeze": 0,
+    "cut": false,
+    "hud": true,
+    "layer": 1,
+    "light": 0,
+    "fov": 47.34475318568117,
+    "energy": 18,
+    "position": [
+      [
+        "459.989px",
+        "34.8082px"
+      ],
+      [
+        "477.126px",
+        "51.908px"
+      ]
+    ]
+  },
+  "cancelled": {
+    "hp": 117,
+    "hits": 1,
+    "clock": 0.234,
+    "freeze": 0,
+    "cut": false,
+    "hud": true,
+    "layer": 1,
+    "light": 0,
+    "fov": 47.20584003155462,
+    "energy": 100,
+    "position": [
+      [
+        "419.511px",
+        "92.1678px"
+      ]
+    ]
+  },
+  "miss": {
+    "hp": 166,
+    "hits": 0,
+    "clock": 0.42000000000000043,
+    "freeze": 0,
+    "cut": false,
+    "hud": true,
+    "layer": 1,
+    "light": 0,
+    "fov": 50.023733776968335,
+    "energy": 100,
+    "position": []
+  },
+  "blocked": {
+    "hp": 166,
+    "hits": 0,
+    "clock": 0.42000000000000043,
+    "freeze": 0,
+    "cut": false,
+    "hud": true,
+    "layer": 1,
+    "light": 0,
+    "fov": 46.59652369368325,
+    "energy": 100,
+    "position": []
+  },
+  "coarse": [
+    {
+      "hp": 500,
+      "hits": 0,
+      "clock": 0.38403500000000007,
+      "freeze": 0,
+      "cut": true,
+      "hud": false,
+      "layer": 2,
+      "light": 0.07383602695002138,
+      "fov": 40.36123689046596,
+      "energy": 0,
+      "position": []
+    },
+    {
+      "hp": 500,
+      "hits": 0,
+      "clock": 0.7618400000000004,
+      "freeze": 0,
+      "cut": false,
+      "hud": false,
+      "layer": 1,
+      "light": 1,
+      "fov": 45.52144142284391,
+      "energy": 0,
+      "position": []
+    },
+    {
+      "hp": 290,
+      "hits": 1,
+      "clock": 0.932,
+      "freeze": 0.010471910112359692,
+      "cut": false,
+      "hud": false,
+      "layer": 1,
+      "light": 1,
+      "fov": 55.519591139119335,
+      "energy": 0,
+      "position": [
+        [
+          "468.549px",
+          "149.17px"
+        ]
+      ]
+    },
+    {
+      "hp": 80,
+      "hits": 2,
+      "clock": 1.3095280898876385,
+      "freeze": 0,
+      "cut": false,
+      "hud": false,
+      "layer": 1,
+      "light": 1,
+      "fov": 58.19606355131831,
+      "energy": 0,
+      "position": [
+        [
+          "465.8px",
+          "119.986px"
+        ],
+        [
+          "482.934px",
+          "137.05px"
+        ]
+      ]
+    },
+    {
+      "hp": 80,
+      "hits": 2,
+      "clock": 1.72,
+      "freeze": 0,
+      "cut": false,
+      "hud": true,
+      "layer": 1,
+      "light": 0,
+      "fov": 47.400000000055016,
+      "energy": 0,
+      "position": [
+        [
+          "481.96px",
+          "32.8078px"
+        ]
+      ]
+    }
+  ],
+  "fine": [
+    {
+      "hp": 500,
+      "hits": 0,
+      "clock": 0.38403499999999907,
+      "freeze": 0,
+      "cut": true,
+      "hud": false,
+      "layer": 2,
+      "light": 0.07383602695001895,
+      "fov": 40.36123689046599,
+      "energy": 0,
+      "position": []
+    },
+    {
+      "hp": 500,
+      "hits": 0,
+      "clock": 0.7618399999999952,
+      "freeze": 0,
+      "cut": false,
+      "hud": false,
+      "layer": 1,
+      "light": 1,
+      "fov": 45.521442052085206,
+      "energy": 0,
+      "position": []
+    },
+    {
+      "hp": 290,
+      "hits": 1,
+      "clock": 0.932,
+      "freeze": 0.010471910112373374,
+      "cut": false,
+      "hud": false,
+      "layer": 1,
+      "light": 1,
+      "fov": 55.51959116191549,
+      "energy": 0,
+      "position": [
+        [
+          "502.646px",
+          "149.148px"
+        ]
+      ]
+    },
+    {
+      "hp": 80,
+      "hits": 2,
+      "clock": 1.309528089887628,
+      "freeze": 0,
+      "cut": false,
+      "hud": false,
+      "layer": 1,
+      "light": 1,
+      "fov": 58.19606355175948,
+      "energy": 0,
+      "position": [
+        [
+          "499.789px",
+          "119.967px"
+        ],
+        [
+          "465.923px",
+          "137.022px"
+        ]
+      ]
+    },
+    {
+      "hp": 80,
+      "hits": 2,
+      "clock": 1.72,
+      "freeze": 0,
+      "cut": false,
+      "hud": true,
+      "layer": 1,
+      "light": 0,
+      "fov": 47.40000000005682,
+      "energy": 0,
+      "position": [
+        [
+          "465.16px",
+          "33.03px"
+        ]
+      ]
+    }
+  ],
+  "paused": true,
+  "death": {
+    "hp": 166,
+    "hits": 0,
+    "clock": 0.3738,
+    "freeze": 0,
+    "cut": false,
+    "hud": true,
+    "layer": 1,
+    "light": 0,
+    "fov": 47.61801502145353,
+    "energy": 0,
+    "position": []
+  },
+  "restored": {
+    "hp": 166,
+    "hits": 0,
+    "clock": 0,
+    "freeze": 0,
+    "cut": false,
+    "hud": true,
+    "layer": 1,
+    "light": 0,
+    "fov": 49.9089336584385,
+    "energy": 100,
+    "position": []
+  }
+}

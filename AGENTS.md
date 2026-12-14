@@ -18,8 +18,14 @@
 
 ## v0.5.2 初段の継続試験
 
-- docs/NEXT_TASK.md が v0.4.5、v0.5、v0.5.1 に優先する。承認前に main にマージせず、Phase D へ展開しない。
+- docs/NEXT_TASK.md が v0.4.5、v0.5、v0.5.1 に優先する。提出してから次段階へ進む。main へのマージには明示的な承認が必要。
 - src/combat.ts の firstStrike と assets/animations/steps.ts を時刻の出所とする。攻撃番号・敵番号・打点番号で多重ヒットを防ぐ。停止中は実時間と攻撃時間を分ける。武器軌跡は最終ボーン姿勢を測る。
 - 通常は /、固定刻みは /?test、開発専用の縦切りは /?lab。ゲームの描画と別物の美化版を作らない。Viteが再読込する間にUI試験を並走させない。
 - docs/screenshots/before は e010f4c の比較元として保護。npm run integration、npm run sequence、npm run quality、node tools/compare.mjs の後、画面と連番を必ず開く。npm run build の前に before/after の timing.json と連番が揃っていることを確認。公開比較は /review.html、操作は node tools/review-test.mjs で確認。
 - docs/ASSET_LICENSES.md と docs/IMPLEMENTATION_REPORT.md を更新する。外部作品の画像やコード、デプロイ引き継ぎ用リンクをGitに含めない。
+
+## v0.5.2 Phase D
+
+- main へのマージには別途指示が必要。Phase D の新しい比較基準は 885d538。docs/phase-d/before は保全し、撮影先は after、phone または試作用の別名にする。
+- クロスと必殺は src/combat.ts が基準。命中、カメラ、影、音、残光を更新する際は combat.test.mjs と tools/integration.mjs を確認する。必殺を中断した後にレイヤー、HUD、フォグと照明が復元されることを必ず試す。
+- README の手順で撮影後に比較ページをビルド。公開ページは通常攻撃、スキル1、必殺技の各コマと時刻データを直接参照する。高画質のみのシェーダーコンパイル失敗は型検査で検出できない。npm run smoke で高・低両方を確認する。
