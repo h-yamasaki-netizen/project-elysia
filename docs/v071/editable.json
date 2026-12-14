@@ -1,0 +1,170 @@
+{
+  "sources": [
+    "e2af4fe39e6789876a990462fc43e4d4c2f1ba445755e487051b1f7089514be1",
+    "056cbfaec02a064756860cec9b51943faf35af48f05c50a4716a30dc9cd241f9",
+    "280c4c97141ffa2266b911047ccb2186e36aaa649ec54880930f160a114689f6",
+    "126378f1ee4dab95ae85d5e4f4e82b1d4669b15170298a996877cba50a9c77db",
+    "6839217cd3c0cbdbb7ce197e30c8a874d6634996c5ae7137df59a9da38e03141",
+    "e4d880be8843a69a6368e794a835f4e53f29edaaf35f6b01a5b94b39ed900504"
+  ],
+  "base": {
+    "Serena-C.blend": {
+      "bytes": 2443615,
+      "sha256": "6006dbfab45ce4996c005c6317e4dabccda4034d99efd82c68c8b54c948aae3b"
+    },
+    "Serena-C.glb": {
+      "bytes": 5626412,
+      "sha256": "d6ac120cf5d119d6b1084e8a0fe85d91b8f99739eadfd427dc80d9ca83819a57"
+    }
+  },
+  "Master": {
+    "sha": "e6ecb2fbae069fc7a97afc2b0aa7637a1f31f24a52b602bca672a7ff7117da36",
+    "bytes": 8478467,
+    "matchingFaceParts": 21,
+    "morphs": [
+      "Blink.L",
+      "Blink.R",
+      "GazeLeft",
+      "GazeRight",
+      "Lower.L",
+      "Lower.R",
+      "Open",
+      "Resolve",
+      "Smile",
+      "Upper.L",
+      "Upper.R"
+    ],
+    "joints": 71,
+    "actions": [
+      "Grip",
+      "Relax",
+      "run",
+      "strike01"
+    ],
+    "geometry": {
+      "Hair_Crown": {
+        "vertices": 7325,
+        "multiJoint": 0
+      },
+      "Hair_Fringe": {
+        "vertices": 6057,
+        "multiJoint": 0
+      },
+      "Hair_Temples": {
+        "vertices": 2916,
+        "multiJoint": 1342
+      },
+      "Hair_Mantle": {
+        "vertices": 15938,
+        "multiJoint": 10859
+      },
+      "Hair_Wisps": {
+        "vertices": 8136,
+        "multiJoint": 6184
+      },
+      "Aster_Wings": {
+        "vertices": 4480,
+        "multiJoint": 0
+      },
+      "Anatomy": {
+        "vertices": 17557,
+        "multiJoint": 6255
+      },
+      "Corset": {
+        "vertices": 1763,
+        "multiJoint": 700
+      },
+      "Capelet": {
+        "vertices": 6834,
+        "multiJoint": 5838
+      },
+      "Taffeta": {
+        "vertices": 8252,
+        "multiJoint": 5198
+      },
+      "Filigree": {
+        "vertices": 28913,
+        "multiJoint": 14435
+      },
+      "Twin_Stars": {
+        "vertices": 6894,
+        "multiJoint": 0
+      }
+    }
+  },
+  "Game": {
+    "sha": "aaebae689a3c4c1ee4ddf7d40d7be38ccb570c427f862c83d94f8ca498b1f49c",
+    "bytes": 4551055,
+    "matchingFaceParts": 21,
+    "morphs": [
+      "Blink.L",
+      "Blink.R",
+      "GazeLeft",
+      "GazeRight",
+      "Lower.L",
+      "Lower.R",
+      "Open",
+      "Resolve",
+      "Smile",
+      "Upper.L",
+      "Upper.R"
+    ],
+    "joints": 71,
+    "actions": [
+      "Grip",
+      "Relax",
+      "run",
+      "strike01"
+    ],
+    "geometry": {
+      "Hair_Crown": {
+        "vertices": 2660,
+        "multiJoint": 0
+      },
+      "Hair_Fringe": {
+        "vertices": 2036,
+        "multiJoint": 0
+      },
+      "Hair_Temples": {
+        "vertices": 978,
+        "multiJoint": 448
+      },
+      "Hair_Mantle": {
+        "vertices": 5180,
+        "multiJoint": 3473
+      },
+      "Hair_Wisps": {
+        "vertices": 2730,
+        "multiJoint": 2056
+      },
+      "Aster_Wings": {
+        "vertices": 1954,
+        "multiJoint": 0
+      },
+      "Anatomy": {
+        "vertices": 5877,
+        "multiJoint": 2137
+      },
+      "Corset": {
+        "vertices": 720,
+        "multiJoint": 304
+      },
+      "Capelet": {
+        "vertices": 2052,
+        "multiJoint": 1716
+      },
+      "Taffeta": {
+        "vertices": 4100,
+        "multiJoint": 2374
+      },
+      "Filigree": {
+        "vertices": 9579,
+        "multiJoint": 4256
+      },
+      "Twin_Stars": {
+        "vertices": 2588,
+        "multiJoint": 0
+      }
+    }
+  }
+}
