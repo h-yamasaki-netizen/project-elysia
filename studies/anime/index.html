@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <title>Serena　光と色の検証室 | PROJECT ELYSIA</title>
+    <link rel="icon" href="../head/star.svg" />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <img src="../head/star.svg" alt="" width="26" height="31" />PROJECT
+        ELYSIA
+      </div>
+      <button id="ref">原案を見る <span>↗</span></button>
+    </header>
+    <main>
+      <section id="stage">
+        <canvas
+          id="model"
+          aria-label="セレナの3Dモデル。指で左右に回転できます"
+        ></canvas>
+        <span id="badge">GAME</span><span id="degrees">0°</span>
+        <div role="status" id="loading">モデルを読み込み中…</div>
+        <nav aria-label="角度">
+          <button data-angle="0">正面</button
+          ><button data-angle="45">45°</button
+          ><button data-angle="90">横顔</button
+          ><button data-angle="180">背面</button
+          ><button id="turn" aria-pressed="false">回転</button>
+        </nav>
+      </section>
+      <aside>
+        <div class="eyebrow">CHARACTER STUDY　 /　 07.2</div>
+        <h1>Serena <small>光と色の検証室</small></h1>
+        <div class="row primary" aria-label="仕上がり">
+          <button data-mode="old">従来 <small>v0.7.1</small></button>
+          <button data-mode="color" aria-pressed="true">
+            新案 <small>v0.7.2</small>
+          </button>
+        </div>
+        <div class="row">
+          <button data-view="face">顔</button
+          ><button data-view="hair">上半身</button
+          ><button data-view="cloth">衣装</button
+          ><button data-view="body">全身</button
+          ><button data-view="action">動作</button>
+        </div>
+        <div class="field">
+          <label for="zoom">拡大</label
+          ><input
+            id="zoom"
+            type="range"
+            min=".75"
+            max="2.2"
+            step=".01"
+            value="1"
+          /><button id="reset">リセット</button>
+        </div>
+        <h2>動きと表情</h2>
+        <div class="row inputs">
+          <select id="pose" aria-label="ポーズ">
+            <option value="stand">自然立ち</option>
+            <option value="T">Tポーズ</option>
+            <option value="idle">待機</option>
+            <option value="guard">構え</option>
+            <option value="run">走行</option>
+            <option value="dodge">回避</option>
+            <option value="strike">初段</option>
+          </select>
+          <select id="expression" aria-label="表情">
+            <option value="Neutral">通常</option>
+            <option value="Smile">微笑み</option>
+            <option value="Resolve">決意</option>
+            <option value="Blink">閉じる</option>
+            <option value="Open">口を開く</option>
+            <option value="GazeLeft">左を見る</option>
+            <option value="GazeRight">右を見る</option>
+          </select>
+          <button id="play" aria-pressed="false">再生</button>
+        </div>
+        <div class="field">
+          <label for="phase">位置</label
+          ><input
+            type="range"
+            id="phase"
+            min="0"
+            max="1"
+            step=".001"
+            value="0"
+          />
+        </div>
+        <h2>描画の内訳</h2>
+        <div class="row">
+          <button data-mode="base">元の色</button
+          ><button data-mode="shadow">影のマスク</button
+          ><button id="lines" aria-pressed="true">輪郭あり</button>
+        </div>
+        <div class="field">
+          <label for="light">光源</label
+          ><input
+            id="light"
+            min="-130"
+            max="130"
+            value="0"
+            type="range"
+          /><output for="light">0°</output>
+        </div>
+        <div class="row">
+          <button data-version="Game">Game</button
+          ><button data-version="Master">Master</button>
+        </div>
+        <p id="info"></p>
+        <p class="note">
+          従来版は光源と輪郭が固定です。新案の輪郭切替では、元画像に描かれた線は残ります。
+        </p>
+      </aside>
+    </main>
+    <dialog>
+      <div class="row">
+        <select id="sheet" aria-label="原案の選択"></select
+        ><button id="close">閉じる</button>
+      </div>
+      <img id="artwork" alt="セレナの設計原案" />
+    </dialog>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>

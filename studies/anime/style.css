@@ -1,0 +1,309 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #f9f8f6;
+  color: #30263f;
+  font:
+    14px system-ui,
+    "Hiragino Kaku Gothic ProN",
+    sans-serif;
+}
+header,
+.brand,
+nav,
+.field,
+.row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+header {
+  justify-content: space-between;
+  padding: 0 4vw;
+  height: 66px;
+  border-bottom: 1px solid #dfdbe4;
+}
+.brand {
+  font:
+    600 16px Georgia,
+    serif;
+  letter-spacing: 0.16em;
+}
+main {
+  display: grid;
+  grid-template-columns: 1fr 370px;
+  min-height: calc(100svh - 66px);
+}
+#stage {
+  position: relative;
+  min-height: 620px;
+  background: radial-gradient(
+    ellipse at center,
+    #fffdf6 6%,
+    #f0edf1 67%,
+    #e2dfe9
+  );
+  overflow: hidden;
+}
+canvas {
+  position: absolute;
+  inset: 4% 0 10%;
+  width: 100%;
+  height: 86%;
+  touch-action: none;
+  cursor: grab;
+}
+#badge,
+#degrees,
+#loading {
+  position: absolute;
+  top: 20px;
+  pointer-events: none;
+  font: 600 11px system-ui;
+  letter-spacing: 0.13em;
+  color: #644f80;
+}
+#badge {
+  left: 24px;
+}
+#degrees {
+  right: 24px;
+}
+#loading {
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 14px;
+}
+nav {
+  position: absolute;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #fffdfcee;
+  padding: 5px;
+  border: 1px solid #e4dfe7;
+  border-radius: 28px;
+  box-shadow: 0 4px 15px #44345610;
+  gap: 2px;
+}
+nav button {
+  background: transparent;
+  border: 0;
+  min-width: 52px;
+  border-radius: 22px;
+}
+aside {
+  padding: 30px 27px;
+  background: #fffefa;
+  border-left: 1px solid #e0dce5;
+}
+.eyebrow {
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  color: #8e6c45;
+}
+h1 {
+  font:
+    400 42px Georgia,
+    serif;
+  margin: 7px 0 20px;
+}
+h1 small {
+  font: 500 13px system-ui;
+  color: #695a79;
+  margin-left: 8px;
+}
+h2 {
+  margin: 24px 0 8px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.row {
+  gap: 5px;
+  margin: 9px 0;
+}
+.row > * {
+  flex: 1;
+}
+button,
+select {
+  min-height: 38px;
+  padding: 7px 9px;
+  border: 1px solid #e0dce5;
+  color: #4b405c;
+  background: #fff;
+  border-radius: 9px;
+  cursor: pointer;
+  white-space: nowrap;
+  font: 500 13px system-ui;
+  touch-action: manipulation;
+}
+button:hover {
+  border-color: #87689f;
+}
+button[aria-pressed="true"] {
+  color: white;
+  background: #584179;
+  border-color: #584179;
+}
+button:disabled,
+input:disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+.primary button {
+  font-size: 15px;
+  min-height: 46px;
+}
+.primary small {
+  font-size: 12px;
+  opacity: 0.83;
+}
+.field {
+  font-size: 12px;
+  color: #66587b;
+  margin-top: 12px;
+}
+.field button {
+  min-height: 32px;
+  font-size: 12px;
+}
+input {
+  flex: 1;
+  min-width: 0;
+  accent-color: #674890;
+}
+output {
+  text-align: right;
+  width: 39px;
+}
+#info,
+.note {
+  font-size: 12px;
+  line-height: 1.6;
+  color: #756d80;
+  margin-bottom: 0;
+}
+.note {
+  margin-top: 5px;
+}
+dialog {
+  width: min(97vw, 1200px);
+  padding: 12px;
+  border: none;
+  border-radius: 15px;
+  background: #faf9f7;
+}
+dialog::backdrop {
+  background: #25183cca;
+}
+dialog img {
+  display: block;
+  width: 100%;
+  max-height: 76svh;
+  object-fit: contain;
+}
+#close {
+  flex: none;
+}
+@media (max-width: 780px) {
+  header {
+    height: 50px;
+  }
+  .brand {
+    font-size: 12px;
+    gap: 5px;
+  }
+  .brand img {
+    width: 19px;
+  }
+  header button {
+    min-height: 33px;
+    font-size: 12px;
+  }
+  main {
+    display: block;
+  }
+  #stage {
+    height: 53svh;
+    min-height: 315px;
+    max-height: 630px;
+    position: sticky;
+    top: 0;
+    z-index: 1;
+  }
+  canvas {
+    inset: 4% 0 14%;
+    height: 82%;
+  }
+  #badge,
+  #degrees {
+    top: 10px;
+    font-size: 10px;
+  }
+  nav {
+    bottom: 7px;
+    padding: 3px;
+  }
+  nav button {
+    min-height: 34px;
+    min-width: 48px;
+  }
+  aside {
+    padding: 8px 15px 28px;
+    border: 0;
+  }
+  .eyebrow,
+  h1 {
+    display: none;
+  }
+  .row {
+    margin: 7px 0;
+  }
+  .field {
+    margin-top: 9px;
+  }
+  h2 {
+    margin-top: 17px;
+  }
+}
+@media (orientation: landscape) and (max-height: 540px) {
+  header {
+    height: 44px;
+  }
+  .brand {
+    font-size: 13px;
+  }
+  main {
+    display: grid;
+    grid-template-columns: 1fr 304px;
+  }
+  aside {
+    padding: 8px 12px;
+  }
+  .eyebrow,
+  h1 {
+    display: none;
+  }
+  #stage {
+    position: sticky;
+    top: 0;
+    height: calc(100svh - 44px);
+    min-height: 220px;
+  }
+  canvas {
+    inset: 1% 0 17%;
+    height: 82%;
+  }
+  nav {
+    bottom: 4px;
+    padding: 3px;
+  }
+  nav button {
+    min-width: 44px;
+    min-height: 32px;
+  }
+}

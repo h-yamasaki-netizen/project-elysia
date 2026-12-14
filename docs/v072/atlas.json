@@ -1,0 +1,212 @@
+{
+  "scope": "GLB内の全プリミティブを各1回集計。実行時の非表示・輪郭パス・描画回数は含まない。",
+  "atlasRule": "Woven silksのUV0を左下から8列×4行に区分。crossTileは3頂点のタイル番号が揃わない三角形数。全画素のにじみや重なりは未判定。",
+  "textureRule": "各PNGをRGBA8で1回展開し、1×1までの全ミップを別途加算した理論値。形状・モーフ・骨・描画先・ドライバ・CPU側の複製は除外。",
+  "Master": {
+    "file": "assets/characters/v071/Serena071-Master.glb",
+    "sha256": "4efa8ad3f9ae9736c5edce355cd35334723817c17cbc928c29ef21fcd653badb",
+    "bytes": 15842544,
+    "meshes": 33,
+    "primitives": 50,
+    "triangles": 269604,
+    "materials": ["Serena071 • Woven silks","Amethyst","Sepia","Filament","Lagoon","Aubergine","Vermilion","Lip","Mulberry","Sclera","Mouth","Enamel","Tongue","Anthelix","Porcelain","Catchlight","Prism","Wetline","Contour"],
+    "joints": 71,
+    "animations": ["Grip","Relax","run","strike01"],
+    "morphs": ["Blink.L","Blink.R","GazeLeft","GazeRight","Lower.L","Lower.R","Open","Resolve","Smile","Upper.L","Upper.R"],
+    "morphNormals": true,
+    "images": [
+      {
+        "name": "Serena • Woven Light",
+        "size": [2048,2048],
+        "sha256": "13864f879add90cdad70b8e5fa74ba5215146b1793062f08e07d3736075eabd4"
+      },
+      {
+        "name": "Lagoon • 063",
+        "size": [512,512],
+        "sha256": "a7ad434927be50e68072cde1ce75fdd954c8c83365f0e3ce8e594d9af5b657fb"
+      },
+      {
+        "name": "Sclera • 063",
+        "size": [256,256],
+        "sha256": "6699fd054cb366c14b72b3f617f88959c1d4cf252cecfd453da2aedcf0fc701e"
+      },
+      {
+        "name": "Anthelix • baked",
+        "size": [256,256],
+        "sha256": "15dee5f4d9f7de4ba8a9c525bba3646bd796fc5adbc103adb4c7228d963c43c2"
+      },
+      {
+        "name": "Porcelain • 062",
+        "size": [1024,1024],
+        "sha256": "06a85ecbd7b0cb21b2fbd3e6293d32ae957a37c3f02b572f2afaf039b72834f3"
+      }
+    ],
+    "rgbaBytes": 22544384,
+    "mipExtraBytes": 7514788,
+    "rgbaWithMipsBytes": 30059172,
+    "atlas": {
+      "triangles": 195580,
+      "crossTile": 1302,
+      "meshes": {
+        "Anatomy": {
+          "triangles": 32796,
+          "crossTile": 624,
+          "tiles": [6,8,10,11,12,26,29],
+          "combinations": {
+            "8/10": 120,
+            "12/29": 104,
+            "6/26": 400
+          }
+        },
+        "Aster_Wings": {
+          "triangles": 6800,
+          "crossTile": 0,
+          "tiles": [4,6,7,15,22,23,24,25,30],
+          "combinations": {}
+        },
+        "Capelet": {
+          "triangles": 12384,
+          "crossTile": 0,
+          "tiles": [9,14,17],
+          "combinations": {}
+        },
+        "Corset": {
+          "triangles": 3152,
+          "crossTile": 0,
+          "tiles": [6,8,9],
+          "combinations": {}
+        },
+        "Filigree": {
+          "triangles": 44624,
+          "crossTile": 0,
+          "tiles": [6,7,9,15,22,23,27,29],
+          "combinations": {}
+        },
+        "Hair_Crown": {
+          "triangles": 13056,
+          "crossTile": 0,
+          "tiles": [0,1,3],
+          "combinations": {}
+        },
+        "Hair_Fringe": {
+          "triangles": 10656,
+          "crossTile": 0,
+          "tiles": [0,2,3],
+          "combinations": {}
+        },
+        "Hair_Mantle": {
+          "triangles": 28704,
+          "crossTile": 0,
+          "tiles": [0,1,2,3],
+          "combinations": {}
+        },
+        "Hair_Temples": {
+          "triangles": 5120,
+          "crossTile": 0,
+          "tiles": [0,3],
+          "combinations": {}
+        },
+        "Hair_Wisps": {
+          "triangles": 14016,
+          "crossTile": 0,
+          "tiles": [0,2,3],
+          "combinations": {}
+        },
+        "Taffeta": {
+          "triangles": 13840,
+          "crossTile": 342,
+          "tiles": [8,9,13,14,16,28,30],
+          "combinations": {
+            "9/13": 342
+          }
+        },
+        "Twin_Stars": {
+          "triangles": 10432,
+          "crossTile": 336,
+          "tiles": [6,7,12,18,19,22,23,27],
+          "combinations": {
+            "18/19": 168,
+            "7/19": 168
+          }
+        }
+      },
+      "tiles": [0,1,2,3,4,6,7,8,9,10,11,12,13,14,15,16,17,18,19,22,23,24,25,26,27,28,29,30]
+    }
+  },
+  "Game": {
+    "file": "assets/characters/v071/Serena071-Game.glb",
+    "sha256": "e0a1f9e219ffebdb2e204bf4307d28eaf35fc097d577b0c24ee31d1ee1187e28",
+    "bytes": 6720988,
+    "meshes": 8,
+    "primitives": 11,
+    "triangles": 133558,
+    "materials": ["Serena071 • Woven silks","Lagoon","Sclera","Anthelix","Porcelain","Painted lines","Wetline","Vermilion"],
+    "joints": 71,
+    "animations": ["Grip","Relax","run","strike01"],
+    "morphs": ["Blink.L","Blink.R","GazeLeft","GazeRight","Lower.L","Lower.R","Open","Resolve","Smile","Upper.L","Upper.R"],
+    "morphNormals": false,
+    "images": [
+      {
+        "name": "Serena • Woven Light",
+        "size": [1024,1024],
+        "sha256": "9ca6e342e9e891394d92196bced9b439888a355a8c9db6dfe5ee7edd1c7a64de"
+      },
+      {
+        "name": "Lagoon • 063",
+        "size": [512,512],
+        "sha256": "a7ad434927be50e68072cde1ce75fdd954c8c83365f0e3ce8e594d9af5b657fb"
+      },
+      {
+        "name": "Sclera • 063",
+        "size": [256,256],
+        "sha256": "6699fd054cb366c14b72b3f617f88959c1d4cf252cecfd453da2aedcf0fc701e"
+      },
+      {
+        "name": "Anthelix • baked",
+        "size": [256,256],
+        "sha256": "15dee5f4d9f7de4ba8a9c525bba3646bd796fc5adbc103adb4c7228d963c43c2"
+      },
+      {
+        "name": "Porcelain • 062",
+        "size": [1024,1024],
+        "sha256": "06a85ecbd7b0cb21b2fbd3e6293d32ae957a37c3f02b572f2afaf039b72834f3"
+      }
+    ],
+    "rgbaBytes": 9961472,
+    "mipExtraBytes": 3320484,
+    "rgbaWithMipsBytes": 13281956,
+    "atlas": {
+      "triangles": 59534,
+      "crossTile": 694,
+      "meshes": {
+        "Anatomy": {
+          "triangles": 32292,
+          "crossTile": 518,
+          "tiles": [6,7,8,9,10,11,12,13,14,15,16,17,22,23,26,27,28,29,30],
+          "combinations": {
+            "8/10": 64,
+            "12/29": 56,
+            "6/26": 224,
+            "9/13": 174
+          }
+        },
+        "Hair_Crown": {
+          "triangles": 24238,
+          "crossTile": 0,
+          "tiles": [0,1,2,3,4,6,7,15,22,23,24,25,30],
+          "combinations": {}
+        },
+        "Twin_Stars": {
+          "triangles": 3004,
+          "crossTile": 176,
+          "tiles": [6,7,12,18,19,22,23,27],
+          "combinations": {
+            "18/19": 88,
+            "7/19": 88
+          }
+        }
+      },
+      "tiles": [0,1,2,3,4,6,7,8,9,10,11,12,13,14,15,16,17,18,19,22,23,24,25,26,27,28,29,30]
+    }
+  }
+}
