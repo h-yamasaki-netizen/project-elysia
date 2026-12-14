@@ -1,3 +1,9 @@
+# v0.7　全身の原画照合
+
+[オリジナルの6点](serena/)をBlenderで直接確認し、①②④と顔の関係、③の毛束と色見本、⑤の実際の人体比率、⑥の衣装の厚みと装飾の位置を参照。[素材の取扱い](../v07/ASSET_LICENSES.md) ・ [採寸と実描画の比較](../v07/IMPLEMENTATION_REPORT.md)。新たな生成画像は使用していない。
+
+---
+
 # v0.6.3　頭部の原画照合
 
 前版で保全したユーザー原画[②](serena/02_head_base.webp)を実寸で読み、両目を個別に採寸。[④](serena/04_facial_details.webp)で虹彩・上まつ毛と閉眼時の形、[①](serena/01_face_turnaround.webp)で目尻と眉を確認した。[トレースの定義](../v063/reference/trace.json) ・ [実レンダーとの比較](../v063/IMPLEMENTATION_REPORT.md)。3点は確認用に同一バイト列で配信。追加の参考画像や外部素材はない。

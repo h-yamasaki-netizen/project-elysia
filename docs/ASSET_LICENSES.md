@@ -1,3 +1,9 @@
+# v0.7　セレナの全身
+
+[原画6点の用途・原型とGLBの容量・配布条件](v07/ASSET_LICENSES.md)。承認済みの頭部Cと既存の動作を使い、髪と装飾、人体、衣装、双剣、リグとUVアトラスを本プロジェクトで制作。マスターとゲーム用の原型・GLBはそれぞれ別ファイル。
+
+---
+
 # v0.6.3　セレナの顔
 
 旧Aを原型にプロジェクト内で制作した [Serena-C.blend](../assets/characters/v063/Serena-C.blend)（2,443,615 bytes）と [Serena-C.glb](../assets/characters/v063/Serena-C.glb)（5,626,412 bytes）。用途は頭部検証。旧版と同じ条件で扱う。ユーザー提供の[①②④](v062/ASSET_LICENSES.md)は設計の参照・比較用。新しい外部3D素材や生成画像はない。[全版のSHA-256](v063/audit.json) ・ [制作方法](v063/IMPLEMENTATION_REPORT.md)

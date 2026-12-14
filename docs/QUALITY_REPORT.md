@@ -1,3 +1,11 @@
+# v0.7　全身の審査
+
+[全身5方向](v07/turn.png) ・ [髪と表情](v07/portrait.png) ・ [衣装・双剣](v07/tailoring.png) ・ [走行、回避、初段](v07/motion.png) ・ [LOD差](v07/lod.png) ・ [実装報告と測定値](v07/IMPLEMENTATION_REPORT.md)
+
+前回の顔Cは承認済み。全身は確認待ち。正面腰付近の外幅は設計図の201 pxに対してマスター200 px、背面は183 pxに対して199 px。実45°と原画の差、重なり、刺繍と端末負荷に課題。ゲーム本体を変更していないため、ゲーム全体の採点は更新していない。
+
+---
+
 # v0.6.3　セレナの目と輪郭の審査
 
 [原画と4版](v063/comparison.png) ・ [同じ縮尺での両目](v063/detail.png) ・ [上下まぶたの差](v063/masks.png) ・ [カメラの違い](v063/angle.png) ・ [全測定値](v063/MEASUREMENTS.md) ・ [判定と残課題](v063/IMPLEMENTATION_REPORT.md)
