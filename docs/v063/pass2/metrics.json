@@ -1,0 +1,234 @@
+{
+  "drawing": {
+    "left": {
+      "diameter": [
+        32.5,
+        38.25
+      ],
+      "visible": [
+        32.5,
+        25.5
+      ],
+      "visibleRatio": 1.275,
+      "discRatio": 0.85,
+      "covered": 0.371,
+      "center": [
+        178.997,
+        394.011
+      ],
+      "angle": 13.607,
+      "size": [
+        60.0,
+        26.25
+      ],
+      "aperture": {
+        "area": 1073.875,
+        "ratio": 1.0,
+        "iou": 1.0,
+        "meanDistance": 0.0,
+        "p95": 0.0
+      },
+      "iris": {
+        "area": 614.0,
+        "ratio": 1.0,
+        "iou": 1.0,
+        "meanDistance": 0.0,
+        "p95": 0.0
+      },
+      "sclera": {
+        "area": 459.875,
+        "ratio": 1.0,
+        "iou": 1.0,
+        "meanDistance": 0.0,
+        "p95": 0.0
+      },
+      "lashes": {
+        "area": 570.688,
+        "ratio": 1.0,
+        "iou": 1.0,
+        "meanDistance": 0.0,
+        "p95": 0.0
+      },
+      "brow": {
+        "area": 310.75,
+        "ratio": 1.0,
+        "iou": 1.0,
+        "meanDistance": 0.0,
+        "p95": 0.0
+      }
+    },
+    "right": {
+      "diameter": [
+        32.75,
+        38.0
+      ],
+      "visible": [
+        32.75,
+        25.5
+      ],
+      "visibleRatio": 1.284,
+      "discRatio": 0.862,
+      "covered": 0.375,
+      "center": [
+        295.24,
+        394.328
+      ],
+      "angle": 14.207,
+      "size": [
+        60.0,
+        26.0
+      ],
+      "aperture": {
+        "area": 1064.062,
+        "ratio": 1.0,
+        "iou": 1.0,
+        "meanDistance": 0.0,
+        "p95": 0.0
+      },
+      "iris": {
+        "area": 605.75,
+        "ratio": 1.0,
+        "iou": 1.0,
+        "meanDistance": 0.0,
+        "p95": 0.0
+      },
+      "sclera": {
+        "area": 458.312,
+        "ratio": 1.0,
+        "iou": 1.0,
+        "meanDistance": 0.0,
+        "p95": 0.0
+      },
+      "lashes": {
+        "area": 580.562,
+        "ratio": 1.0,
+        "iou": 1.0,
+        "meanDistance": 0.0,
+        "p95": 0.0
+      },
+      "brow": {
+        "area": 326.0,
+        "ratio": 1.0,
+        "iou": 1.0,
+        "meanDistance": 0.0,
+        "p95": 0.0
+      }
+    }
+  },
+  "C": {
+    "left": {
+      "diameter": [
+        32.75,
+        38.5
+      ],
+      "visible": [
+        32.5,
+        25.25
+      ],
+      "visibleRatio": 1.287,
+      "discRatio": 0.851,
+      "covered": 0.386,
+      "center": [
+        178.955,
+        394.269
+      ],
+      "angle": 12.88,
+      "size": [
+        60.5,
+        25.75
+      ],
+      "aperture": {
+        "area": 1067.938,
+        "ratio": 0.994,
+        "iou": 0.947,
+        "meanDistance": 0.389,
+        "p95": 1.031
+      },
+      "iris": {
+        "area": 605.562,
+        "ratio": 0.986,
+        "iou": 0.972,
+        "meanDistance": 0.185,
+        "p95": 0.5
+      },
+      "sclera": {
+        "area": 462.375,
+        "ratio": 1.005,
+        "iou": 0.893,
+        "meanDistance": 0.388,
+        "p95": 1.031
+      },
+      "lashes": {
+        "area": 525.812,
+        "ratio": 0.921,
+        "iou": 0.743,
+        "meanDistance": 1.462,
+        "p95": 5.924
+      },
+      "brow": {
+        "area": 312.75,
+        "ratio": 1.006,
+        "iou": 0.992,
+        "meanDistance": 0.015,
+        "p95": 0.25
+      }
+    },
+    "right": {
+      "diameter": [
+        33.0,
+        38.25
+      ],
+      "visible": [
+        32.5,
+        25.25
+      ],
+      "visibleRatio": 1.287,
+      "discRatio": 0.863,
+      "covered": 0.392,
+      "center": [
+        295.315,
+        394.615
+      ],
+      "angle": 13.285,
+      "size": [
+        59.5,
+        25.5
+      ],
+      "aperture": {
+        "area": 1060.5,
+        "ratio": 0.997,
+        "iou": 0.949,
+        "meanDistance": 0.38,
+        "p95": 1.118
+      },
+      "iris": {
+        "area": 594.938,
+        "ratio": 0.982,
+        "iou": 0.967,
+        "meanDistance": 0.214,
+        "p95": 0.5
+      },
+      "sclera": {
+        "area": 465.562,
+        "ratio": 1.016,
+        "iou": 0.891,
+        "meanDistance": 0.723,
+        "p95": 1.5
+      },
+      "lashes": {
+        "area": 524.938,
+        "ratio": 0.904,
+        "iou": 0.744,
+        "meanDistance": 1.406,
+        "p95": 3.346
+      },
+      "brow": {
+        "area": 334.688,
+        "ratio": 1.027,
+        "iou": 0.973,
+        "meanDistance": 0.054,
+        "p95": 0.25
+      }
+    }
+  }
+}

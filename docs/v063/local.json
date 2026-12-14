@@ -1,0 +1,114 @@
+{
+  "assets": {
+    "Serena-C.glb": {
+      "bytes": 5626412,
+      "sha256": "d6ac120cf5d119d6b1084e8a0fe85d91b8f99739eadfd427dc80d9ca83819a57"
+    },
+    "Serena-C.blend": {
+      "bytes": 2443615,
+      "sha256": "6006dbfab45ce4996c005c6317e4dabccda4034d99efd82c68c8b54c948aae3b"
+    },
+    "Serena-A.blend": {
+      "bytes": 2360360,
+      "sha256": "d5591a96636dec5980b94a2d1e72926a955445fc71c9888566c4463659dcffe7"
+    },
+    "Serena-B.blend": {
+      "bytes": 2362426,
+      "sha256": "92e57c918f79573e13f4f2a08f893a60a145f89b3923df5e1a1e8241a78ba47b"
+    },
+    "Serena-A.glb": {
+      "bytes": 5625244,
+      "sha256": "68775b6084af81111493f1e33664a5ce89d3a056d7302f2227ffde93026858a3"
+    },
+    "Serena-B.glb": {
+      "bytes": 5625240,
+      "sha256": "b86fe8bf4bd16d7ffe07c71deb79ff21566d4fe5422f9f4b47757ecc7eb38863"
+    },
+    "SerenaHead.blend": {
+      "bytes": 2233189,
+      "sha256": "9cd235b2c1e1e971f64bcb1fbac655134c351d72546d648dae2bfe89d6b98cac"
+    },
+    "SerenaHead.glb": {
+      "bytes": 5628696,
+      "sha256": "7d3e5a59c2af3f44399ede00a9716d74c368bd30762afc315242c0b0ac6cc1d4"
+    },
+    "THIRD_PARTY_NOTICES.txt": {
+      "bytes": 28080,
+      "sha256": "bc46bf4e74c7d15f251176041c7335504638fedcbaaa18d28be4163cbe0fbed5"
+    },
+    "comparison.png": {
+      "bytes": 1294984,
+      "sha256": "123f787acb639281df804277425984d67b2ce9ed352c9d0c6819af801537191d"
+    },
+    "overlay.png": {
+      "bytes": 1586968,
+      "sha256": "ec586abafce78257cacaeabc28abb668e808003f08d5c6192974e8cb3fe661c8"
+    },
+    "detail.png": {
+      "bytes": 1312543,
+      "sha256": "318909a681d0bdaee8520c06f78fa5b837f5447b23ab8ed14065122c66d29b32"
+    },
+    "clay.png": {
+      "bytes": 1274289,
+      "sha256": "c647497e4d0ee2655720fc2f566b10fb5585012c8ddb45314507be3314ac4170"
+    },
+    "expression.png": {
+      "bytes": 1088813,
+      "sha256": "ce842eee9d990a9e823230a5af3e414d28927ce84f18c48f77066eac7b9b0bde"
+    },
+    "masks.png": {
+      "bytes": 854108,
+      "sha256": "61a4f21fe465bda82ccf7113e380e0d84dc6ec339160101e5869d06f096abc7a"
+    },
+    "jaw.png": {
+      "bytes": 1512040,
+      "sha256": "a17c7d3dee59cd2b185d46e37c660ee0dcfe1e5f869f2073a859375ecd4951a7"
+    },
+    "angle.png": {
+      "bytes": 910652,
+      "sha256": "49b61b24f57d4de0041fc1ec2a5d08162c362e60787032b5bf47cd72410f096c"
+    },
+    "01_face_turnaround.webp": {
+      "bytes": 148674,
+      "sha256": "e2af4fe39e6789876a990462fc43e4d4c2f1ba445755e487051b1f7089514be1"
+    },
+    "02_head_base.webp": {
+      "bytes": 71926,
+      "sha256": "056cbfaec02a064756860cec9b51943faf35af48f05c50a4716a30dc9cd241f9"
+    },
+    "04_facial_details.webp": {
+      "bytes": 96126,
+      "sha256": "126378f1ee4dab95ae85d5e4f4e82b1d4669b15170298a996877cba50a9c77db"
+    }
+  },
+  "versions": [
+    "v0.6.2 B",
+    "v0.6.1",
+    "v0.6.2 A",
+    "v0.6.3"
+  ],
+  "panels": [
+    "comparison",
+    "overlay",
+    "detail",
+    "clay",
+    "expression",
+    "masks",
+    "jaw",
+    "angle",
+    "01_face_turnaround",
+    "02_head_base",
+    "04_facial_details"
+  ],
+  "errors": [],
+  "touch": [
+    [
+      390,
+      844
+    ],
+    [
+      844,
+      390
+    ]
+  ]
+}

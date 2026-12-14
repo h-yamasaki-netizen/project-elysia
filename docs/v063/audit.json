@@ -1,0 +1,506 @@
+{
+  "061": {
+    "files": {
+      "SerenaHead.blend": {
+        "bytes": 2233189,
+        "sha256": "9cd235b2c1e1e971f64bcb1fbac655134c351d72546d648dae2bfe89d6b98cac"
+      },
+      "SerenaHead.glb": {
+        "bytes": 5628696,
+        "sha256": "7d3e5a59c2af3f44399ede00a9716d74c368bd30762afc315242c0b0ac6cc1d4"
+      }
+    },
+    "topology": {
+      "shell": [
+        22020
+      ],
+      "boundaryCycles": [
+        108,
+        108,
+        110
+      ],
+      "otherNonManifoldEdges": 0,
+      "polygons": 22050,
+      "quads": 21666,
+      "digest": "429208293d9e8a7903459ec83ca9d357c3db51a4564702f6f58dbdf750d36d45"
+    },
+    "triangles": 74024,
+    "meshes": 21,
+    "materials": 18,
+    "textures": 4,
+    "morphs": [
+      "Blink.L",
+      "Blink.R",
+      "GazeLeft",
+      "GazeRight",
+      "Lower.L",
+      "Lower.R",
+      "Open",
+      "Resolve",
+      "Smile",
+      "Upper.L",
+      "Upper.R"
+    ],
+    "drivers": {
+      "Open": [
+        "Lip edges",
+        "Oral lining",
+        "Serena \u2022 Head"
+      ],
+      "Smile": [
+        "Brows.L",
+        "Brows.R",
+        "Lashes.L",
+        "Lashes.R",
+        "Lip edges",
+        "Lower lid.L",
+        "Lower lid.R",
+        "Oral lining",
+        "Serena \u2022 Head",
+        "Silks.L",
+        "Silks.R",
+        "Upper lid.L",
+        "Upper lid.R"
+      ],
+      "Resolve": [
+        "Brows.L",
+        "Brows.R",
+        "Lashes.L",
+        "Lashes.R",
+        "Lip edges",
+        "Lower lid.L",
+        "Lower lid.R",
+        "Oral lining",
+        "Serena \u2022 Head",
+        "Silks.L",
+        "Silks.R",
+        "Upper lid.L",
+        "Upper lid.R"
+      ],
+      "Blink.L": [
+        "Lashes.L",
+        "Lower lid.L",
+        "Serena \u2022 Head",
+        "Silks.L",
+        "Upper lid.L"
+      ],
+      "Blink.R": [
+        "Lashes.R",
+        "Lower lid.R",
+        "Serena \u2022 Head",
+        "Silks.R",
+        "Upper lid.R"
+      ],
+      "Upper.L": [
+        "Lashes.L",
+        "Serena \u2022 Head",
+        "Upper lid.L"
+      ],
+      "Lower.L": [
+        "Lower lid.L",
+        "Serena \u2022 Head",
+        "Silks.L"
+      ],
+      "Upper.R": [
+        "Lashes.R",
+        "Serena \u2022 Head",
+        "Upper lid.R"
+      ],
+      "Lower.R": [
+        "Lower lid.R",
+        "Serena \u2022 Head",
+        "Silks.R"
+      ],
+      "GazeLeft": [
+        "Iris.L",
+        "Iris.R",
+        "Reflections.L",
+        "Reflections.R"
+      ],
+      "GazeRight": [
+        "Iris.L",
+        "Iris.R",
+        "Reflections.L",
+        "Reflections.R"
+      ]
+    }
+  },
+  "A": {
+    "files": {
+      "Serena-A.blend": {
+        "bytes": 2360360,
+        "sha256": "d5591a96636dec5980b94a2d1e72926a955445fc71c9888566c4463659dcffe7"
+      },
+      "Serena-A.glb": {
+        "bytes": 5625244,
+        "sha256": "68775b6084af81111493f1e33664a5ce89d3a056d7302f2227ffde93026858a3"
+      }
+    },
+    "topology": {
+      "shell": [
+        22020
+      ],
+      "boundaryCycles": [
+        108,
+        108,
+        110
+      ],
+      "otherNonManifoldEdges": 0,
+      "polygons": 22050,
+      "quads": 21666,
+      "digest": "429208293d9e8a7903459ec83ca9d357c3db51a4564702f6f58dbdf750d36d45"
+    },
+    "triangles": 74024,
+    "meshes": 21,
+    "materials": 18,
+    "textures": 4,
+    "morphs": [
+      "Blink.L",
+      "Blink.R",
+      "GazeLeft",
+      "GazeRight",
+      "Lower.L",
+      "Lower.R",
+      "Open",
+      "Resolve",
+      "Smile",
+      "Upper.L",
+      "Upper.R"
+    ],
+    "drivers": {
+      "Open": [
+        "Lip edges",
+        "Oral lining",
+        "Serena \u2022 Head"
+      ],
+      "Smile": [
+        "Brows.L",
+        "Brows.R",
+        "Lashes.L",
+        "Lashes.R",
+        "Lip edges",
+        "Lower lid.L",
+        "Lower lid.R",
+        "Oral lining",
+        "Serena \u2022 Head",
+        "Silks.L",
+        "Silks.R",
+        "Upper lid.L",
+        "Upper lid.R"
+      ],
+      "Resolve": [
+        "Brows.L",
+        "Brows.R",
+        "Lashes.L",
+        "Lashes.R",
+        "Lip edges",
+        "Lower lid.L",
+        "Lower lid.R",
+        "Oral lining",
+        "Serena \u2022 Head",
+        "Silks.L",
+        "Silks.R",
+        "Upper lid.L",
+        "Upper lid.R"
+      ],
+      "Blink.L": [
+        "Lashes.L",
+        "Lower lid.L",
+        "Serena \u2022 Head",
+        "Silks.L",
+        "Upper lid.L"
+      ],
+      "Blink.R": [
+        "Lashes.R",
+        "Lower lid.R",
+        "Serena \u2022 Head",
+        "Silks.R",
+        "Upper lid.R"
+      ],
+      "Upper.L": [
+        "Lashes.L",
+        "Serena \u2022 Head",
+        "Upper lid.L"
+      ],
+      "Lower.L": [
+        "Lower lid.L",
+        "Serena \u2022 Head",
+        "Silks.L"
+      ],
+      "Upper.R": [
+        "Lashes.R",
+        "Serena \u2022 Head",
+        "Upper lid.R"
+      ],
+      "Lower.R": [
+        "Lower lid.R",
+        "Serena \u2022 Head",
+        "Silks.R"
+      ],
+      "GazeLeft": [
+        "Iris.L",
+        "Iris.R",
+        "Reflections.L",
+        "Reflections.R"
+      ],
+      "GazeRight": [
+        "Iris.L",
+        "Iris.R",
+        "Reflections.L",
+        "Reflections.R"
+      ]
+    }
+  },
+  "B": {
+    "files": {
+      "Serena-B.blend": {
+        "bytes": 2362426,
+        "sha256": "92e57c918f79573e13f4f2a08f893a60a145f89b3923df5e1a1e8241a78ba47b"
+      },
+      "Serena-B.glb": {
+        "bytes": 5625240,
+        "sha256": "b86fe8bf4bd16d7ffe07c71deb79ff21566d4fe5422f9f4b47757ecc7eb38863"
+      }
+    },
+    "topology": {
+      "shell": [
+        22020
+      ],
+      "boundaryCycles": [
+        108,
+        108,
+        110
+      ],
+      "otherNonManifoldEdges": 0,
+      "polygons": 22050,
+      "quads": 21666,
+      "digest": "429208293d9e8a7903459ec83ca9d357c3db51a4564702f6f58dbdf750d36d45"
+    },
+    "triangles": 74024,
+    "meshes": 21,
+    "materials": 18,
+    "textures": 4,
+    "morphs": [
+      "Blink.L",
+      "Blink.R",
+      "GazeLeft",
+      "GazeRight",
+      "Lower.L",
+      "Lower.R",
+      "Open",
+      "Resolve",
+      "Smile",
+      "Upper.L",
+      "Upper.R"
+    ],
+    "drivers": {
+      "Open": [
+        "Lip edges",
+        "Oral lining",
+        "Serena \u2022 Head"
+      ],
+      "Smile": [
+        "Brows.L",
+        "Brows.R",
+        "Lashes.L",
+        "Lashes.R",
+        "Lip edges",
+        "Lower lid.L",
+        "Lower lid.R",
+        "Oral lining",
+        "Serena \u2022 Head",
+        "Silks.L",
+        "Silks.R",
+        "Upper lid.L",
+        "Upper lid.R"
+      ],
+      "Resolve": [
+        "Brows.L",
+        "Brows.R",
+        "Lashes.L",
+        "Lashes.R",
+        "Lip edges",
+        "Lower lid.L",
+        "Lower lid.R",
+        "Oral lining",
+        "Serena \u2022 Head",
+        "Silks.L",
+        "Silks.R",
+        "Upper lid.L",
+        "Upper lid.R"
+      ],
+      "Blink.L": [
+        "Lashes.L",
+        "Lower lid.L",
+        "Serena \u2022 Head",
+        "Silks.L",
+        "Upper lid.L"
+      ],
+      "Blink.R": [
+        "Lashes.R",
+        "Lower lid.R",
+        "Serena \u2022 Head",
+        "Silks.R",
+        "Upper lid.R"
+      ],
+      "Upper.L": [
+        "Lashes.L",
+        "Serena \u2022 Head",
+        "Upper lid.L"
+      ],
+      "Lower.L": [
+        "Lower lid.L",
+        "Serena \u2022 Head",
+        "Silks.L"
+      ],
+      "Upper.R": [
+        "Lashes.R",
+        "Serena \u2022 Head",
+        "Upper lid.R"
+      ],
+      "Lower.R": [
+        "Lower lid.R",
+        "Serena \u2022 Head",
+        "Silks.R"
+      ],
+      "GazeLeft": [
+        "Iris.L",
+        "Iris.R",
+        "Reflections.L",
+        "Reflections.R"
+      ],
+      "GazeRight": [
+        "Iris.L",
+        "Iris.R",
+        "Reflections.L",
+        "Reflections.R"
+      ]
+    }
+  },
+  "C": {
+    "files": {
+      "Serena-C.blend": {
+        "bytes": 2443615,
+        "sha256": "6006dbfab45ce4996c005c6317e4dabccda4034d99efd82c68c8b54c948aae3b"
+      },
+      "Serena-C.glb": {
+        "bytes": 5626412,
+        "sha256": "d6ac120cf5d119d6b1084e8a0fe85d91b8f99739eadfd427dc80d9ca83819a57"
+      }
+    },
+    "topology": {
+      "shell": [
+        22020
+      ],
+      "boundaryCycles": [
+        108,
+        108,
+        110
+      ],
+      "otherNonManifoldEdges": 0,
+      "polygons": 22050,
+      "quads": 21666,
+      "digest": "429208293d9e8a7903459ec83ca9d357c3db51a4564702f6f58dbdf750d36d45"
+    },
+    "triangles": 74024,
+    "meshes": 21,
+    "materials": 18,
+    "textures": 4,
+    "morphs": [
+      "Blink.L",
+      "Blink.R",
+      "GazeLeft",
+      "GazeRight",
+      "Lower.L",
+      "Lower.R",
+      "Open",
+      "Resolve",
+      "Smile",
+      "Upper.L",
+      "Upper.R"
+    ],
+    "drivers": {
+      "Open": [
+        "Lip edges",
+        "Oral lining",
+        "Serena \u2022 Head"
+      ],
+      "Smile": [
+        "Brows.L",
+        "Brows.R",
+        "Lashes.L",
+        "Lashes.R",
+        "Lip edges",
+        "Lower lid.L",
+        "Lower lid.R",
+        "Oral lining",
+        "Serena \u2022 Head",
+        "Silks.L",
+        "Silks.R",
+        "Upper lid.L",
+        "Upper lid.R"
+      ],
+      "Resolve": [
+        "Brows.L",
+        "Brows.R",
+        "Lashes.L",
+        "Lashes.R",
+        "Lip edges",
+        "Lower lid.L",
+        "Lower lid.R",
+        "Oral lining",
+        "Serena \u2022 Head",
+        "Silks.L",
+        "Silks.R",
+        "Upper lid.L",
+        "Upper lid.R"
+      ],
+      "Blink.L": [
+        "Lashes.L",
+        "Lower lid.L",
+        "Serena \u2022 Head",
+        "Silks.L",
+        "Upper lid.L"
+      ],
+      "Blink.R": [
+        "Lashes.R",
+        "Lower lid.R",
+        "Serena \u2022 Head",
+        "Silks.R",
+        "Upper lid.R"
+      ],
+      "Upper.L": [
+        "Lashes.L",
+        "Serena \u2022 Head",
+        "Upper lid.L"
+      ],
+      "Lower.L": [
+        "Lower lid.L",
+        "Serena \u2022 Head",
+        "Silks.L"
+      ],
+      "Upper.R": [
+        "Lashes.R",
+        "Serena \u2022 Head",
+        "Upper lid.R"
+      ],
+      "Lower.R": [
+        "Lower lid.R",
+        "Serena \u2022 Head",
+        "Silks.R"
+      ],
+      "GazeLeft": [
+        "Iris.L",
+        "Iris.R",
+        "Reflections.L",
+        "Reflections.R"
+      ],
+      "GazeRight": [
+        "Iris.L",
+        "Iris.R",
+        "Reflections.L",
+        "Reflections.R"
+      ]
+    }
+  }
+}

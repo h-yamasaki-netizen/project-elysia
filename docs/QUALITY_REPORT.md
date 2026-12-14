@@ -1,3 +1,11 @@
+# v0.6.3　セレナの目と輪郭の審査
+
+[原画と4版](v063/comparison.png) ・ [同じ縮尺での両目](v063/detail.png) ・ [上下まぶたの差](v063/masks.png) ・ [カメラの違い](v063/angle.png) ・ [全測定値](v063/MEASUREMENTS.md) ・ [判定と残課題](v063/IMPLEMENTATION_REPORT.md)
+
+正面の開口IoUは画面左0.981、右0.980。推定28°に比べて実45°は顎先と瞳間隔の差が大きい。ユーザー承認待ち。
+
+---
+
 # v0.6.2　セレナの顔の審査
 
 [原画と4方向の比較](v062/comparison.png) ・ [瞳と口](v062/detail.png) ・ [輪郭と瞳の位置](v062/angle.png) ・ [表情](v062/expression.png) ・ [結果と残課題](v062/IMPLEMENTATION_REPORT.md)。正面と横顔の輪郭はAが近い。斜めでは平均誤差が基準版より増えた。モデル採用はユーザー確認待ち。ゲーム全体の点数を変更していない。

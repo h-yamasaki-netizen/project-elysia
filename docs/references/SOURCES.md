@@ -1,3 +1,9 @@
+# v0.6.3　頭部の原画照合
+
+前版で保全したユーザー原画[②](serena/02_head_base.webp)を実寸で読み、両目を個別に採寸。[④](serena/04_facial_details.webp)で虹彩・上まつ毛と閉眼時の形、[①](serena/01_face_turnaround.webp)で目尻と眉を確認した。[トレースの定義](../v063/reference/trace.json) ・ [実レンダーとの比較](../v063/IMPLEMENTATION_REPORT.md)。3点は確認用に同一バイト列で配信。追加の参考画像や外部素材はない。
+
+---
+
 # v0.6.2　正式なセレナの設計資料
 
 提供元はユーザー添付の `serena_references.zip`。公開元URLはない。Nano Banana 3で制作した[正式なWebP全6点](serena/)を2026年12月14日に入手。②を原寸で計測し、④を目元と口元、①を正面の印象の資料とした。③⑤⑥は読み込み確認と保管まで。今回の6点の保存とGitHub反映はユーザーの明示指定による。[ファイル別記録](../v062/ASSET_LICENSES.md) ・ [直接読み込み](../v062/decoding.txt) ・ [照合方法](../v062/IMPLEMENTATION_REPORT.md)。

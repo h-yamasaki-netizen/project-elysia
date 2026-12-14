@@ -1,5 +1,7 @@
 # PROJECT ELYSIA v0.6　セレナと魔晶獣
 
+**v0.6.3　セレナの目と斜め輪郭**　[検証室・Blender・GLB](docs/v063/README.md) ・ [比較画像](docs/v063/comparison.png) ・ [測定と残課題](docs/v063/IMPLEMENTATION_REPORT.md)。顔の承認待ち。検証室のみのビルドは `node tools/v063/build.mjs`。
+
 **v0.6.2　顔の比較検証**　[A・BのBlender原型とGLB、検証室](docs/v062/README.md) ・ [原画と4方向を比較](docs/v062/comparison.png) ・ [実装報告](docs/v062/IMPLEMENTATION_REPORT.md)。専用ビルドは `node tools/v062/build.mjs`。ゲーム本体とv0.6.1は保全している。
 
 **v0.6.1 Phase A**　[髪なし頭部の検証室・原型・GLB](docs/v061/README.md) ・ [4方向の比較](docs/v061/comparison.jpg) ・ [実装報告](docs/v061/IMPLEMENTATION_REPORT.md)。承認前の頭部はゲームから分離している。検証室のみのビルドは `node tools/v061/build.mjs`。

@@ -1,0 +1,106 @@
+@import "../head/style.css";
+#views button {
+  min-width: 66px;
+}
+#hint,
+.originals span {
+  font-size: 12px;
+  color: var(--secondary);
+}
+#hint {
+  margin: 9px 0 0;
+}
+#alpha .slider {
+  margin: 12px 0 0;
+}
+.originals {
+  margin-top: 10px;
+  align-items: center;
+}
+.originals span {
+  margin-right: 6px;
+}
+#stage {
+  min-height: 630px;
+}
+.section {
+  margin-top: 19px;
+  padding-top: 18px;
+}
+.poses button {
+  padding-inline: 9px;
+}
+@media (max-width: 800px) and (orientation: portrait),
+  (max-height: 560px) and (orientation: landscape) {
+  #stage {
+    min-height: 0;
+  }
+  #views button {
+    min-width: 52px;
+    padding-inline: 7px;
+  }
+  .segment button {
+    font-size: 12px;
+  }
+  .section {
+    margin-top: 12px;
+    padding-top: 11px;
+  }
+  .poses {
+    gap: 5px;
+  }
+  .poses button {
+    padding: 7px;
+  }
+}
+@media (max-width: 340px) {
+  #views button {
+    min-width: 46px;
+  }
+}
+#cameraOptions {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin-top: 14px;
+  font-size: 13px;
+}
+#lens {
+  border: 1px solid #dcd5e2;
+  color: #4c3a63;
+  background: #faf9fb;
+  padding: 6px 9px;
+  font: inherit;
+  border-radius: 6px;
+  flex: 1;
+}
+#views button {
+  min-width: 55px;
+  padding-inline: 10px;
+}
+.segment.version button {
+  font-size: 12px;
+  padding-inline: 2px;
+}
+.section {
+  margin-top: 15px;
+  padding-top: 14px;
+}
+@media (max-width: 800px), (max-height: 560px) {
+  #views button {
+    min-width: 40px;
+    padding-inline: 7px;
+  }
+  #cameraOptions {
+    margin-top: 9px;
+  }
+  .segment.version button {
+    font-size: 11px;
+  }
+}
+@media (max-width: 345px) {
+  #views button {
+    min-width: 32px;
+    padding-inline: 4px;
+  }
+}

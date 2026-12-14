@@ -1,3 +1,11 @@
+# PROJECT ELYSIA v0.6.3　セレナの目と輪郭
+
+[実装・検証報告](v063/IMPLEMENTATION_REPORT.md) ・ [検証室と原型の入手](v063/README.md) ・ [改修前後の比較](v063/comparison.png) ・ [曲線と部位](v063/masks.png) ・ [輪郭差](v063/jaw.png)
+
+[3D検証室](https://rapid-quasar-ezvda6n.tmp.now/) の公開期限は2026年12月14日22時55分19秒（日本時間）。[指示書](NEXT_TASK_V063.md)の顔のみを対象とし、ゲームへの組み込みを保留。
+
+---
+
 # PROJECT ELYSIA v0.6.2　セレナの顔
 
 [実装報告](v062/IMPLEMENTATION_REPORT.md) ・ [検証室の起動とA/Bの原型](v062/README.md) ・ [4方向](v062/comparison.png) ・ [重ね合わせ](v062/overlay.png) ・ [原画6点](references/serena/)

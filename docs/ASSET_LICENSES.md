@@ -1,3 +1,9 @@
+# v0.6.3　セレナの顔
+
+旧Aを原型にプロジェクト内で制作した [Serena-C.blend](../assets/characters/v063/Serena-C.blend)（2,443,615 bytes）と [Serena-C.glb](../assets/characters/v063/Serena-C.glb)（5,626,412 bytes）。用途は頭部検証。旧版と同じ条件で扱う。ユーザー提供の[①②④](v062/ASSET_LICENSES.md)は設計の参照・比較用。新しい外部3D素材や生成画像はない。[全版のSHA-256](v063/audit.json) ・ [制作方法](v063/IMPLEMENTATION_REPORT.md)
+
+---
+
 # 素材台帳 v0.6.2　セレナの顔
 
 ユーザー提供のNano Banana 3の正式な[設計資料6点](references/serena/)を原ファイル名のまま保存。①②④を顔の比較検証に使用。v0.6.1の原型を基に、頭部A、Bを別ファイルに保存。[利用範囲と容量](v062/ASSET_LICENSES.md) ・ [原画のハッシュ](v062/references.json)。
