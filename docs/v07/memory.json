@@ -1,0 +1,514 @@
+{
+  "Low": {
+    "buffers": 1253812,
+    "storage": [
+      {
+        "format": 34836,
+        "w": 16,
+        "h": 16,
+        "depth": 1,
+        "count": 1,
+        "bytes": 4096
+      },
+      {
+        "format": 34836,
+        "w": 2053,
+        "h": 1,
+        "depth": 4,
+        "count": 1,
+        "bytes": 131392
+      },
+      {
+        "format": 35907,
+        "w": 1024,
+        "h": 512,
+        "depth": 1,
+        "count": 11,
+        "bytes": 2796204
+      }
+    ],
+    "skipped": [],
+    "mipped": 2796204,
+    "morph": 131392,
+    "skeleton": 4096,
+    "record": false,
+    "total": 4185504,
+    "stats": {
+      "frame": 1,
+      "calls": 3,
+      "triangles": 20928,
+      "points": 0,
+      "lines": 0
+    }
+  },
+  "High": {
+    "buffers": 2824300,
+    "storage": [
+      {
+        "format": 34836,
+        "w": 16,
+        "h": 16,
+        "depth": 1,
+        "count": 1,
+        "bytes": 4096
+      },
+      {
+        "format": 34836,
+        "w": 5753,
+        "h": 1,
+        "depth": 4,
+        "count": 1,
+        "bytes": 368192
+      },
+      {
+        "format": 35907,
+        "w": 1024,
+        "h": 512,
+        "depth": 1,
+        "count": 11,
+        "bytes": 2796204
+      }
+    ],
+    "skipped": [],
+    "mipped": 2796204,
+    "morph": 368192,
+    "skeleton": 4096,
+    "record": false,
+    "total": 5992792,
+    "stats": {
+      "frame": 1,
+      "calls": 3,
+      "triangles": 56918,
+      "points": 0,
+      "lines": 0
+    }
+  },
+  "Game": {
+    "buffers": 4529992,
+    "storage": [
+      {
+        "format": 34836,
+        "w": 20,
+        "h": 20,
+        "depth": 1,
+        "count": 1,
+        "bytes": 6400
+      },
+      {
+        "format": 35907,
+        "w": 1024,
+        "h": 1024,
+        "depth": 1,
+        "count": 11,
+        "bytes": 5592404
+      },
+      {
+        "format": 34836,
+        "w": 2466,
+        "h": 1,
+        "depth": 2,
+        "count": 1,
+        "bytes": 78912
+      },
+      {
+        "format": 35907,
+        "w": 512,
+        "h": 512,
+        "depth": 1,
+        "count": 10,
+        "bytes": 1398100
+      },
+      {
+        "format": 35907,
+        "w": 256,
+        "h": 256,
+        "depth": 1,
+        "count": 9,
+        "bytes": 349524
+      },
+      {
+        "format": 35907,
+        "w": 256,
+        "h": 256,
+        "depth": 1,
+        "count": 9,
+        "bytes": 349524
+      },
+      {
+        "format": 34836,
+        "w": 8192,
+        "h": 3,
+        "depth": 9,
+        "count": 1,
+        "bytes": 3538944
+      },
+      {
+        "format": 35907,
+        "w": 1024,
+        "h": 1024,
+        "depth": 1,
+        "count": 11,
+        "bytes": 5592404
+      },
+      {
+        "format": 34836,
+        "w": 7579,
+        "h": 1,
+        "depth": 11,
+        "count": 1,
+        "bytes": 1333904
+      },
+      {
+        "format": 34836,
+        "w": 432,
+        "h": 1,
+        "depth": 9,
+        "count": 1,
+        "bytes": 62208
+      },
+      {
+        "format": 34836,
+        "w": 220,
+        "h": 1,
+        "depth": 9,
+        "count": 1,
+        "bytes": 31680
+      }
+    ],
+    "skipped": [],
+    "mipped": 13281956,
+    "morph": 5045648,
+    "skeleton": 6400,
+    "record": false,
+    "total": 22863996,
+    "stats": {
+      "frame": 1,
+      "calls": 11,
+      "triangles": 131846,
+      "points": 0,
+      "lines": 0
+    }
+  },
+  "Master": {
+    "buffers": 9162108,
+    "storage": [
+      {
+        "format": 34836,
+        "w": 20,
+        "h": 20,
+        "depth": 1,
+        "count": 1,
+        "bytes": 6400
+      },
+      {
+        "format": 35907,
+        "w": 2048,
+        "h": 2048,
+        "depth": 1,
+        "count": 12,
+        "bytes": 22369620
+      },
+      {
+        "format": 34836,
+        "w": 580,
+        "h": 1,
+        "depth": 2,
+        "count": 1,
+        "bytes": 18560
+      },
+      {
+        "format": 34836,
+        "w": 580,
+        "h": 1,
+        "depth": 2,
+        "count": 1,
+        "bytes": 18560
+      },
+      {
+        "format": 34836,
+        "w": 172,
+        "h": 1,
+        "depth": 2,
+        "count": 1,
+        "bytes": 5504
+      },
+      {
+        "format": 34836,
+        "w": 172,
+        "h": 1,
+        "depth": 2,
+        "count": 1,
+        "bytes": 5504
+      },
+      {
+        "format": 34836,
+        "w": 1152,
+        "h": 1,
+        "depth": 4,
+        "count": 1,
+        "bytes": 73728
+      },
+      {
+        "format": 34836,
+        "w": 1152,
+        "h": 1,
+        "depth": 4,
+        "count": 1,
+        "bytes": 73728
+      },
+      {
+        "format": 34836,
+        "w": 342,
+        "h": 1,
+        "depth": 4,
+        "count": 1,
+        "bytes": 21888
+      },
+      {
+        "format": 34836,
+        "w": 342,
+        "h": 1,
+        "depth": 4,
+        "count": 1,
+        "bytes": 21888
+      },
+      {
+        "format": 34836,
+        "w": 516,
+        "h": 1,
+        "depth": 2,
+        "count": 1,
+        "bytes": 16512
+      },
+      {
+        "format": 34836,
+        "w": 516,
+        "h": 1,
+        "depth": 2,
+        "count": 1,
+        "bytes": 16512
+      },
+      {
+        "format": 34836,
+        "w": 2642,
+        "h": 1,
+        "depth": 2,
+        "count": 1,
+        "bytes": 84544
+      },
+      {
+        "format": 35907,
+        "w": 512,
+        "h": 512,
+        "depth": 1,
+        "count": 10,
+        "bytes": 1398100
+      },
+      {
+        "format": 34836,
+        "w": 2642,
+        "h": 1,
+        "depth": 2,
+        "count": 1,
+        "bytes": 84544
+      },
+      {
+        "format": 34836,
+        "w": 1024,
+        "h": 1,
+        "depth": 4,
+        "count": 1,
+        "bytes": 65536
+      },
+      {
+        "format": 34836,
+        "w": 1024,
+        "h": 1,
+        "depth": 4,
+        "count": 1,
+        "bytes": 65536
+      },
+      {
+        "format": 34836,
+        "w": 650,
+        "h": 1,
+        "depth": 4,
+        "count": 1,
+        "bytes": 41600
+      },
+      {
+        "format": 34836,
+        "w": 650,
+        "h": 1,
+        "depth": 4,
+        "count": 1,
+        "bytes": 41600
+      },
+      {
+        "format": 34836,
+        "w": 354,
+        "h": 1,
+        "depth": 3,
+        "count": 1,
+        "bytes": 16992
+      },
+      {
+        "format": 34836,
+        "w": 440,
+        "h": 1,
+        "depth": 9,
+        "count": 1,
+        "bytes": 63360
+      },
+      {
+        "format": 34836,
+        "w": 354,
+        "h": 1,
+        "depth": 3,
+        "count": 1,
+        "bytes": 16992
+      },
+      {
+        "format": 34836,
+        "w": 138,
+        "h": 1,
+        "depth": 4,
+        "count": 1,
+        "bytes": 8832
+      },
+      {
+        "format": 34836,
+        "w": 138,
+        "h": 1,
+        "depth": 4,
+        "count": 1,
+        "bytes": 8832
+      },
+      {
+        "format": 35907,
+        "w": 256,
+        "h": 256,
+        "depth": 1,
+        "count": 9,
+        "bytes": 349524
+      },
+      {
+        "format": 34836,
+        "w": 2470,
+        "h": 1,
+        "depth": 3,
+        "count": 1,
+        "bytes": 118560
+      },
+      {
+        "format": 34836,
+        "w": 390,
+        "h": 1,
+        "depth": 3,
+        "count": 1,
+        "bytes": 18720
+      },
+      {
+        "format": 34836,
+        "w": 390,
+        "h": 1,
+        "depth": 3,
+        "count": 1,
+        "bytes": 18720
+      },
+      {
+        "format": 35907,
+        "w": 256,
+        "h": 256,
+        "depth": 1,
+        "count": 9,
+        "bytes": 349524
+      },
+      {
+        "format": 34836,
+        "w": 8192,
+        "h": 6,
+        "depth": 9,
+        "count": 1,
+        "bytes": 7077888
+      },
+      {
+        "format": 35907,
+        "w": 1024,
+        "h": 1024,
+        "depth": 1,
+        "count": 11,
+        "bytes": 5592404
+      },
+      {
+        "format": 34836,
+        "w": 608,
+        "h": 1,
+        "depth": 2,
+        "count": 1,
+        "bytes": 19456
+      },
+      {
+        "format": 34836,
+        "w": 608,
+        "h": 1,
+        "depth": 2,
+        "count": 1,
+        "bytes": 19456
+      },
+      {
+        "format": 34836,
+        "w": 484,
+        "h": 1,
+        "depth": 2,
+        "count": 1,
+        "bytes": 15488
+      },
+      {
+        "format": 34836,
+        "w": 484,
+        "h": 1,
+        "depth": 2,
+        "count": 1,
+        "bytes": 15488
+      },
+      {
+        "format": 34836,
+        "w": 864,
+        "h": 1,
+        "depth": 9,
+        "count": 1,
+        "bytes": 124416
+      },
+      {
+        "format": 34836,
+        "w": 294,
+        "h": 1,
+        "depth": 4,
+        "count": 1,
+        "bytes": 18816
+      },
+      {
+        "format": 34836,
+        "w": 294,
+        "h": 1,
+        "depth": 4,
+        "count": 1,
+        "bytes": 18816
+      }
+    ],
+    "skipped": [],
+    "mipped": 30059172,
+    "morph": 8236576,
+    "skeleton": 6400,
+    "record": false,
+    "total": 47464256,
+    "stats": {
+      "frame": 1,
+      "calls": 53,
+      "triangles": 311008,
+      "points": 0,
+      "lines": 0
+    }
+  }
+}

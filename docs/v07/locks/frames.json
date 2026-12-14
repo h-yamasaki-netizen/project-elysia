@@ -1,0 +1,116 @@
+[
+  {
+    "file": "Game-face0.png",
+    "params": {
+      "version": "Game",
+      "view": "face",
+      "angle": 0,
+      "mode": "color",
+      "pose": "T",
+      "hair": true,
+      "swords": false
+    },
+    "stats": {
+      "frame": 1,
+      "calls": 47,
+      "triangles": 139650,
+      "points": 0,
+      "lines": 0
+    }
+  },
+  {
+    "file": "Game-face30.png",
+    "params": {
+      "version": "Game",
+      "view": "face",
+      "angle": 30,
+      "mode": "color",
+      "pose": "T",
+      "hair": true,
+      "swords": false
+    },
+    "stats": {
+      "frame": 2,
+      "calls": 47,
+      "triangles": 139650,
+      "points": 0,
+      "lines": 0
+    }
+  },
+  {
+    "file": "Game-face90.png",
+    "params": {
+      "version": "Game",
+      "view": "face",
+      "angle": 90,
+      "mode": "color",
+      "pose": "T",
+      "hair": true,
+      "swords": false
+    },
+    "stats": {
+      "frame": 3,
+      "calls": 47,
+      "triangles": 139650,
+      "points": 0,
+      "lines": 0
+    }
+  },
+  {
+    "file": "Game-hair0.png",
+    "params": {
+      "version": "Game",
+      "view": "hair",
+      "angle": 0,
+      "mode": "color",
+      "pose": "T",
+      "hair": true,
+      "swords": false
+    },
+    "stats": {
+      "frame": 4,
+      "calls": 47,
+      "triangles": 139650,
+      "points": 0,
+      "lines": 0
+    }
+  },
+  {
+    "file": "Game-hair90.png",
+    "params": {
+      "version": "Game",
+      "view": "hair",
+      "angle": 90,
+      "mode": "color",
+      "pose": "T",
+      "hair": true,
+      "swords": false
+    },
+    "stats": {
+      "frame": 5,
+      "calls": 47,
+      "triangles": 139650,
+      "points": 0,
+      "lines": 0
+    }
+  },
+  {
+    "file": "Game-hair180.png",
+    "params": {
+      "version": "Game",
+      "view": "hair",
+      "angle": 180,
+      "mode": "color",
+      "pose": "T",
+      "hair": true,
+      "swords": false
+    },
+    "stats": {
+      "frame": 6,
+      "calls": 47,
+      "triangles": 139650,
+      "points": 0,
+      "lines": 0
+    }
+  }
+]

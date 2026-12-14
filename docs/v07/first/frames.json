@@ -1,0 +1,233 @@
+[
+  {
+    "file": "Game-body0.png",
+    "params": {
+      "version": "Game",
+      "view": "body",
+      "angle": 0,
+      "mode": "color",
+      "pose": "T",
+      "phase": 0,
+      "hair": true,
+      "swords": false,
+      "legacyLow": false
+    },
+    "stats": {
+      "frame": 1,
+      "calls": 52,
+      "triangles": 176866,
+      "points": 0,
+      "lines": 0
+    }
+  },
+  {
+    "file": "Game-body90.png",
+    "params": {
+      "version": "Game",
+      "view": "body",
+      "angle": 90,
+      "mode": "color",
+      "pose": "T",
+      "phase": 0,
+      "hair": true,
+      "swords": false,
+      "legacyLow": false
+    },
+    "stats": {
+      "frame": 2,
+      "calls": 52,
+      "triangles": 176866,
+      "points": 0,
+      "lines": 0
+    }
+  },
+  {
+    "file": "Game-body180.png",
+    "params": {
+      "version": "Game",
+      "view": "body",
+      "angle": 180,
+      "mode": "color",
+      "pose": "T",
+      "phase": 0,
+      "hair": true,
+      "swords": false,
+      "legacyLow": false
+    },
+    "stats": {
+      "frame": 3,
+      "calls": 52,
+      "triangles": 176866,
+      "points": 0,
+      "lines": 0
+    }
+  },
+  {
+    "file": "Game-body30.png",
+    "params": {
+      "version": "Game",
+      "view": "body",
+      "angle": 30,
+      "mode": "color",
+      "pose": "T",
+      "phase": 0,
+      "hair": true,
+      "swords": false,
+      "legacyLow": false
+    },
+    "stats": {
+      "frame": 4,
+      "calls": 52,
+      "triangles": 176866,
+      "points": 0,
+      "lines": 0
+    }
+  },
+  {
+    "file": "Game-body0-stand.png",
+    "params": {
+      "version": "Game",
+      "view": "body",
+      "angle": 0,
+      "mode": "color",
+      "pose": "stand",
+      "phase": 0,
+      "hair": true,
+      "swords": false,
+      "legacyLow": false
+    },
+    "stats": {
+      "frame": 5,
+      "calls": 52,
+      "triangles": 176866,
+      "points": 0,
+      "lines": 0
+    }
+  },
+  {
+    "file": "Game-body25-guard.png",
+    "params": {
+      "version": "Game",
+      "view": "body",
+      "angle": 25,
+      "mode": "color",
+      "pose": "guard",
+      "phase": 0,
+      "hair": true,
+      "swords": true,
+      "legacyLow": false
+    },
+    "stats": {
+      "frame": 6,
+      "calls": 53,
+      "triangles": 181350,
+      "points": 0,
+      "lines": 0
+    }
+  },
+  {
+    "file": "Game-suit0.png",
+    "params": {
+      "version": "Game",
+      "view": "suit",
+      "angle": 0,
+      "mode": "color",
+      "pose": "T",
+      "phase": 0,
+      "hair": true,
+      "swords": false,
+      "legacyLow": false
+    },
+    "stats": {
+      "frame": 7,
+      "calls": 52,
+      "triangles": 176866,
+      "points": 0,
+      "lines": 0
+    }
+  },
+  {
+    "file": "Game-boots30.png",
+    "params": {
+      "version": "Game",
+      "view": "boots",
+      "angle": 30,
+      "mode": "color",
+      "pose": "T",
+      "phase": 0,
+      "hair": true,
+      "swords": false,
+      "legacyLow": false
+    },
+    "stats": {
+      "frame": 8,
+      "calls": 49,
+      "triangles": 130158,
+      "points": 0,
+      "lines": 0
+    }
+  },
+  {
+    "file": "Game-body45-run_25.png",
+    "params": {
+      "version": "Game",
+      "view": "body",
+      "angle": 45,
+      "mode": "color",
+      "pose": "run",
+      "phase": 0.25,
+      "hair": true,
+      "swords": true,
+      "legacyLow": false
+    },
+    "stats": {
+      "frame": 9,
+      "calls": 53,
+      "triangles": 181350,
+      "points": 0,
+      "lines": 0
+    }
+  },
+  {
+    "file": "Game-body30-dodge_30.png",
+    "params": {
+      "version": "Game",
+      "view": "body",
+      "angle": 30,
+      "mode": "color",
+      "pose": "dodge",
+      "phase": 0.3,
+      "hair": true,
+      "swords": true,
+      "legacyLow": false
+    },
+    "stats": {
+      "frame": 10,
+      "calls": 53,
+      "triangles": 181350,
+      "points": 0,
+      "lines": 0
+    }
+  },
+  {
+    "file": "Game-action30-strike_35.png",
+    "params": {
+      "version": "Game",
+      "view": "action",
+      "angle": 30,
+      "mode": "color",
+      "pose": "strike",
+      "phase": 0.35,
+      "hair": true,
+      "swords": true,
+      "legacyLow": false
+    },
+    "stats": {
+      "frame": 11,
+      "calls": 53,
+      "triangles": 181350,
+      "points": 0,
+      "lines": 0
+    }
+  }
+]
