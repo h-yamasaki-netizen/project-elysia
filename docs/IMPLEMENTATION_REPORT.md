@@ -1,90 +1,55 @@
-# PROJECT ELYSIA v0.5.2　Phase D 実装報告
+# PROJECT ELYSIA v0.6　実装報告
 
-2026年12月14日。[統合指示書](NEXT_TASK.md) に沿って [A〜Cの初段を提出](https://github.com/h-yamasaki-netizen/project-elysia/blob/885d5383db64f7fd0726a5f8746f55a1f1303fb6/docs/IMPLEMENTATION_REPORT.md) した後、続行依頼を受けて **クロススラッシュ、エクリプスブレイカー、藤の石橋** に対象を広げた。既存の通常連撃と小画面での表示も調整した。スキル2〜4の専用演出は今回の対象外。mainへはマージしていない。
+2026年12月14日。対象は [NEXT_TASK_V06.md](NEXT_TASK_V06.md) の P0、P1、P2の走行と初段、P3の通常敵A、および比較と動作試験。**評価用の小規模戦闘デモ。操作応答と造形の品質は継続検証中。**
 
-|確認先|内容|
+- 取得元 [combat/v0.5.2-first-strike の 7895cdd](https://github.com/h-yamasaki-netizen/project-elysia/commit/7895cddac31179658de00c812bf29c814eeca08a)。[前回の記録](https://github.com/h-yamasaki-netizen/project-elysia/blob/7895cdd/docs/IMPLEMENTATION_REPORT.md) と Phase D のスキル・必殺を維持した。
+- 改修先 [art/v0.6-serena-response](https://github.com/h-yamasaki-netizen/project-elysia/tree/art/v0.6-serena-response)。ゲーム実装と配信の基準は [1fde2f0](https://github.com/h-yamasaki-netizen/project-elysia/commit/1fde2f08a0f395163dfac7753f2ef7c1c0c16f23)。後続コミットは資料と検証ツール。main（e010f4c）にはマージしていない。
+- [比較資料と3Dファイル](v06/README.md) ・ [性能報告](PERFORMANCE_REPORT.md) ・ [品質評価](QUALITY_REPORT.md) ・ [制作工程](ASSET_PIPELINE.md) ・ [素材台帳](ASSET_LICENSES.md)
+
+## 実際に動かす
+
+[ゲーム](https://fleet-bayou-0auj6ns.tmp.now/) ・ [初段を同じコマで比較](https://fleet-bayou-0auj6ns.tmp.now/review.html?move=first) ・ [設計図](https://fleet-bayou-0auj6ns.tmp.now/review.html?move=first#design) ・ [3D検証室](https://fleet-bayou-0auj6ns.tmp.now/studio.html) ・ [実機計測とJSON保存](https://fleet-bayou-0auj6ns.tmp.now/?perf)
+
+Vercel の一時公開。**期限は2026年12月14日 15時16分22秒ごろ（日本時間、UTC 06:16:22）**。既存の本番環境は更新していない。期限後も [起動手順](../README.md) とGit内の比較資料を利用できる。ビルドした dist のみを配信。公開先で3ページのHTTP 200と全154ファイルのSHA-256一致を確認し、計測ページでJSONを保存した。[公開画面](v06/live/game.png) ・ [顔アップ](v06/live/viewer.png) ・ [コマ送り](v06/live/review.png) ・ [計測表示](v06/live/metrics.jpg)
+
+石橋へ進み、紅い結晶を背負った魔晶獣に近づいて通常攻撃。横からの比較ページでは250 ms、333 ms、417 msを切り替えると接触前、命中、残光の違いが見える。検証室では「モデル検証」からLOD、骨格、ワイヤーと表情を選び、通常攻撃を34.4%で停止できる。
+
+![実ゲームの初段の比較](v06/comparison.jpg)
+
+## 変更と実測
+
+|対象|変更|確認結果|
+|---|---|---|
+|P0 入力|視点の減衰、移動の旋回・停止、短い姿勢遷移、行動時のHUD更新、回避終了前120 msの1件予約、指ごとの所有権|[最初の1/60秒の追従](v06/after/response.json) が37.3%→72.8%。命中後の有効な回避では49 ms停止を解除。3本指のうち視点だけを離しても移動と攻撃を維持。|
+|P0 負荷|専用LOD、UVと材質の集約、敵の距離判定、遠景と描画順、重複更新の削減|低画質410,004面・115回→191,312面・42回。高画質810,611面・200回→620,411面・96回。影込み、後処理除外。|
+|P1 セレナ|[四方向図](v06/design/serena.png) と [頭部](v06/design/head.png)・[装具](v06/design/parts.png) を基に、専用の顔・髪・衣装・手指・ソケットとトゥーン表現を制作|[原型](../assets/characters/Serena06.blend) と [配信用GLB](../assets/characters/Serena06.glb)。高56,918面、低20,928面、59関節、4モーフ。旧VRMは配信せず、旧版再現用に保存。|
+|P2 走行と初段|[Blenderの2アクション](../tools/model/moves.py) を同一の mixer で再生。移動距離で走行位相を進め、停止・旋回で上半身の重心を調整。前進は物理側だけに適用|[走行](v06/run.jpg) は支持脚の前後変位幅約4.65 mm（平地換算）。[初段](v06/strike.jpg) は258 msに1回命中。判定、残光、効果音、カメラは既存の戦闘時刻を共有。|
+|P3 魔晶獣|[多方向図](v06/design/beast.png) から通常敵Aの2体に同じ四足の専用モデルを配置。HP166、既存AIの予兆840 msと接触判定を接続|[原型](../assets/enemies/Vesper.blend) と [配信用GLB](../assets/enemies/Vesper.glb)。高12,684面、低4,658面、18関節、6動作。[予兆から撃破](v06/beast.jpg) で530・765 msに警告あり、848 ms時点でプレイヤーHP1,132。|
+|P4 検証|新ソケットで既存トレイルと残像を更新。顔の追従位置、発光、向きを新リグに接続。比較画面と検証室を再利用|[通常追従](v06/gameplay.jpg) ・ [動画](v06/first.mp4) ・ [開発ラボ](v06/after/lab.jpg) ・ [スマホ相当](v06/after/touch.jpg)。スキル1・必殺の過去比較にはアーカイブと表示。|
+
+### 操作遅延の判定
+
+Chromium の通常 rAF、低画質、ソフトウェア WebGL。イベントから描画提出の中央値は PC 入力 775.4→445.7 ms、タッチ 1,403.6→666.5 ms。平均はそれぞれ 1.38→2.46 FPS、1.60→2.94 FPS。PC側のCPU更新p99は 15.9→77.6 ms に悪化。**描画量は暫定予算内。50 ms、60/30 FPSは未達。** 実機GPU、端末の表示遅延、音の聴感、熱安定性は未測定。[測定条件・生データ・分位点](PERFORMANCE_REPORT.md)
+
+### 制作方式の制約
+
+この環境で Astra と Blender MCP は利用できず、Nano Banana 3 の専用接続も確認できなかった。添付の工程を参考に、Imagegen で4枚の設計画を生成。設計画を Blender 4.3.2 へ読み込み、座標・曲面・モーションを Python で新規設計した。画像からの自動3D復元ではない。外部有料API、素材契約、別作品のデータは使用していない。[既存のBREAK調査](BENCHMARK_BREAK.md) から、動作の間に背景が見える余白、予兆・打点・余韻の判読を比較基準にした。外部動画の再解析は行っていない。
+
+## 回帰検証
+
+Node 24.22.3、Playwright 1.66.0、Linux Chromium 156、SwiftShader。試験の実行順は [README](../README.md) を参照。
+
+|試験|結果|
 |---|---|
-|[プレイする](https://snappy-rowan-o8ar50v.tmp.now/)|橋方向に進み、左クリックで初段、1で交差斬撃、Rで必殺。タッチでは攻撃、青い双剣、金の星の各ボタンを使う。必殺は開始時から使用できる。小型敵は1打で倒れるので2回の打撃はボスで確認しやすい。|
-|[交差](https://snappy-rowan-o8ar50v.tmp.now/review.html?move=cross) ・ [必殺](https://snappy-rowan-o8ar50v.tmp.now/review.html?move=eclipse) ・ [初段](https://snappy-rowan-o8ar50v.tmp.now/review.html?move=first)|同時刻の改修前後を並べた撮影済みの画面。矢印キーやボタンで前後に送れる。交差は300〜600ms、必殺は1.5秒の視点変更と2.1〜2.6秒の2打を確認できる。|
-|[3D検証室](https://snappy-rowan-o8ar50v.tmp.now/studio.html)|共通のVRMと初段のクリップを再生。顔、背面、初段の34.4%の姿勢を確認できる。|
-|公開条件|Vercelの一時公開。**2026年12月14日12時53分46秒（日本時間）まで**。既存の一時URLにも同じ静的ビルドを反映。アカウントの本番プロジェクト、カスタムドメインは未変更。期限後は [ローカル起動](../README.md) または所有者のプロジェクトで再デプロイ。|
-|ブランチ・変更一覧|[combat/v0.5.2-first-strike](https://github.com/h-yamasaki-netizen/project-elysia/tree/combat/v0.5.2-first-strike) ・ [取得時のmain e010f4cからの全差分](https://github.com/h-yamasaki-netizen/project-elysia/compare/e010f4c...combat/v0.5.2-first-strike)|
-|今回の実装|[455aa29603ddf3efa7cb78e250b50299b68468cc](https://github.com/h-yamasaki-netizen/project-elysia/commit/455aa29603ddf3efa7cb78e250b50299b68468cc) 。比較元は [885d538](https://github.com/h-yamasaki-netizen/project-elysia/commit/885d5383db64f7fd0726a5f8746f55a1f1303fb6)。続くコミットは資料、比較動画、検証記録。|
+|npm ci、npm run build、node combat.test.mjs|成功。Vite のチャンクサイズと lucide-react のディレクティブ警告あり。|
+|BlenderのGLB往復、node tools/verify-assets.mjs|試験用1動作と実モデル2体で成功。Draco不在の警告あり。非圧縮GLBを再読込し、再出力した両GLBのSHA-256も一致。|
+|npm test、node tools/route.mjs|成功。移動加速を変更した稿はボスHP294で敗北。旧新ログを比較し、別の敵の攻撃時刻をずらした加速だけ従来値に戻した。試験条件は据え置き。再試験はボスHP0、自HP259、再起動後1,200。通常の全敵経路でも自HP853で勝利。|
+|npm run integration、node tools/response-test.mjs|成功。[固定刻み](v06/after/combat.json) の命中・空振り・遮蔽・停止・キャンセル・連打・復帰、[スキルと必殺](v06/after/arts-timing.json) の2打と中断を確認。|
+|node tools/live-controls.mjs、node tools/frame-test.mjs|実時間の[空振り・命中・回避・連打とタッチ](v06/after/live-controls.json)、通常ブラウザ入力を計測。性能合格とは別に判定。|
+|npm run capture、npm run quality、npm run sequence、study・profile・compare・clip|成功。実画像、モーション連番、無音MP4と数値を収録し、目視で修正。|
+|npm run smoke、node tools/review-test.mjs|配信用ビルドでタッチ低画質・デスクトップ高画質が成功。比較ページは1360×800、844×390、390×844で9枚の資料、コマ送り、再生と表示幅を確認。|
+|公開先での published.mjs と check-meter.mjs|3画面を操作し、計測ページの攻撃後JSONに入力とフレームの記録を確認。|
 
-![必殺技を同時刻で比較](phase-d/review-ultimate-1360.jpg)
+## 残課題と判断
 
-### 期限に依存しない確認資料
-
-|対象|改修前後|連続フレーム|比較動画|
-|---|---|---|---|
-|初段|[固定視点](screenshots/comparison.jpg) ・ [追従](screenshots/gameplay.jpg)|[83.3ms間隔の12枚](screenshots/after/side.jpg)|[0.25倍速](screenshots/comparison.mp4)|
-|クロススラッシュ|[4組の比較](phase-d/cross.jpg)|[100ms間隔の11枚](phase-d/cross-frames.jpg)|[0.5倍速](phase-d/cross.mp4)|
-|エクリプスブレイカー|[5組の比較](phase-d/eclipse.jpg)|[100ms間隔の33枚](phase-d/eclipse-frames.jpg)|[0.5倍速](phase-d/eclipse.mp4)|
-|フィールドとタッチ|[石橋](phase-d/field.jpg)|[タッチ抜粋19枚](phase-d/phone/)|[試行別の差](phase-d/passes.jpg)|
-
-[初段](screenshots/README.md) の比較元はmain、[スキルと必殺](phase-d/README.md) はPhase C。右側は今回の最終ビルドと同じソースのゲーム画面。動画は固定刻みの連番を並べた無音のMP4。通常の敵HPは166。必殺の比較撮影と2打の検査時だけ両版とも敵HPを500に上げた。
-
-## D　主な変更
-
-|ファイル|変更内容|
-|---|---|
-|assets/animations/steps.ts、motion.ts、src/hero.ts、assets/weapons/regalia.ts|交差と必殺の骨盤、胸、両足、肘、手首の専用キー。握りと抜きを修正。通常2〜5段は初段から左右の反転や時間の再配置を行い、既存の速度と威力を維持。|
-|src/combat.ts、game.ts、assets/audio/synthesis.ts|交差を560から780msに変更。0.71mまでの踏み込みと234・380msの2打を同期。必殺は1720ms。932・1303msで2打。スローと停止を分離し、上昇音と低音、数字の座標更新、回避後の残留判定を検査。|
-|src/camera.ts、render.ts、assets/vfx/arts.ts、aurora.ts、effects.ts|必殺の眼差し、青紫の光輪、広角の2打、通常復帰を一連の時間軸で管理。交差の残光、日食と星図、光柱と粒子を品質ごとに制御。2打命中時の必殺は実時間換算で約2.94秒。|
-|assets/environment/valley.ts、grove.ts、contact.ts、assets/textures/wisteria.webp|開始地点から橋までを重点改修。藤、下草、風、花、床石と象嵌、勾配に沿う足元の影。外周の三角形を減らし、地形の高さと衝突を共通化。新しい透過植生は本作用にimagegenで生成。|
-|src/style.css、review.html、src/review.ts、tools/、smoke.mjs、combat.test.mjs|小画面のHUDと描画面積上限、3技の同期比較、撮影と判定検証、高画質のGLSLエラー検知、公開先ファイルの照合。|
-
-[実装仕様・時刻表](COMBAT_SPEC.md) ・ [調整ごとの記録](IMPROVEMENT_LOG.md) ・ [素材と許諾](ASSET_LICENSES.md) ・ [撮影手順](../README.md)
-
-## 再試験結果
-
-Linux、Node 24.22.3、npm 11.19.1、Playwright、Chromium 156、SwiftShader。固定時間の判定試験と通常ループの起動・操作を分けた。
-
-|試験|確認結果|
-|---|---|
-|npm ci、node combat.test.mjs、npm run build|ローカルキャッシュを使い53パッケージ導入。時間軸、連打予約、回避、CD、5段を確認。型検査、3入口のビルド、再ビルドの全ファイル比較に成功。大きいチャンクとlucide-reactの指示に関する警告あり。|
-|npm run integration|[初段](screenshots/measurements.json) は257msでHP166、258msで140。[交差](phase-d/measurements.json) は233msで166、234msで117、380msで68。命中から48ms後も攻撃時刻は234msで停止。1打後回避で117、空振り・遮蔽時は166のまま。|
-|必殺の時間と復元|粗い間隔と120Hz分割の5時点のHPは両方とも500、500、290、80、80。攻撃時刻とヒット数も一致。入力後3.19秒のHUD・レイヤー・照明の復元、停止、死亡、リセットを確認。|
-|npm test、node tools/route.mjs|高画質のシェーダーエラーを修正し再試験に成功。PCで移動、ジャンプ、突進、連打、ボス撃破、再開。タッチ3点で移動・攻撃と視点変化−0.25。別の通し試験で通常敵4体とボスを撃破、主人公HP853。|
-|npm run capture、npm run quality、npm run sequence、node tools/phase-d.mjs|高画質と検証室5方向・34姿勢、初段19コマ、2技の前後各44コマ、タッチの抜粋を撮影。検証室でPCとタッチの再生、停止、拡大、打点へ移動を確認。|
-|node tools/compare.mjs、sh tools/clip.sh、sh tools/phase-clips.sh|成功。画像と動画の抜粋を目視。剣先の沈み、手前の葉、橋の草、数字とHUDの位置を修正して再撮影。|
-|npm run smoke、node tools/review-test.mjs|本番ビルドでタッチ低画質とPC高画質の起動・ヘルプ・高画質の必殺入力を確認。比較画面1360×800、844×390、390×844で選択・再生・送りを確認。|
-|node tools/published.mjs|[公開ゲーム](quality/live/game.png) ・ [検証室](quality/live/viewer.png) ・ [比較](quality/live/review.png) でHTTP 200。実際にタッチ攻撃、顔の拡大と停止、技選択とコマ送りを実施。配信した143ファイルすべてのSHA-256がローカルの本番ビルドと一致。|
-
-### 描画
-
-node tools/profile.mjs で開始位置の1描画を測定。影を含み後処理を除く。Phase Cは提出時の計測値。カメラと背景を含めた差。
-
-|画質|Cの描画回数 / 三角形|Dの描画回数 / 三角形|三角形の変化|
-|---|---:|---:|---:|
-|高|195 / 919,696|200 / 810,611|−11.9%|
-|中|182 / 877,122|187 / 766,111|−12.7%|
-|低|110 / 538,226|115 / 410,004|−23.8%|
-
-描画回数は各5回増えた。配信物は比較連番を含め約32.5MiB。公開版での連続3回の描画コールバック間隔は約817、1117、933ms。ソフトウェア描画では画面取得時にReadPixelsの待機警告が出た。実GPUのフレームレートは推定できない。
-
-## 残課題
-
-- [画面を根拠とする開発側の評価](QUALITY_REPORT.md) は **79 / 100**。目標85点には届いていない。特に振り抜きの長さ、接写から広角への切り替え、人物と光柱の重なりをレビューしてほしい。
-- 急な坂と方向転換での支持脚、髪と肩や裾の干渉、複数の敵が重なるときの発光、傾斜面に対して水平な魔法陣に調整の余地がある。初段の刃線分判定とスキルの範囲判定は別。後続段は派生クリップ。
-- iOS Safari、Android ChromeとPCの実GPUでフレーム時間、発熱、入力遅延、効果音とのずれを測る必要がある。恒久公開には所有者によるVercelの引き継ぎか再デプロイが必要。mainのマージは別途承認が必要。
-- 指定のref.jpg、grid.jpg、elysia_ultimate.jpg、elysia_combat.jpg、elysia_movement.jpgは未受領。代わりにAで観察した画面、会話の3枚と今回の実画面を参照。第三者のゲーム画面と引き継ぎ用情報は配信物にもGitにも収録していない。
-
-## A　調査と準備
-
-- [BREAKの技術・品質比較](BENCHMARK_BREAK.md)。公開Sandboxを操作し、移動・通常攻撃・横ダッシュ・MOONCUTを連続撮影。第三者のコードや画面素材の転載なし。Steamはストアにエラーがあり、コミュニティの静止画を参照した。[参照範囲](references/SOURCES.md) に未確認資料も記録。
-- [開発環境](DEV_ENVIRONMENT_AUDIT.md)。公式Game Studioの配布物とgame-playtest等の手順を確認。登録スキルとしての直接呼出とBlender MCP接続は不可。ローカルのPlaywright、過去版develop-web-gameクライアント、imagegen、Blender 4.3.2のヘッドレスGLB書出し・再読込を使用。アドオン外部ポートは開放していない。
-- [調達・制作](ASSET_PIPELINE.md) と [素材台帳](ASSET_LICENSES.md)。pixivの加工再配布可能なVRM、同プロジェクトの衣装・髪・双剣、今回手付けのキー、新規透過アトラスを使用。有料サービス・外部アカウント契約、依存追加なし。
-
-## B / C　ゲームの変更
-
-|主なファイル|実装した内容|
-|---|---|
-|assets/animations/steps.ts、motion.ts、src/hero.ts|脚・腰・胴・手の手付けキーを正規化骨格の位置・Quaternionトラックに変換。二関節IK、移動距離による位相、回避・着地・被弾の時間補正。|
-|assets/characters、assets/weapons/regalia.ts、assets/textures/astral.ts|本プロジェクトの検証ブランチから投影用の形状補正、追加の房・裾・金具・生地模様・指に追従する双剣を移植。元のVRMファイルの変更なし。|
-|src/combat.ts、game.ts、ai.ts、assets/enemies/guardian.ts|初段の基準時計、攻撃ID、踏み込み、キャンセルと連打予約、遮蔽、重複防止、命中時の敵硬直・色・音・数字・停止を統合。|
-|src/camera.ts、render.ts、main.tsx|減衰追従、肩越しの構図、Rapier遮蔽、減衰振動、揺れ軽減設定、必殺のショット制御を分離。深度と高輝度の処理を調整。|
-|assets/vfx/aurora.ts、effects.ts、assets/textures/aurora.webp|両端を実測した曲面、時間で消える発光、接触点に出る暖色の破片と衝撃波、残像のGPUスキニング。|
-|src/lab.ts、studio.html、review.html、src/studio.*、src/review.ts、vite.config.ts、tools/|開発専用ラボ、共通VRM検証室、公開比較、連番撮影、自動回帰、配信照合。|
-
-[仕様と時刻表](COMBAT_SPEC.md) ・ [見た目の方針](design.md) ・ [試作3稿](screenshots/passes.jpg) ・ [修正ログ](IMPROVEMENT_LOG.md)
+[暫定77 / 100](QUALITY_REPORT.md)。最終判断はユーザーに委ねる。実機での入力配信待ち・GPU時間の測定、顔と肩の変形、毛先と裾の干渉、坂と急停止の接地、魔晶獣の着地の重さが残る。回避・歩行の既存クリップや派生コンボの全段新作化、通常敵B・ボス・その他の技への展開は未実施。承認後の対象とする。

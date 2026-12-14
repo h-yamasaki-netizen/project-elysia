@@ -29,3 +29,10 @@
 - main へのマージには別途指示が必要。Phase D の新しい比較基準は 885d538。docs/phase-d/before は保全し、撮影先は after、phone または試作用の別名にする。
 - クロスと必殺は src/combat.ts が基準。命中、カメラ、影、音、残光を更新する際は combat.test.mjs と tools/integration.mjs を確認する。必殺を中断した後にレイヤー、HUD、フォグと照明が復元されることを必ず試す。
 - README の手順で撮影後に比較ページをビルド。公開ページは通常攻撃、スキル1、必殺技の各コマと時刻データを直接参照する。高画質のみのシェーダーコンパイル失敗は型検査で検出できない。npm run smoke で高・低両方を確認する。
+
+## v0.6 操作とモデル
+
+- 現行の優先順は docs/NEXT_TASK_V06.md。比較元は combat/v0.5.2-first-strike の 7895cdd。docs/v06/before と以前の比較元を保全する。敵B、ボス、残りの技への展開と main へのマージはユーザー承認後。
+- ゲームと検証室は Serena06.glb と同一のモーションを使う。素材の編集は tools/model と docs/ASSET_PIPELINE.md を確認。GLB 再出力後は node tools/verify-assets.mjs、node tools/study.mjs と README のゲーム試験を行う。走行と初段の原本は Blender の run と strike01。時刻と判定の原本は src/combat.ts。
+- 固定刻みの比較と通常rAFの測定を分ける。node tools/frame-test.mjs rerun は他のブラウザと並走させない。/?perf の提出時刻と画面表示を混同しない。実機・GPUの測定有無を明記し、悪化した区間も残す。
+- スチル、連番、ゲーム実画面を見直して判定の前後・足の支持・LOD・髪と衣装の交差を検査。再撮影と記録を更新し、再ビルド後に配信先を照合する。

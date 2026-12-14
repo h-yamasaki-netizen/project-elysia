@@ -1,6 +1,30 @@
-# 素材台帳 v0.5.2
+# 素材台帳 v0.6
 
-## 人体モデル
+## 今回新たに制作した資産
+
+モデル、リグ、モーション、UVアトラスは本プロジェクト用の独自制作。既存VRMのメッシュやテクスチャを再利用していない。画像4点はユーザー提供の制作工程・本作セレナの目標画を参考に、Imagegen で設計用に生成。画像の取扱いは [OpenAI利用規約](https://openai.com/policies/terms-of-use/) の出力に関する条項に従う。独自制作分・生成画像について第三者へのCC0許諾や独占性は表明しない。元のX投稿や他作品の画像は同梱していない。ゲームのサーフェスには Blender のスクリプトで生成したテクスチャを使用。比較画像と動画はプロジェクトの描画と設計図から作成した。
+
+|ファイル|バイト|用途|
+|---|---:|---|
+|[assets/characters/Serena06.blend](../assets/characters/Serena06.blend)|7,573,960|セレナの新原型、設計画像3枚を内包|
+|[assets/characters/Serena06.glb](../assets/characters/Serena06.glb)|4,443,332|セレナ、59関節、2 LOD、4表情、2動作|
+|[assets/enemies/Vesper.blend](../assets/enemies/Vesper.blend)|2,068,704|魔晶獣の新原型、設計画像1枚を内包|
+|[assets/enemies/Vesper.glb](../assets/enemies/Vesper.glb)|1,743,272|四足の魔晶獣、18関節、2 LOD、6動作|
+|[assets/enemies/vesper.ts](../assets/enemies/vesper.ts)|4,019|魔晶獣の描画とアクション切替|
+|[tools/model/forge.py](../tools/model/forge.py)|14,638|共通の曲面、UV・テクスチャ、骨格・編集ファイル出力|
+|[tools/model/serena.py](../tools/model/serena.py)|28,170|専用メッシュ、顔のモーフ、装具、毛束|
+|[tools/model/moves.py](../tools/model/moves.py)|6,519|走行と初段のBlender用キー生成|
+|[tools/model/vesper.py](../tools/model/vesper.py)|12,840|四足歩行、結晶、AI対応の動作生成|
+|[docs/v06/design/serena.png](../docs/v06/design/serena.png)|1,778,672|Imagegen　セレナの四方向図|
+|[docs/v06/design/head.png](../docs/v06/design/head.png)|2,270,124|Imagegen　頭部・表情パーツ|
+|[docs/v06/design/parts.png](../docs/v06/design/parts.png)|1,869,376|Imagegen　衣装と装飾の分解図|
+|[docs/v06/design/beast.png](../docs/v06/design/beast.png)|1,599,917|Imagegen　魔晶獣の多方向図|
+
+[Blender再生成手順](ASSET_PIPELINE.md) ・ [GLBのSHA-256と内訳](v06/assets.json)。Blender 4.3.2 は制作ツールとして使用し、実行ファイルは配布しない。外部3D生成API、他者のリグ、購入素材、外部モーションを新規導入していない。製品ビルドには両GLBと比較用画像が入り、.blend と旧VRMは入らない。
+
+旧版の再現用に Serena.vrm、sculpt.ts、locks.ts、astral.ts、regalia.ts、three-vrm の依存と旧比較画像を保全した。以下の人体モデルに関する記述は v0.5.2 までが対象。
+
+## 旧版専用の人体モデルと許諾記録
 
 [VRM1_Constraint_Twist_Sample.vrm](https://github.com/pixiv/three-vrm/blob/dev/packages/three-vrm/examples/models/VRM1_Constraint_Twist_Sample.vrm) v1.0.1、(c) 2022 pixiv Inc.、取得時 10,776,032 bytes。取得した原本の SHA-256 は 12c2b97e95e700783a6a550dc0eee2d7880aeedccef9ae67bc4c5a2f0f2631a2。
 
@@ -8,7 +32,7 @@
 
 加工は node tools/prepare.mjs /path/to/VRM1_Constraint_Twist_Sample.vrm で再現できる。ハッシュと許諾を確認し、未使用の法線画像とサムネイルのデータを除去し、名称を変更してライセンスを保持する。Blender 4.3.2 を確認したが、VRM の表情バインド、捻り制約、スプリングボーンを維持するため直接バイナリを再構成した。ランタイムで髪・目・衣装のシェーダーと追加パーツを適用するため、VRM 単体のビューア表示はゲーム内の完成衣装とは異なる。
 
-## 同梱資産
+## リポジトリに保管した資産
 
 下記のコード生成素材は本プロジェクトの独自制作。サイズは同梱ファイルのバイト数で、実行時のメモリ使用量とは異なる。ユーザー提供の参考画像はデザインの評価に限って使用した。
 
@@ -23,19 +47,19 @@
 |assets/characters/locks.ts|9,607|前髪と横髪のメッシュ|
 |assets/textures/astral.ts|4,817|衣装用の模様と生地|
 |assets/textures/aurora.webp|653,146|本作向けimagegen生成。透過4領域。第三者素材の参照入力なし|
-|assets/vfx/aurora.ts|9,320|専用曲面、時刻履歴と接触粒子プール|
-|assets/animations/motion.ts|8,656|正規化ボーン用のモーション生成|
+|assets/vfx/aurora.ts|9,323|専用曲面、時刻履歴と接触粒子プール|
+|assets/animations/motion.ts|10,026|GLBの独立アクションと旧クリップを同じ骨格へ接続|
 |assets/audio/synthesis.ts|1,556|効果音の PCM 合成|
 |assets/characters/Serena.vrm|6,573,100|pixiv 提供の素体、表情、瞳等の埋め込みテクスチャ。上記 VRM 許諾|
-|assets/enemies/guardian.ts|6,925|敵の外殻・羽根・予兆|
-|assets/environment/valley.ts|22,325|地形、橋、樹木、花、遺跡、水面|
+|assets/enemies/guardian.ts|7,402|通常敵Bとボスの外殻・羽根、予兆の共有処理|
+|assets/environment/valley.ts|22,905|地形、橋、樹木、花、遺跡、水面|
 |assets/textures/detail.ts|832|地表用タイルテクスチャ生成|
-|assets/vfx/effects.ts|9,065|軌跡、残像、魔法陣、光柱、火花|
+|assets/vfx/effects.ts|9,073|軌跡、残像、魔法陣、光柱、火花|
 |assets/weapons/regalia.ts|16,165|双剣、スカート、髪飾り、リボン|
 |public/star.gltf|1,152|敵の星紋。gem.mjs から生成|
-|src/hero.ts|9,998|人物用シェーダー、VRM 制御、顔アイコン|
-|src/render.ts|6,739|空と雲、環境光、画面効果|
-|src/main.tsx|11,632|ゲーム内地図と技アイコンの SVG、HUD|
+|src/hero.ts|8,184|人物用シェーダー、GLB 制御、顔アイコン|
+|src/render.ts|7,182|空と雲、環境光、画面効果|
+|src/main.tsx|12,552|ゲーム内地図と技アイコンの SVG、HUD|
 
 [制作工程・選択移植元・候補ごとの権利](ASSET_PIPELINE.md)。独自制作分は本プロジェクトの成果物として同梱。生成した2枚のアトラスは [OpenAI利用規約](https://openai.com/policies/terms-of-use/) の出力に関する条項に従う。独占性や独自のCC0許諾は主張しない。BREAKとSteamの素材・コードは同梱していない。
 

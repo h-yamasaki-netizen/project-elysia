@@ -1,12 +1,14 @@
-# PROJECT ELYSIA v0.5.2　Phase D
+# PROJECT ELYSIA v0.6　セレナと魔晶獣
 
 銀髪の双剣使いセレナを操作して、草原の奥に浮かぶ星環へ向かう短編3DアクションRPG。通常敵4体を倒すと1体につきHPが125回復する。星環の守護者を倒すとクリア。
 
-[改修の記録](docs/IMPLEMENTATION_REPORT.md) ・ [比較画像と連番](docs/screenshots/README.md) ・ [品質評価](docs/QUALITY_REPORT.md)
+[改修の記録](docs/IMPLEMENTATION_REPORT.md) ・ [比較画像と連番](docs/v06/README.md) ・ [品質評価](docs/QUALITY_REPORT.md)
 
-石橋に向かって進み、近くの敵に **1** でクロススラッシュ、**R** でエクリプスブレイカー。タッチでは青の双剣と金の星。[同期比較の画像と動画](docs/phase-d/README.md) を確認できる。
+石橋の先、赤い結晶の四足獣が最初の相手。近づいて左クリックまたは右の攻撃ボタンで初段を出す。突進の予兆は低い構えと地面の円。Shift または回避ボタンで離脱できる。
 
-![エクリプスブレイカーの改修前後](docs/phase-d/review-ultimate-1360.jpg)
+[新規制作した2体のGLBとBlender原型](docs/v06/README.md) ・ [操作と描画の実測値](docs/PERFORMANCE_REPORT.md)
+
+![初段の打点を旧版と比較](docs/v06/review-1360.jpg)
 
 ## 起動
 
@@ -57,10 +59,11 @@ Vercel はルートをプロジェクト直下にし、vercel.json を利用す�
 - [素材とライセンス](docs/ASSET_LICENSES.md)
 - [動作検証と既知の制約](docs/TEST_REPORT.md)
 
-## v0.5.2 の検証
+## v0.6 の検証
 
-- [比較ページ](http://localhost:3000/review.html) でスキル1、必殺技、初段を切り替え。前後のコマは矢印キーでも移動する。
-- [キャラクター検証室](http://localhost:3000/studio.html) で正面・側面・背面・顔・動作を確認。初段のシーク値344が打点。
+- [比較ページ](http://localhost:3000/review.html) で初段と設計画を確認。スキル1と必殺技の比較はv0.5.2の記録。前後のコマは矢印キーでも移動する。
+- [キャラクター検証室](http://localhost:3000/studio.html) で正面・側面・背面・顔・動作を確認。初段のシーク値344が打点。「モデル検証」で骨格、ワイヤー、表情とLODを選択。
+- [端末での計測](http://localhost:3000/?perf) は上部のFPS表示をタップすると端末内にJSONを保存できる。
 - [開発用Combat Lab](http://localhost:3000/?lab) で1対1の同じシーンを再現。VFX・判定・速度・対象・視点を切替。通常のゲームは / で始まる。
 - /?test は開発専用の固定ステップ。確認ページは通常の配信先でも /review.html と /studio.html で開く。Vercelでの公開は dist のみ。共有先は [実装報告](docs/IMPLEMENTATION_REPORT.md) 参照。
 
@@ -74,16 +77,20 @@ npm run capture
 node tools/profile.mjs
 node tools/route.mjs
 npm run sequence
-node tools/phase-d.mjs after
-TOUCH=1 QUICK=1 node tools/phase-d.mjs phone
-node tools/quality.mjs docs/screenshots/mtoon --mtoon
+node tools/quality.mjs docs/v06/after --full
 npm run quality
+node tools/study.mjs
+node tools/response-test.mjs
+node tools/live-controls.mjs
+node tools/frame-test.mjs rerun
+node tools/verify-assets.mjs
 node tools/compare.mjs
 sh tools/clip.sh
-sh tools/phase-clips.sh
 npm run build
 npm run smoke
 node tools/review-test.mjs
 ```
 
-初段の比較元は docs/screenshots/before、今回のスキルと必殺技の比較元は docs/phase-d/before に固定。画像を撮り直すときは [撮影条件](docs/screenshots/README.md) を参照。動画の再生成時だけ FFmpeg と libx264・drawtext を使用する。自動再読込の混入を避けるため、撮影中はソースや設定を編集しない。外部のアセットとモデル加工手順は [素材台帳](docs/ASSET_LICENSES.md) に記載。
+v0.6の比較元は docs/v06/before に固定。v0.5.2 当時の docs/screenshots、docs/phase-d、docs/quality/baseline は保存する。動画再生成には FFmpeg の libx264 と drawtext が必要。自動再読込を避けるため撮影中はソースや設定を編集しない。負荷を比較するときは他のブラウザ試験を止める。更新順と計測条件は [撮影メモ](docs/v06/README.md) と [性能報告](docs/PERFORMANCE_REPORT.md) を参照。
+
+[制作手順](docs/ASSET_PIPELINE.md) の Blender は原型再生成時にのみ必要。配信には GLB を使用する。GitHub の art/v0.6-serena-response を評価用ブランチとし、main へのマージと通常敵B・ボスへの展開は承認後とする。

@@ -1,3 +1,9 @@
+# v0.6 動作試験
+
+[検証コマンドと結果](IMPLEMENTATION_REPORT.md) ・ [通常rAFと入力の分布](PERFORMANCE_REPORT.md) ・ [撮影資料](v06/README.md)。通常敵A、ボス、全敵経路、2種の画質の製品試験、タッチ、比較画面および公開先を検証。モバイルはChromiumエミュレーション。実端末および実GPUは未確認。
+
+以下は以前の検証記録。
+
 # v0.5.2 Phase D
 
 [Phase Dの回帰試験と配信確認](IMPLEMENTATION_REPORT.md) ・ [停止、打点、復帰の測定値](phase-d/measurements.json) ・ [実画面比較](phase-d/README.md)

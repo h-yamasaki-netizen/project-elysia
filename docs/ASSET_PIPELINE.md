@@ -1,3 +1,41 @@
+# v0.6　セレナと魔晶獣の作り方
+
+[設計と実画面](v06/process.jpg) ・ [ワイヤーと骨格](v06/mesh.jpg) ・ [魔晶獣](v06/beast.jpg) ・ [ファイル仕様・ハッシュ](v06/assets.json)
+
+## 設計の決め方
+
+ユーザー添付の「正面・斜め・横を生成し、髪／素体／顔を分けて造形する」手順を、今回使える Imagegen と Blender 4.3.2 の Python で実行した。比較資料左のセレナの目標画を優先した。投稿のキャラクターやスクリーンショット自体は収録しない。
+
+1. [正面・側面・背面・斜め](v06/design/serena.png) は目線、肩、骨盤、膝、靴底を揃えたTポーズを指示。銀紫の髪、青い瞳、紺と白の衣装、金縁と四芒星を共通にした。
+2. 同じキャラクターを基に [頭部・素顔・前後の髪と目](v06/design/head.png)、[衣装と装具の分解図](v06/design/parts.png) を作った。生成図には房の巻き数、肩布の厚さ、装飾位置の揺れがある。四方向の体格を基準にし、顔は頭部図、背中は分岐する長い髪、衣装は肩の金線と前中心の星を採用した。関節・左右対称点はスクリプトで共通化した。図の全ピクセルが厳密な正投影である保証はない。
+3. [魔晶獣](v06/design/beast.png) は低く構える四足、濃紺の毛、白い襟、紅い結晶と琥珀の目。人型のセレナと重なっても背中の紅色が読めるよう設計した。
+4. 各図を Blender の画像オブジェクトとして読み込んでパックした。形状は設計図を見ながら座標と曲線を手で指定した。自動の多視点復元や外部AIによる3D変換は行っていない。この環境には Astra と Blender MCP の接続がなく、Nano Banana 3 も直接利用できる専用接続を確認できなかった。外部サービスの契約・課金・データ送付なし。
+
+## 再生成
+
+リポジトリ直下で Blender 4.3.2 と Node 24 を使用。既存の2体のファイルを再生成するので、手作業で編集した原型は別名で保管する。
+
+```sh
+blender -b --factory-startup --python-exit-code 1 -P tools/verify-blender.py
+blender -b --factory-startup --python-exit-code 1 -P tools/model/serena.py
+blender -b --factory-startup --python-exit-code 1 -P tools/model/vesper.py
+node tools/verify-assets.mjs
+```
+
+- [forge.py](../tools/model/forge.py) は Y 上、正面 +Z を Blender 座標へ変換し、断面の補間・曲面グリッド・毛束・稜線を作る。法線、面ごとのスムーズ設定、UV、スキンと基準姿勢を構築。色と質感は各モデル1枚の 1,024×512 アトラス。虹彩、反射、毛流れ、生地を NumPy で生成し、UVの端に余白を置く。
+- [serena.py](../tools/model/serena.py) は顔面、眼窩、鼻先、顎、睫毛、毛束、肩布、裾と装具を専用に造形。顔の Blink / Focus / Breath / Smile と59関節。左右の手先にソケットがあり、描画・軌跡・初段判定で共通。ゲームでは [hero.ts](../src/hero.ts) が肌、髪、目、金縁を切り替えるトゥーン陰影、瞬き、体幹と毛先の追従を加える。ソケット・指・揺れはランタイムが上書きする。
+- [moves.py](../tools/model/moves.py) で run と strike01 の独立した骨格アクションを作成。支持脚の目標を骨盤空間に移して膝の二関節解を計算。Three.js では元クリップの時間を0〜1に正規化する。走行は前進3.35 mで1周、初段は750 msで1周。前進を焼き込まず、Rapier側の移動を一度だけ適用する。旧歩行、回避と派生段は同じ骨名に割り当てる。外部モーションの移植なし。
+- [vesper.py](../tools/model/vesper.py) と [vesper.ts](../assets/enemies/vesper.ts) は18関節・6動作。AIの時間に従い Watch、Bound、Stalk、Pounce、Flinch、Fall に切り替える。被弾、伏せ、死亡は別の状態として検査する。
+- 各 GLB を空シーンへ再読込し、Armature と Action を検査。Node 側でスキン、UV、法線、ウェイト属性、LOD別面数、モーフ名、クリップと埋め込み画像を検査。非圧縮の glTF 2.0 で Draco は不要。再出力した2体の GLB は検証用ファイルと SHA-256 が一致した。
+
+## 編集ファイル
+
+[Serena06.blend](../assets/characters/Serena06.blend) ・ [Vesper.blend](../assets/enemies/Vesper.blend) を開くと高詳細を表示する。Outliner から Blueprint_ を再表示するとパックした図を参照できる。必要ならオーバーレイも有効にする。GLBは共通リグに H_ と L_ を両方収録するので、一般のビューアでは片方の接頭辞のメッシュを非表示にする。実際の陰影と武器姿勢は [検証室](../studio.html) の表示が基準。古い VRM、追加パーツ、外部モーション、ゲームの画像を形状の入力に使っていない。
+
+---
+
+以下は v0.5.2 保存版の作業記録。旧 MToon の再生成には 7895cdd のチェックアウトを使う。
+
 # 素材管理と再現手順
 
 ## 使用中の素材

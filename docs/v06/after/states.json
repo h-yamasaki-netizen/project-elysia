@@ -1,0 +1,74 @@
+[
+  {
+    "name": "front",
+    "ms": 0,
+    "state": "alert",
+    "hp": 166,
+    "player": 1200,
+    "warn": false
+  },
+  {
+    "name": "profile",
+    "ms": 0,
+    "state": "alert",
+    "hp": 166,
+    "player": 1200,
+    "warn": false
+  },
+  {
+    "name": "angle",
+    "ms": 0,
+    "state": "alert",
+    "hp": 166,
+    "player": 1200,
+    "warn": false
+  },
+  {
+    "name": "bound",
+    "ms": 240,
+    "state": "chase",
+    "hp": 166,
+    "player": 1200,
+    "warn": false
+  },
+  {
+    "name": "stalk",
+    "ms": 530,
+    "state": "attack",
+    "hp": 166,
+    "player": 1200,
+    "warn": true
+  },
+  {
+    "name": "release",
+    "ms": 765,
+    "state": "attack",
+    "hp": 166,
+    "player": 1200,
+    "warn": true
+  },
+  {
+    "name": "land",
+    "ms": 848,
+    "state": "chase",
+    "hp": 166,
+    "player": 1132,
+    "warn": false
+  },
+  {
+    "name": "ouch",
+    "ms": 62,
+    "state": "hurt",
+    "hp": 161,
+    "player": 1200,
+    "warn": false
+  },
+  {
+    "name": "fall",
+    "ms": 371,
+    "state": "dead",
+    "hp": 0,
+    "player": 1200,
+    "warn": false
+  }
+]

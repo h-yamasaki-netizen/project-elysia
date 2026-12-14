@@ -1,0 +1,58 @@
+{
+  "miss": {
+    "hp": 166,
+    "combo": 1,
+    "id": 1,
+    "hits": 0,
+    "elapsed": 0.4690000000000003,
+    "held": false
+  },
+  "hit": {
+    "hp": 140,
+    "combo": 1,
+    "id": 1,
+    "hits": 1,
+    "elapsed": 0.4870000000000003,
+    "held": false
+  },
+  "cancel": {
+    "hp": 166,
+    "combo": 1,
+    "id": 1,
+    "hits": 0,
+    "elapsed": 0.134,
+    "held": false
+  },
+  "chain": {
+    "hp": 140,
+    "combo": 2,
+    "id": 2,
+    "hits": 1,
+    "elapsed": 0.06400000000000033,
+    "held": true
+  },
+  "releaseView": {
+    "held": true,
+    "stick": -0.43999999999999995,
+    "yaw": -0.215
+  },
+  "releaseAll": {
+    "held": false,
+    "stick": 0,
+    "yaw": -0.215
+  },
+  "gc": {
+    "count": 2,
+    "totalMs": 9.115,
+    "trace": [
+      {
+        "name": "MinorGC",
+        "ms": 2.115
+      },
+      {
+        "name": "MajorGC",
+        "ms": 7
+      }
+    ]
+  }
+}

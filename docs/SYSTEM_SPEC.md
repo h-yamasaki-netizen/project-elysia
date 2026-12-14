@@ -1,3 +1,9 @@
+# v0.6　現行の構成
+
+ゲームと3D検証室は [同じセレナのGLB](../assets/characters/Serena06.glb) と AnimationMixer を使用。敵タイプ0には [魔晶獣](../assets/enemies/Vesper.glb) を適用する。両方ともGLTFLoaderで読み込む。旧VRMは保管のみ。P0計測は /?perf でのみ有効。[変更一覧](IMPLEMENTATION_REPORT.md) ・ [仕様と再現手順](ASSET_PIPELINE.md) ・ [入力計測](PERFORMANCE_REPORT.md)。
+
+以下は旧版からの記録。差異は上記を優先する。
+
 # v0.5.2 Phase D
 
 [戦闘時刻とカメラ](COMBAT_SPEC.md) ・ [描画と操作の変更](IMPLEMENTATION_REPORT.md) ・ [操作と再現手順](../README.md)

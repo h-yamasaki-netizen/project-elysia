@@ -119,6 +119,7 @@ try {
     return { series, reduced: director.reduced };
   });
   console.log(JSON.stringify(log, null, 2));
+  await writeFile(dest + "/combat.json", JSON.stringify(log, null, 2) + "\n");
   const s = log.series;
   assert.equal(s.windup.hp, 166);
   assert.equal(s.hit.hp, 140);
