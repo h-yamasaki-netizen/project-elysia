@@ -42,9 +42,9 @@ try {
   if (!process.argv.includes("quick")) {
     await capture("vista");
     await capture("meadow");
-    await capture("ordinary", 0, 17);
+    await capture("ordinary", 0, 16);
     await page.evaluate(() => {
-      for (let i = 0; i < 22; i++) window.game.step(1 / 60);
+      for (let i = 0; i < 39; i++) window.game.step(1 / 60);
     });
     await capture("cinematic", 5, 63);
     await capture("ultimate", undefined, 65);

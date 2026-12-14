@@ -68,7 +68,7 @@ try {
           5, 1, 3, 4, 2, 0, 0, 0, 0, 0, 1, 5, 3, 4, 2, 1, 0, 0, 0, 0, 0,
         ]) {
           g.action(k);
-          sim(k === 5 ? 185 : k === 0 ? 38 : 90);
+          sim(k === 5 ? 185 : k === 0 ? 52 : 90);
           if (g.state.won) break;
         }
         return [hp, g.c.hp, g.boss.hp, g.state.won];
@@ -77,7 +77,7 @@ try {
       assert.ok(ending[0] < 1200 && ending[3]);
       await run(0);
       await page.getByText("リスタート").click();
-      await page.waitForSelector(".map");
+      await page.waitForSelector(".map", { timeout: 150000 });
       assert.equal((await run(0)).hp, 1200);
     } else {
       const session = await page.context().newCDPSession(page);

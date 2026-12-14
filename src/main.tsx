@@ -14,7 +14,18 @@ import {
   Swords,
   Compass,
 } from "lucide-react";
-import { player, p, c, state, boss, foes, action, pause, loop } from "./game";
+import {
+  player,
+  p,
+  c,
+  state,
+  boss,
+  foes,
+  action,
+  pause,
+  loop,
+  director,
+} from "./game";
 import { mobile, quality, resize, renderer, V } from "./render";
 import { names } from "./combat";
 import { project } from "../assets/vfx/effects";
@@ -23,7 +34,7 @@ import { portrait } from "./hero";
 import { Howler } from "howler";
 import "./style.css";
 if (import.meta.env.DEV) Object.assign(window, { rendering });
-const face = portrait(player.root, renderer);
+const face = portrait(player.root, renderer, rendering.scene);
 resize();
 const paths = [
   "M7 10L41 44M41 10L7 44",
@@ -209,6 +220,7 @@ let muted = false;
 function Panel() {
   const end = !c.hp || state.won,
     help = state.menu === "操作方法";
+  const [reduced, setReduced] = useState(director.reduced);
   const [mute, set] = useState(muted);
   return (
     <aside>
@@ -283,6 +295,15 @@ function Panel() {
               }}
             >
               効果音　{mute ? "OFF" : "ON"}
+            </button>
+            <button
+              aria-pressed={reduced}
+              onClick={() => {
+                director.setReduced(!reduced);
+                setReduced(!reduced);
+              }}
+            >
+              揺れ軽減　{reduced ? "ON" : "OFF"}
             </button>
           </>
         )}

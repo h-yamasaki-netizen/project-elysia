@@ -39,8 +39,10 @@ export class Enemy {
     this.hp = Math.max(0, this.hp - n);
     this.hits++;
     if (!this.hp) this.set("dead");
-    else if (this.type !== 2 || this.hits % 12 === 0)
+    else if (this.type !== 2 || this.hits % 12 === 0) {
       this.set(this.hits % 4 === 0 ? "down" : "hurt");
+      this.model.pose(0, true, this.state === "down", 1);
+    }
   }
   tick(
     dt: number,
@@ -137,6 +139,11 @@ export class Enemy {
     }
     if (state === "chase" || state === "alert")
       model.root.rotation.y = Math.atan2(-delta.x, -delta.z);
-    model.pose(phase, state === "hurt", state === "down");
+    model.pose(
+      phase,
+      state === "hurt",
+      state === "down",
+      state === "hurt" ? Math.max(0, 1 - this.age / 0.21) : 0,
+    );
   }
 }

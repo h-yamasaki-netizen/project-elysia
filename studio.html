@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <link rel="icon" href="data:," />
+    <title>セレナ | PROJECT ELYSIA • Character Studio</title>
+    <link rel="stylesheet" href="/src/studio.css" />
+  </head>
+  <body>
+    <div id="stage" aria-hidden="true">
+      <svg
+        viewBox="-500 -500 1000 1000"
+        fill="none"
+        stroke="currentColor"
+        class="orrery"
+      >
+        <defs>
+          <path
+            id="rose"
+            d="M0-474 9-424 0-369-9-424Z M-21-430 0-454 21-430 0-405Z"
+          />
+          <path
+            id="star"
+            fill="currentColor"
+            d="M0-10 2-2 7 0 2 2 0 10-2 2-7 0-2-2Z"
+          />
+        </defs>
+        <circle r="423" />
+        <circle r="417" />
+        <circle r="390" stroke-dasharray="1 9.21" stroke-width="7" />
+        <circle r="360" />
+        <path d="M-480 0H480 M0-480V480 M-285-285 285 285 M285-285-285 285" />
+        <g transform="rotate(-34)">
+          <ellipse rx="496" ry="218" />
+          <ellipse rx="491" ry="214" />
+          <use href="#star" x="-432" y="-106" />
+          <use href="#star" x="350" y="153" />
+        </g>
+        <use href="#rose" />
+        <use href="#rose" transform="rotate(90)" />
+        <use href="#rose" transform="rotate(-90)" />
+        <use href="#rose" transform="rotate(180)" />
+      </svg>
+      <div id="dust"></div>
+    </div>
+    <canvas
+      aria-label="セレナの3Dモデル　ドラッグで回転、ホイールまたはピンチで拡大"
+      id="actor"
+    ></canvas>
+    <header>
+      <svg
+        viewBox="-36 -36 72 72"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.3"
+        aria-hidden="true"
+      >
+        <circle r="21" />
+        <circle r="17" stroke-dasharray="1 3.45" stroke-width="3" />
+        <path
+          d="M0-33 6-6 30 0 6 6 0 33-6 6-30 0-6-6Z M-18-18 0-10 18-18 10 0 18 18 0 10-18 18-10 0Z"
+        />
+        <path fill="currentColor" d="M0-24 4-4 18 0 4 4 0 24-4 4-18 0-4-4Z" />
+        <path fill="#243457" d="M0-10 4 0 0 10-4 0Z" />
+      </svg>
+      <div><b>PROJECT ELYSIA</b><small>CHARACTER STUDIO</small></div>
+      <a href="/review.html">比較資料</a><a href="/">ゲームへ <span>⟶</span></a>
+    </header>
+    <section id="caption">
+      <div class="subtitle">✦　星図の剣士</div>
+      <h1>Serena</h1>
+      <p>セレナ</p>
+    </section>
+    <nav id="views" aria-label="カメラ">
+      <button data-angle="0" aria-pressed="true">正面</button>
+      <button data-angle="90">側面</button>
+      <button data-angle="180">背面</button>
+      <button data-angle="face">顔アップ</button>
+    </nav>
+    <div id="tools">
+      <button
+        id="spin"
+        aria-label="自動回転"
+        aria-pressed="false"
+        title="自動回転"
+      >
+        <svg viewBox="0 0 24 24">
+          <path d="M8 14c-9-2-7-9 4-9s14 7 3 9m3-4-3 4 4 3M12 2v20" />
+        </svg>
+      </button>
+      <button id="in" aria-label="拡大" title="拡大">
+        <svg viewBox="0 0 24 24"><path d="M4 12h16M12 4v16" /></svg>
+      </button>
+      <button id="out" aria-label="縮小" title="縮小">
+        <svg viewBox="0 0 24 24"><path d="M4 12h16" /></svg>
+      </button>
+      <button id="clean" aria-label="UIを隠す" title="余白をタップして表示">
+        <svg viewBox="0 0 24 24">
+          <path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6" />
+        </svg>
+      </button>
+    </div>
+    <footer>
+      <div id="motions" role="group" aria-label="モーション">
+        <button data-m="idle" aria-pressed="true">待機</button
+        ><button data-m="walk">歩行</button><button data-m="run">走行</button
+        ><button data-m="dodge">回避</button
+        ><button data-m="strike">通常攻撃</button>
+      </div>
+      <div id="timeline">
+        <button id="play" aria-label="一時停止">Ⅱ</button
+        ><input
+          aria-label="再生位置"
+          id="seek"
+          type="range"
+          min="0"
+          max="1000"
+          value="0"
+        /><button id="speed" aria-label="再生速度">1×</button>
+      </div>
+    </footer>
+    <div id="loading" role="status">✦　モデルを読み込み中</div>
+    <script type="module" src="/src/studio.ts"></script>
+  </body>
+</html>

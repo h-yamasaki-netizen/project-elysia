@@ -5,14 +5,13 @@ import { EffectComposer } from "three/examples/jsm/postprocessing/EffectComposer
 import { RenderPass } from "three/examples/jsm/postprocessing/RenderPass.js";
 import { UnrealBloomPass } from "three/examples/jsm/postprocessing/UnrealBloomPass.js";
 import { OutputPass } from "three/examples/jsm/postprocessing/OutputPass.js";
-export const V = T.Vector3,
-  pi = Math.PI,
-  scene = new T.Scene(),
+import { V, time, pi } from "./actorContext";
+export { V, time, pi };
+export const scene = new T.Scene(),
   camera = new T.PerspectiveCamera(51, 1, 0.06, 220),
   canvas = document.querySelector("canvas")!,
   renderer = new T.WebGLRenderer({ canvas, antialias: true });
 export const mobile = matchMedia("(pointer:coarse)").matches;
-export const time = { value: 0 };
 scene.fog = new T.FogExp2(0xa3b6e4, 0.021);
 scene.add(new T.HemisphereLight(0xfff7ff, 0xa1a2ee, 1.51));
 export const sun = new T.DirectionalLight(0xffeaca, 2.21);
@@ -95,7 +94,7 @@ const grade = new ShaderPass({
 });
 composer.addPass(grade);
 composer.addPass(
-  new UnrealBloomPass(new T.Vector2(512, 256), 0.225, 0.31, 1.17),
+  new UnrealBloomPass(new T.Vector2(512, 256), 0.19, 0.28, 1.32),
 );
 composer.addPass(new OutputPass());
 const fxaa = new ShaderPass(FXAAShader);
@@ -117,10 +116,19 @@ export function resize(q = quality) {
   renderer.toneMapping = q ? T.NeutralToneMapping : T.NoToneMapping;
   renderer.toneMappingExposure = 1.02;
   if (q === 2) {
+    // The scene pass writes into readBuffer. Keep its depth attachment
+    // until the grade pass has sampled it, then bloom the HDR result.
     composer.setPixelRatio(1);
     composer.setSize(canvas.width, canvas.height);
     for (const rt of [composer.readBuffer, composer.writeBuffer]) {
-      rt.depthTexture = new T.DepthTexture(canvas.width, canvas.height);
+      if (
+        !rt.depthTexture ||
+        rt.depthTexture.image.width !== canvas.width ||
+        rt.depthTexture.image.height !== canvas.height
+      ) {
+        rt.depthTexture?.dispose();
+        rt.depthTexture = new T.DepthTexture(canvas.width, canvas.height);
+      }
     }
     fxaa.uniforms.resolution.value.set(1 / canvas.width, 1 / canvas.height);
     grade.uniforms.pixel.value.copy(fxaa.uniforms.resolution.value);

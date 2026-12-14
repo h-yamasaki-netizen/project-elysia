@@ -225,7 +225,17 @@ export function enemyModel(type: number) {
     return wing;
   });
   bake();
-  const flash = new T.MeshBasicMaterial({ color: 0xffe7af });
+  const flash = new T.MeshBasicMaterial({
+    color: 0xffbf85,
+    side: T.DoubleSide,
+    vertexColors: true,
+  });
+  flash.onBeforeCompile = (shader) => {
+    shader.fragmentShader = shader.fragmentShader.replace(
+      "#include <opaque_fragment>",
+      "outgoingLight+=vec3(.53,.17,.052);\n#include <opaque_fragment>",
+    );
+  };
   const warn = new T.Mesh(
     new T.RingGeometry(0.9, 1, 64, 3),
     new T.MeshBasicMaterial({
@@ -241,15 +251,15 @@ export function enemyModel(type: number) {
   return {
     root,
     warn,
-    pose: (phase: number, hit: boolean, down: boolean) => {
+    pose: (phase: number, hit: boolean, down: boolean, recoil = 0) => {
       chest.traverse((o) => {
         if (o instanceof T.Mesh && o.material !== ink)
-          o.material = hit ? flash : toon;
+          o.material = hit && recoil > 0.68 ? flash : toon;
       });
       chest.position.y =
         0.27 + 0.091 * Math.sin(time.value * 3 + type) - Number(down) * 0.43;
-      chest.rotation.x = hit ? -0.46 : phase * 0.49;
-      chest.rotation.z = down ? 1.25 : 0;
+      chest.rotation.x = hit ? -0.38 * recoil : phase * 0.49;
+      chest.rotation.z = down ? 1.25 : -0.18 * recoil;
       wings.forEach(
         (w, i) =>
           (w.rotation.z =

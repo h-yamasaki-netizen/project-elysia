@@ -1,12 +1,20 @@
+import { stride, firstCut, evade, strides, samples } from "./steps";
 import * as T from "three";
-import { pi } from "../../src/render";
-import { abilities } from "../../src/combat";
+import { pi } from "../../src/actorContext";
+import { abilities, dodgeSeconds, firstStrike } from "../../src/combat";
 type Pose = Record<string, number[]>;
 const { sin, cos, max, abs } = Math;
 // Author in the VRM normalized T-pose. All tracks share a rest skeleton.
 function pose(mode: string, t: number): Pose {
   const gait = ["walk", "run", "sprint"].indexOf(mode),
     moving = gait >= 0;
+  if (moving || mode === firstStrike.clip || mode === "dodge") {
+    const p: Pose = {};
+    if (moving) stride(p, gait, t);
+    else if (mode === "dodge") evade(p, t);
+    else firstCut(p, t);
+    return grip(p);
+  }
   const wave = sin(t * 2 * pi),
     step = cos(t * 2 * pi),
     pace = moving ? [0.46, 0.84, 1.04][gait] : 0;
@@ -21,10 +29,12 @@ function pose(mode: string, t: number): Pose {
   const slash = attack ? sin(pi * t) : 0,
     spin = k === 3 || combo === 5 || k === 5;
   const side = combo % 2 ? 1 : -1;
-  const beat = abilities[k].beats.reduce(
-    (a, b) => a + Math.exp(-((t - b) ** 2) / 0.004),
-    0,
-  );
+  const beat = !attack
+    ? 0
+    : abilities[k].beats.reduce(
+        (a, b) => a + Math.exp(-((t - b) ** 2) / 0.004),
+        0,
+      );
   const twist = attack
     ? side * (0.75 * sin(t * 2 * pi) - 0.34 * beat)
     : wave * pace * 0.24;
@@ -109,6 +119,28 @@ function pose(mode: string, t: number): Pose {
       s * 0.06,
     ];
     p[h + "Hand"] = [0.05, -s * cut * 0.23, -s * 0.14];
+  }
+
+  if (mode === "idle") {
+    p.offset = [0.012 + 0.009 * wave, -0.006 + 0.0035 * wave, 0];
+    p.hips = [0, 0.042, 0.007 * wave];
+    p.spine = [0.023, -0.056, 0.017];
+    p.head = [
+      -0.012 + 0.02 * wave,
+      0.023 * step,
+      0.022 * sin(2 * pi * t + 0.8),
+    ];
+    p.leftUpperLeg = [0.035, 0, 0.057];
+    p.rightUpperLeg = [-0.156, 0.06, -0.097];
+    p.rightLowerLeg = [0.142, 0, 0];
+    p.rightFoot = [0.014, -0.071, 0.097];
+    p.leftFoot = [-0.035, 0.056, -0.057];
+  }
+  return grip(p);
+}
+function grip(p: Pose) {
+  for (const s of [-1, 1]) {
+    const h = s > 0 ? "left" : "right";
     for (const digit of ["Index", "Middle", "Ring", "Little"])
       for (const [j, angle] of [
         ["Proximal", 0.92],
@@ -125,8 +157,8 @@ export function choreography(scene: T.Group, bone: (n: string) => T.Object3D) {
     clips = new Map<string, T.AnimationAction>();
   const rest = bone("hips").position.clone();
   function make(name: string) {
-    const frames = Array.from({ length: 41 }, (_, i) => pose(name, i / 40)),
-      times = frames.map((_, i) => i / 40);
+    const times = samples(name);
+    const frames = times.map((t) => pose(name, t));
     const tracks: T.KeyframeTrack[] = [];
     for (const n of Object.keys(frames[0])) {
       if (n === "offset") {
@@ -173,7 +205,7 @@ export function choreography(scene: T.Group, bone: (n: string) => T.Object3D) {
     "hit",
     "death",
     "dodge",
-    "strike01",
+    firstStrike.clip,
     "strike02",
     "strike03",
     "strike04",
@@ -199,6 +231,7 @@ export function choreography(scene: T.Group, bone: (n: string) => T.Object3D) {
     k: number,
     combo: number,
     land: number,
+    sample?: number,
   ) => {
     const mode = dead
       ? "death"
@@ -220,20 +253,32 @@ export function choreography(scene: T.Group, bone: (n: string) => T.Object3D) {
                       ? "walk"
                       : "idle";
     const next = clips.get(mode)!;
+    if (sample !== undefined && active !== next) {
+      mixer.stopAllAction();
+      active = undefined;
+    }
     if (next !== active) {
+      // Retire stale third clips when inputs change during an unfinished fade.
+      for (const old of clips.values())
+        if (old !== active && old.enabled && old.isScheduled()) old.stop();
       age = 0;
-      next.reset().play();
-      if (active) next.crossFadeFrom(active, a || dodge ? 0.068 : 0.13, false);
+      next.stopFading().reset().setEffectiveWeight(1).play();
+      if (active)
+        next.crossFadeFrom(
+          active,
+          a || dodge || hit || land ? 0.056 : 0.115,
+          false,
+        );
       active = next;
     }
     age += dt;
     phase =
-      (phase + (dt * speed) / (speed < 3 ? 1.7 : speed < 6 ? 3.35 : 4.2)) % 1;
+      (phase + (dt * speed) / strides[speed <= 3 ? 0 : speed <= 6 ? 1 : 2]) % 1;
     next.paused = true;
     next.time = dead
       ? Math.min(0.999, age / 0.82)
       : dodge
-        ? age / 0.32
+        ? 1 - dodge / dodgeSeconds
         : a ||
           (hit
             ? 1 - hit
@@ -244,6 +289,8 @@ export function choreography(scene: T.Group, bone: (n: string) => T.Object3D) {
                 : mode === "idle"
                   ? (age / 3.6) % 1
                   : phase);
+    if (sample !== undefined) next.time = sample;
+    next.time = T.MathUtils.clamp(next.time, 0, 1);
     mixer.update(dt);
   };
 }

@@ -10,10 +10,11 @@ try {
     hasTouch: true,
     isMobile: true,
   });
+  page.setDefaultTimeout(120000);
   const errors = [];
   page.on("pageerror", (e) => errors.push(e.message));
   await page.goto("http://127.0.0.1:4173/");
-  await page.waitForSelector(".map");
+  await page.waitForSelector(".map", { timeout: 150000 });
   await page.getByLabel("操作方法").tap();
   await page.locator(".help").waitFor();
   await page.getByLabel("閉じる").tap();

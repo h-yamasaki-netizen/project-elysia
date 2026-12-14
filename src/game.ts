@@ -1,22 +1,38 @@
+import { frameSeconds } from "./timestep";
 import * as T from "three";
 import R from "@dimforge/rapier3d-compat";
 import { V, scene, camera, quality, time, sun, render, canvas } from "./render";
 import { height, field, world, body, move } from "../assets/environment/valley";
 import { hero } from "./hero";
-import { Combat } from "./combat";
+import {
+  Combat,
+  displacement,
+  landSeconds,
+  hitSeconds,
+  stopSeconds,
+} from "./combat";
+import { CameraDirector } from "./camera";
+import {
+  axis,
+  trail,
+  contactFx,
+  tickContacts,
+  resetContacts,
+  vfxGroup,
+  type Axis,
+} from "../assets/vfx/aurora";
 import { Enemy } from "./ai";
 import {
   sigil,
   pillars,
   echo,
-  trail,
   wave,
   sound,
   burst,
   number,
   effects,
 } from "../assets/vfx/effects";
-export const player = hero(),
+export const player = hero(scene),
   p = player.root.position,
   c = new Combat(),
   foes = [
@@ -56,7 +72,9 @@ const twilight = new T.Mesh(
 );
 twilight.visible = false;
 scene.add(twilight);
-const traces = player.blades.map(trail);
+export const director = new CameraDirector();
+const traces = player.blades.map(() => trail());
+let lastBlade: Axis | undefined;
 let lastEcho = 0,
   charged = false;
 const collider = body(0.32),
@@ -67,8 +85,6 @@ const collider = body(0.32),
 let vy = 0,
   land = 0,
   freeze = 0,
-  shake = 0,
-  cinema = 0,
   speed = 0;
 const facing = () => forward.clone().applyAxisAngle(up, player.root.rotation.y);
 const dir = () =>
@@ -108,20 +124,48 @@ export function action(k: number) {
       player.root.rotation.y = Math.atan2(p.x - enemy.p.x, p.z - enemy.p.z);
     charged = false;
     if (k === 3 || k === 4) sigil(p, 3, false);
-    sound(k === 5 ? 3 : k ? 2 : 0);
+    if (!c.first) sound(k === 5 ? 3 : k ? 2 : 0);
   }
 }
-function strike(n: number, r: number, i: number) {
+function nearestContact(blade: Axis, enemy: Enemy) {
+  // Swept blade against a forgiving sphere around the hovering core.
+  const center = enemy.p
+    .clone()
+    .addScaledVector(up, enemy.type === 2 ? 1.49 : 1.08);
+  if (c.elapsed < c.plan.active[0] || c.elapsed > c.plan.active[1]) return;
+  const prev = lastBlade ?? blade;
+  const closest = new V(),
+    candidate = new V();
+  const segments = [
+    new T.Line3(prev.base, prev.tip),
+    new T.Line3(prev.tip, blade.tip),
+    new T.Line3(blade.base, blade.tip),
+  ];
+  let best = Infinity;
+  for (const edge of segments) {
+    edge.closestPointToPoint(center, true, candidate);
+    const d = candidate.distanceTo(center);
+    if (d < best) {
+      closest.copy(candidate);
+      best = d;
+    }
+  }
+  return best < [0.68, 0.78, 1.42][enemy.type]
+    ? closest.lerp(center, 0.32)
+    : undefined;
+}
+function strike(n: number, r: number, i: number, blade: Axis) {
   const kind = c.kind,
     a = player.root.rotation.y;
-  wave(
-    p,
-    r,
-    a,
-    kind >= 3 ? 0 : (i + c.combo) % 2 ? 0.69 : -0.69,
-    kind >= 4,
-    kind === 5 ? 0xffbf64 : 0x55ecff,
-  );
+  if (!c.first)
+    wave(
+      p,
+      r,
+      a,
+      kind >= 3 ? 0 : (i + c.combo) % 2 ? 0.69 : -0.69,
+      kind >= 4,
+      kind === 5 ? 0xffbf64 : 0x55ecff,
+    );
   if (kind === 3 || kind === 5)
     wave(p, r, a + Math.PI, 0.09, false, kind === 5 ? 0xffcb61 : 0x57cfff);
   if (kind === 4 || kind === 5) {
@@ -132,7 +176,7 @@ function strike(n: number, r: number, i: number) {
   }
   if (kind >= 4) {
     burst(p);
-    shake = 0.32;
+    director.kick(0.155);
     sound(3);
   }
   for (const e of foes) {
@@ -155,13 +199,16 @@ function strike(n: number, r: number, i: number) {
       )
     )
       continue;
+    const contact = c.first ? nearestContact(blade, e) : undefined;
+    if ((c.first && !contact) || !c.register(foes.indexOf(e), i)) continue;
     e.hurt(n);
     number(e.p, n);
-    burst(e.p);
+    if (contact) contactFx(contact, a);
+    else burst(e.p);
     sound(1);
     if (kind !== 5) c.energy = Math.min(100, c.energy + 9);
-    freeze = 0.049;
-    shake = 0.18;
+    freeze = stopSeconds;
+    director.kick(c.first ? 0.086 : 0.068);
     if (!e.hp) c.hp = Math.min(1200, c.hp + 125);
   }
 }
@@ -171,11 +218,12 @@ function incoming(q: T.Vector3, r: number, n: number) {
   if (q.distanceTo(p) < r + 0.18 && state.air < 1 && c.damage(n)) {
     number(p, n, true);
     sound(1);
-    shake = 0.24;
+    director.kick(0.093);
   }
 }
 export function look(dx: number, dy: number) {
   if (state.menu) return;
+  director.manual();
   state.yaw -= dx * 0.005;
   state.pitch = T.MathUtils.clamp(state.pitch + dy * 0.004, -0.13, 1.1);
 }
@@ -241,14 +289,44 @@ canvas.onlostpointercapture = (e) => {
     state.held = false;
   }
 };
+// Split a browser tick at cue timestamps. A contact can consume part of the
+// remaining wall time as freeze, without simulating a second hit or trail point.
 export function step(real: number) {
-  if (state.menu) return;
-  const ult = c.active && c.kind === 5;
-  const dt = freeze > 0 ? 0 : real * (ult && c.progress < 0.56 ? 0.47 : 1);
-  freeze -= real;
-  time.value += dt;
-  if (c.hp && !state.won) {
+  if (state.menu || !Number.isFinite(real)) return;
+  let remaining = real;
+  while (remaining > 1e-8) {
+    if (freeze > 0) {
+      const pause = Math.min(freeze, remaining);
+      remaining -= pause;
+      freeze -= pause;
+      updateCamera(pause);
+      continue;
+    }
     if (state.held && !c.active) action(0);
+    if (state.held && c.first && c.elapsed > 0.2) c.queued = true;
+    const rate =
+      c.active && c.kind === 5 ? director.cinema.rate(c.progress || 1e-6) : 1;
+    const boundary = c.nextBoundary;
+    const poseStep =
+      c.first && c.elapsed >= c.plan.windup[1] && c.elapsed < c.plan.recovery[0]
+        ? 1 / 120
+        : 1 / 60;
+    const dt = Math.min(
+      remaining * rate,
+      poseStep,
+      boundary > 1e-8 ? boundary : poseStep,
+    );
+    advance(dt);
+    remaining -= dt / rate;
+    updateCamera(dt / rate);
+  }
+  field();
+}
+function advance(dt: number) {
+  time.value += dt;
+  let paceNow = 0;
+  let strikeEvent: [number, number, number] | undefined;
+  if (c.hp && !state.won) {
     const d = dir(),
       moving = d.length(),
       run = keys.has("ShiftLeft") || keys.has("ShiftRight");
@@ -261,31 +339,57 @@ export function step(real: number) {
       player.root.rotation.y +=
         Math.atan2(Math.sin(angle), Math.cos(angle)) * (1 - Math.exp(-dt * 19));
     }
-    d.normalize().multiplyScalar(speed * (c.active ? 0.26 : 1));
-    if (c.dodge) d.copy(dash).multiplyScalar(12);
-    if (c.active && c.progress < 0.32) {
+    const before = p.clone();
+    d.normalize().multiplyScalar(
+      speed *
+        dt *
+        (c.first
+          ? T.MathUtils.smoothstep(c.elapsed, 0.49, 0.75)
+          : c.active
+            ? 0.26
+            : 1),
+    );
+    if (c.dodge) d.copy(dash).multiplyScalar(12 * Math.min(dt, c.dodge));
+    if (c.active) {
       const enemy = aim();
-      if (!enemy || p.distanceTo(enemy.p) > 1.32)
-        d.addScaledVector(facing(), c.kind === 2 ? 29 : c.kind < 2 ? 4 : 0);
+      const room = enemy
+        ? Math.max(0, p.distanceTo(enemy.p) - (enemy.type === 2 ? 1.58 : 1.11))
+        : Infinity;
+      const curve = c.plan.root;
+      const travel =
+        displacement(c.elapsed + dt, curve) - displacement(c.elapsed, curve);
+      d.addScaledVector(facing(), Math.min(room, travel));
     }
-    move(p, collider, d.multiplyScalar(dt));
+    move(p, collider, d);
     for (const e of foes) {
       const v = p.clone().sub(e.p).setY(0),
         min = e.type === 2 ? 1.55 : 0.87;
       if (e.hp && v.length() < min)
         move(p, collider, v.normalize().multiplyScalar(min - v.length()));
     }
-    land = Math.max(0, land - dt * 5);
+    paceNow =
+      moving && !c.active && !c.dodge
+        ? Math.min(pace, Math.hypot(p.x - before.x, p.z - before.z) / dt)
+        : 0;
+    land = Math.max(0, land - dt / landSeconds);
     vy -= 20 * dt;
     state.air += vy * dt;
     if (state.air <= 0) {
       if (vy < -2) land = 1;
       vy = state.air = 0;
     }
-    c.tick(dt, strike);
+    c.tick(
+      dt,
+      (n, r, i) => {
+        strikeEvent = [n, r, i];
+      },
+      (cue) => {
+        if (cue === "swing") sound(0);
+        if (cue === "push") director.anticipate();
+      },
+    );
     for (const e of foes) e.tick(dt, p, incoming);
     world.step();
-    if (!boss.hp) state.won = true;
   }
   const lift =
     c.active && c.kind === 4
@@ -294,18 +398,27 @@ export function step(real: number) {
   p.y = height(p.x, p.z) + state.air + lift;
   player.animate(
     dt,
-    speed,
+    paceNow,
     Math.min(1, (state.air + lift) * 2),
-    +!!c.dodge,
-    c.hurt * 3,
+    c.dodge,
+    c.hurt / hitSeconds,
     !c.hp,
     c.progress,
     c.kind,
     c.combo,
     land,
   );
-  for (const trace of traces)
-    trace((c.active && c.progress > 0.1) || !!c.dodge);
+  // VRM update and world matrices must be current before any sweep or VFX.
+  const axes = player.blades.map(axis);
+  traces.forEach((trace, i) =>
+    trace.sample(
+      time.value,
+      (c.trail && (!c.first || i === 0)) || !!c.dodge,
+      c.dodge ? -1 : c.id,
+      axes[i],
+      c.first,
+    ),
+  );
   if (
     time.value - lastEcho > (quality ? 0.105 : 0.21) &&
     (c.dodge || (c.active && c.kind === 2 && c.progress < 0.52))
@@ -313,90 +426,106 @@ export function step(real: number) {
     lastEcho = time.value;
     echo(player.root);
   }
-  if (ult && !charged && c.progress > 0.39) {
+  if (c.active && c.kind === 5 && !charged && c.progress > 0.39) {
     charged = true;
     sigil(p, 4.6, true);
     burst(p, 0xffda84);
   }
-  shake = Math.max(0, shake - real);
-  cinema = T.MathUtils.damp(
-    cinema,
-    ult ? Math.sin(c.progress * Math.PI) : 0,
-    9,
+  effects(dt);
+  tickContacts(dt);
+  if (strikeEvent && c.hp) strike(...strikeEvent, axes[0]);
+  lastBlade = axes[0];
+  if (!boss.hp) state.won = true;
+}
+function updateCamera(real: number) {
+  const enemy = aim();
+  const close = director.update(
     real,
+    p,
+    state.yaw,
+    state.pitch,
+    p.y - height(p.x, p.z),
+    enemy?.p,
+    !!c.hp && !state.won && !!enemy && enemy.p.distanceTo(p) < 4.8,
+    c.hp && !state.won && c.kind === 5 ? c.progress : 0,
+    player,
   );
-  const pitch = state.pitch + 0.52 * cinema,
-    angle = state.yaw + cinema * 1.28;
-  const focus = p.clone();
-  focus.y += 1.37 - 0.58 * (state.air + lift);
-  const ray = new V(
-    Math.sin(angle) * Math.cos(pitch),
-    Math.sin(pitch),
-    Math.cos(angle) * Math.cos(pitch),
-  );
-  const obstruction = world.castRay(
-    new R.Ray(focus, ray),
-    5.4,
-    true,
-    R.QueryFilterFlags.EXCLUDE_SENSORS,
-  );
-  camera.position
-    .copy(focus)
-    .addScaledVector(
-      ray,
-      Math.min(
-        5.18 + cinema * 4,
-        obstruction ? Math.max(0.55, obstruction.timeOfImpact - 0.16) : 8,
-      ),
-    );
-  camera.position.y =
-    Math.max(
-      height(camera.position.x, camera.position.z) + 0.36,
-      camera.position.y,
-    ) +
-    shake * (Math.random() - 0.5);
-  const close = ult && c.progress > 0 && c.progress < 0.41;
-  document.body.classList.toggle("cutin", close);
-  if (close) {
-    const t = c.progress / 0.41,
-      face = player.face(),
-      d = 0.54 - 0.3 * Math.sin(Math.PI * t);
-    const view = new V((t - 0.5) * 0.29, 0.032 - 0.04 * t, d).applyQuaternion(
-      player.gaze(),
-    );
-    camera.position.copy(face).add(view);
-    focus.copy(face).addScaledVector(up, 0.009);
-  }
-  camera.lookAt(focus);
-  twilight.visible = close;
+  twilight.visible = !!close;
   if (close) {
     twilight.position
-      .copy(focus)
-      .addScaledVector(focus.clone().sub(camera.position).normalize(), 0.28);
+      .copy(close)
+      .addScaledVector(close.clone().sub(camera.position).normalize(), 0.28);
     twilight.quaternion.copy(camera.quaternion);
   }
-  camera.updateMatrixWorld();
   sun.target.position.copy(p);
   sun.position.copy(p).add(new V(-12, 20, 9));
-  effects(dt);
-  field();
 }
 export function loop(update: () => void) {
-  if (import.meta.env.DEV && location.search === "?test") {
+  if (
+    import.meta.env.DEV &&
+    (location.search === "?test" || location.search === "?lab")
+  ) {
     step(0.016);
     render();
     update();
     Object.assign(window, {
       update,
-      game: { player, step, p, c, state, foes, boss, action },
+      game: {
+        player,
+        step,
+        p,
+        c,
+        state,
+        foes,
+        boss,
+        action,
+        director,
+        traces,
+        world,
+        resetEncounter,
+        wall: (rear = false) => {
+          const o = world.createCollider(
+            R.ColliderDesc.cuboid(2, 3, 0.12).setTranslation(
+              0,
+              1,
+              rear ? 2.25 : -1,
+            ),
+          );
+          world.step();
+          return o;
+        },
+        get freeze() {
+          return freeze;
+        },
+      },
+      render_game_to_text: () =>
+        JSON.stringify({
+          p: p.toArray(),
+          hp: c.hp,
+          target: foes[0].hp,
+          combo: c.combo,
+          attack: c.id,
+          clip: c.plan.clip,
+          elapsed: c.elapsed,
+          trail: c.trail,
+          freeze,
+          axes: "Y up, -Z forward",
+        }),
+      advanceTime: (ms: number) => {
+        step(ms / 1000);
+        update();
+        render();
+      },
     });
+    if (location.search === "?lab")
+      void import("./lab").then(({ mount }) => mount());
     return;
   }
   let last = performance.now(),
     ui = 0;
   function frame(now: number) {
-    const dt = Math.min(0.067, (now - last) / 1000);
-    last = now;
+    const dt = frameSeconds(last, now);
+    last = Math.max(last, now);
     if (!state.menu) {
       const n = Math.max(1, Math.ceil(dt * 60));
       for (let i = 0; i < n; i++) step(dt / n);
@@ -409,4 +538,37 @@ export function loop(update: () => void) {
     requestAnimationFrame(frame);
   }
   frame(last);
+}
+// The lab always rewinds through the same simulation as the game. No
+// state is loaded from a remote source, nor is the lab bundled in production.
+export function resetEncounter(distance = 1.87) {
+  if (!import.meta.env.DEV) return;
+  state.yaw = state.air = 0;
+  state.pitch = 0.118;
+  state.won = false;
+  pause("");
+  effects(3);
+  resetContacts();
+  vfxGroup.visible = true;
+  traces.forEach((t) => t.clear());
+  lastBlade = undefined;
+  p.set(0, 0, 0);
+  player.root.rotation.y = 0;
+  time.value = vy = land = freeze = lastEcho = speed = 0;
+  Object.assign(c, new Combat());
+  director.reset();
+  foes.forEach((e, i) => {
+    e.hp = e.max;
+    e.hits = e.cool = e.pattern = 0;
+    e.p.copy(e.home);
+    e.model.root.visible = i === 0;
+    e.model.root.scale.setScalar([0.88, 0.94, 1.92][e.type]);
+    e.model.root.rotation.y = Math.PI;
+    e.set("idle");
+  });
+  foes[0].p.set(0, height(0, -distance), -distance);
+  player.animate(0, 0, 0, 0, 0, false, 0, 0, 0, 0, 0);
+  player.settle();
+  step(0.016);
+  step(0.1);
 }

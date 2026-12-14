@@ -154,84 +154,50 @@ export function pillars(p: T.Vector3, r: number) {
     return true;
   });
 }
-export function trail(b: T.Group) {
-  const positions = new Float32Array(72),
-    g = new T.BufferGeometry(),
-    idx: number[] = [],
-    col: number[] = [];
-  for (let i = 0; i < 12; i++) {
-    const k = i * 2,
-      f = (1 - i / 12) ** 2;
-    col.push(0, 0.15 * f, 0.49 * f, 0.32 * f, 1.21 * f, 2.36 * f);
-    if (i) idx.push(k - 2, k - 1, k, k, k - 1, k + 1);
-  }
-  g.setAttribute("position", new T.BufferAttribute(positions, 3));
-  g.setAttribute("color", new T.Float32BufferAttribute(col, 3));
-  g.setIndex(idx);
-  const m = new T.Mesh(
-    g,
-    new T.MeshBasicMaterial({
-      vertexColors: true,
-      side: T.DoubleSide,
-      transparent: true,
-      depthWrite: false,
-      blending: T.AdditiveBlending,
-    }),
-  );
-  m.frustumCulled = false;
-  scene.add(m);
-  let count = 0;
-  return (active: boolean) => {
-    if (!active) {
-      m.visible = false;
-      count = 0;
-      return;
-    }
-    positions.copyWithin(6, 0, 66);
-    b.localToWorld(new V(0, 0.25, 0)).toArray(positions);
-    b.localToWorld(new V(0, 0.96, 0)).toArray(positions, 3);
-    count = Math.min(12, count + 1);
-    g.setDrawRange(0, 6 * (count - 1));
-    m.visible = count > 1;
-    g.attributes.position.needsUpdate = true;
-  };
-}
+// Freeze bone transforms, not the 3D vertices. The shared source geometry and
+// inverse bind matrices remain read-only. Dispose only the snapshot textures.
+const ghosts = new Set<T.Group>();
+const ghostMaterial = new T.MeshBasicMaterial({
+  color: 0x62dcff,
+  transparent: true,
+  blending: T.AdditiveBlending,
+  depthWrite: false,
+});
 export function echo(root: T.Object3D) {
-  const vertices: number[] = [],
-    indices: number[] = [];
+  if (ghosts.size >= (quality ? 3 : 1)) return;
+  const snap = new T.Group(),
+    mat = ghostMaterial.clone();
+  const skeletons = new Map<T.Skeleton, T.Skeleton>();
+  mat.opacity = 0.19;
   root.traverse((o) => {
-    if (!(o instanceof T.SkinnedMesh) || !o.geometry.index) return;
-    o.skeleton.update();
-    const v = new V(),
-      idx = o.geometry.index,
-      base = vertices.length / 3;
-    for (let i = 0; i < o.geometry.attributes.position.count; i++) {
-      o.getVertexPosition(i, v);
-      v.applyMatrix4(o.matrixWorld);
-      vertices.push(v.x, v.y, v.z);
+    if (!(o instanceof T.SkinnedMesh) || !o.visible) return;
+    if (quality === 0 && !/Body|Hair|Face/i.test(o.name)) return;
+    let frozen = skeletons.get(o.skeleton);
+    if (!frozen) {
+      const bones = o.skeleton.bones.map((b: T.Bone) => {
+        const out = new T.Bone();
+        out.matrixWorld.copy(b.matrixWorld);
+        return out;
+      });
+      frozen = new T.Skeleton(bones, o.skeleton.boneInverses);
+      skeletons.set(o.skeleton, frozen);
     }
-    for (let i = 0; i < idx.count; i++) indices.push(base + idx.getX(i));
+    const m = new T.SkinnedMesh(o.geometry, mat);
+    m.bind(frozen, o.bindMatrix);
+    m.matrix.copy(o.matrixWorld);
+    m.matrixAutoUpdate = false;
+    m.frustumCulled = false;
+    snap.add(m);
   });
-  const geo = new T.BufferGeometry();
-  geo.setAttribute("position", new T.Float32BufferAttribute(vertices, 3));
-  geo.setIndex(indices);
-  const mesh = new T.Mesh(
-    geo,
-    new T.MeshBasicMaterial({
-      color: 0x64dfff,
-      transparent: true,
-      opacity: 0.27,
-      blending: T.AdditiveBlending,
-      depthWrite: false,
-    }),
-  );
-  scene.add(mesh);
+  ghosts.add(snap);
+  scene.add(snap);
   fx.push((dt) => {
-    mesh.material.opacity -= dt * 0.91;
-    if (mesh.material.opacity > 0) return false;
-    scene.remove(mesh);
-    geo.dispose();
-    mesh.material.dispose();
+    mat.opacity -= dt * 0.86;
+    if (mat.opacity > 0) return false;
+    skeletons.forEach((s) => s.dispose());
+    ghosts.delete(snap);
+    scene.remove(snap);
+    mat.dispose();
     return true;
   });
 }
@@ -287,8 +253,9 @@ export function number(p: T.Vector3, n: number, red = false) {
   div.textContent = String(n);
   div.style.color = red ? "#ff7866" : n >= 100 ? "#ffe395" : "white";
   const pt = p.clone();
-  pt.y += 1.76;
-  const dx = ((lane++ % 3) - 1) * 48;
+  pt.y += 1.85;
+  const dx = 48 + (lane++ % 3) * 17;
+  Object.assign(div.style, project(pt));
   let t = 0;
   fx.push((dt) => {
     t += dt;

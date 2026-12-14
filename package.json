@@ -1,6 +1,6 @@
 {
   "name": "project-elysia",
-  "version": "0.2.0",
+  "version": "0.5.2",
   "description": "",
   "directories": {
     "doc": "docs"
@@ -10,7 +10,10 @@
     "dev": "vite",
     "build": "tsc && vite build",
     "smoke": "node smoke.mjs",
-    "capture": "node capture.mjs"
+    "capture": "node capture.mjs",
+    "quality": "node tools/quality.mjs docs/quality/current --full && node tools/studio-test.mjs",
+    "sequence": "node tools/sequence.mjs",
+    "integration": "node tools/integration.mjs"
   },
   "keywords": [],
   "author": "",

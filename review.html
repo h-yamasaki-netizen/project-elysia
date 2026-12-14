@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#0a1425" />
+    <link rel="icon" href="data:," />
+    <title>初段の比較 ｜ PROJECT ELYSIA</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font-family: system-ui, "Yu Gothic", sans-serif;
+        color: #ecf1fb;
+        background:
+          radial-gradient(ellipse at 75% 0, #173356, transparent 60%),
+          linear-gradient(130deg, #101e35, #070f20);
+        min-height: 100vh;
+      }
+      main {
+        width: min(96%, 1470px);
+        margin: auto;
+        padding: 0 2.5vw 30px;
+      }
+      nav,
+      .head,
+      .bar,
+      .row,
+      .key,
+      figcaption,
+      .numbers {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      nav {
+        padding: 20px 0;
+        border-bottom: 1px solid #7997c744;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        color: #f7dd9e;
+        font: 16px Georgia;
+        letter-spacing: 0.23em;
+      }
+      nav svg {
+        width: 26px;
+        height: 34px;
+      }
+      a,
+      button,
+      select {
+        font: inherit;
+        color: inherit;
+        cursor: pointer;
+      }
+      a {
+        text-decoration: none;
+        font-size: 14px;
+      }
+      nav a:last-child {
+        color: #0d233e;
+        background: #ffedc4;
+        border-radius: 22px;
+        padding: 9px 20px;
+      }
+      button,
+      select {
+        border: 1px solid #9dbde83d;
+        border-radius: 24px;
+        min-height: 39px;
+        background: #132741;
+        padding: 6px 17px;
+        color: #c4d4eb;
+      }
+      button:hover,
+      button[aria-pressed="true"] {
+        color: #fff;
+        background: #32557b;
+      }
+      button:focus-visible,
+      a:focus-visible,
+      input:focus-visible {
+        outline: 2px solid #f9db8a;
+      }
+      .head {
+        margin: clamp(18px, 4.4vh, 52px) 0 16px;
+        align-items: end;
+      }
+      small,
+      figcaption span,
+      .stat {
+        color: #a5bad7;
+        font-size: 12px;
+        letter-spacing: 0.12em;
+      }
+      h1 {
+        font:
+          500 clamp(22px, 2.15vw, 36px) Georgia,
+          "Yu Mincho",
+          serif;
+        letter-spacing: 0.1em;
+        margin: 7px 0 0;
+      }
+      .key {
+        gap: 4px;
+        background: #0913278c;
+        padding: 4px;
+        border-radius: 30px;
+      }
+      .key button {
+        background: transparent;
+        min-height: 34px;
+        border: none;
+        font-size: 14px;
+      }
+      .key button[aria-pressed="true"] {
+        color: #102440;
+        background: #94e3f6;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1.1vw;
+      }
+      figure {
+        margin: 0;
+        border: 1px solid #90a8c655;
+        background: #0b172a;
+        border-radius: 12px;
+        overflow: hidden;
+      }
+      #now {
+        border-color: #72e1fc99;
+      }
+      figcaption {
+        font-size: 14px;
+        padding: 12px 17px;
+        letter-spacing: 0.07em;
+      }
+      #now figcaption {
+        color: #aff3ff;
+      }
+      img {
+        display: block;
+        width: 100%;
+        aspect-ratio: 16/9;
+        background: #0d1e33;
+      }
+      .bar {
+        margin: 16px 0 7px;
+      }
+      .stat {
+        font:
+          15px ui-monospace,
+          monospace;
+        color: #b2edfa;
+      }
+      #go {
+        font-weight: 600;
+        background: #e6f6ff;
+        color: #12243d;
+        min-width: 102px;
+      }
+      .row {
+        justify-content: start;
+        gap: 7px;
+        font-size: 14px;
+      }
+      #time {
+        font:
+          18px ui-monospace,
+          monospace;
+      }
+      .track {
+        position: relative;
+        margin: 0 10px;
+      }
+      #seek {
+        display: block;
+        width: calc(100% + 20px);
+        margin: 0 -10px;
+        cursor: grab;
+        accent-color: #87e6fc;
+        height: 32px;
+        touch-action: pan-y;
+      }
+      .numbers {
+        color: #90a8c8;
+        font-size: 12px;
+        font-variant-numeric: tabular-nums;
+      }
+      .notes {
+        margin-top: 24px;
+        border-top: 1px solid #7792bd44;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 24px;
+        color: #adbfd7;
+        font-size: 13px;
+        line-height: 1.8;
+      }
+      .notes b {
+        display: block;
+        color: #f0dfbc;
+        font-size: 14px;
+        letter-spacing: 0.09em;
+        font-weight: 500;
+      }
+      @media (max-width: 740px) {
+        main {
+          padding: 0 2vw 18px;
+        }
+        nav {
+          padding: 10px 0;
+        }
+        .brand {
+          font-size: 12px;
+          letter-spacing: 0.08em;
+          gap: 4px;
+        }
+        .brand svg {
+          width: 19px;
+        }
+        nav a {
+          font-size: 12px;
+        }
+        nav a:last-child {
+          padding: 7px 12px;
+        }
+        .head {
+          margin: 12px 0;
+        }
+        .head small {
+          display: none;
+        }
+        .head h1 {
+          font-size: 18px;
+          letter-spacing: 0.03em;
+        }
+        .key button {
+          padding: 6px 10px;
+          font-size: 12px;
+          min-height: 30px;
+        }
+        figcaption {
+          font-size: 12px;
+          padding: 7px 11px;
+        }
+        .stat,
+        figcaption span {
+          font-size: 11px;
+        }
+        .bar {
+          flex-wrap: wrap;
+          margin: 11px 0 2px;
+          gap: 7px;
+        }
+        #go {
+          min-width: 72px;
+        }
+        #time {
+          font-size: 14px;
+        }
+        .row {
+          gap: 4px;
+          font-size: 12px;
+        }
+        button,
+        select {
+          padding: 5px 10px;
+          min-height: 34px;
+        }
+        .notes {
+          gap: 10px;
+          font-size: 12px;
+          display: block;
+          margin-top: 12px;
+        }
+        .notes b {
+          font-size: 13px;
+        }
+      }
+      @media (max-aspect-ratio: 1/1) {
+        .grid {
+          grid-template-columns: 1fr;
+          gap: 9px;
+        }
+        .head {
+          align-items: center;
+        }
+        .key {
+          gap: 0;
+        }
+      }
+      @media (max-height: 520px) and (orientation: landscape) {
+        main {
+          max-width: 152vh;
+          width: 95%;
+          padding: 0;
+        }
+        nav {
+          padding: 4px 0;
+        }
+        .head {
+          margin: 6px 0;
+        }
+        .head small,
+        .notes {
+          display: none;
+        }
+        .head h1 {
+          margin: 0;
+          font-size: 17px;
+        }
+        .key {
+          padding: 0;
+        }
+        figcaption {
+          padding: 4px 11px;
+        }
+        .bar {
+          margin: 6px 0 0;
+        }
+        .key button,
+        button,
+        select {
+          min-height: 28px;
+          font-size: 12px;
+          padding: 4px 12px;
+        }
+        nav a:last-child {
+          padding: 6px 15px;
+        }
+        nav svg {
+          height: 25px;
+        }
+        #seek {
+          height: 24px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <nav>
+        <div class="brand">
+          <svg
+            viewBox="0 0 28 36"
+            fill="none"
+            stroke="currentColor"
+            aria-hidden="true"
+          >
+            <path d="M14 1 24 18 14 35 4 18z" />
+            <path
+              fill="currentColor"
+              d="M14 7 16 16 27 18 16 20 14 29 12 20 1 18 12 16z"
+            /></svg
+          >PROJECT ELYSIA
+        </div>
+        <div class="row">
+          <a href="studio.html">キャラクター</a><a href="./">ゲームへ ↗</a>
+        </div>
+      </nav>
+      <div class="head">
+        <div>
+          <small>COMBAT STUDY　 /　 01</small>
+          <h1>通常攻撃の初段</h1>
+        </div>
+        <div class="key">
+          <button id="side" aria-pressed="true">固定視点</button
+          ><button id="play" aria-pressed="false">追従カメラ</button>
+        </div>
+      </div>
+      <div class="grid">
+        <figure id="old">
+          <figcaption>
+            改修前 <span>v0.2.0</span><span class="stat"></span>
+          </figcaption>
+          <img alt="改修前の戦闘フレーム" />
+        </figure>
+        <figure id="now">
+          <figcaption>
+            改修後 <span>v0.5.2</span><span class="stat"></span>
+          </figcaption>
+          <img alt="改修後の戦闘フレーム" />
+        </figure>
+      </div>
+      <div class="bar">
+        <div class="row">
+          <button id="go">▶ 再生</button
+          ><button aria-label="前のコマ" id="prev">◀</button
+          ><button aria-label="次のコマ" id="next">▶</button
+          ><select id="rate" aria-label="再生速度">
+            <option value=".25">0.25×</option>
+            <option value=".5" selected>0.5×</option>
+            <option value="1">1×</option>
+          </select>
+        </div>
+        <div class="row">
+          <span id="phase"></span><output id="time"></output>
+        </div>
+      </div>
+      <div class="track">
+        <input
+          id="seek"
+          type="range"
+          min="0"
+          max="11"
+          step="1"
+          value="4"
+          aria-label="比較するコマ"
+        />
+        <div class="numbers">
+          <span>0 ms</span><span>入力からの経過時間</span><span>917 ms</span>
+        </div>
+      </div>
+      <div class="notes">
+        <p>
+          <b>01　踏み込み</b
+          >右足が接地するまでの腰と肩のひねりを、横から比較できます。
+        </p>
+        <p>
+          <b>02　命中</b>改修後の打点は258 ms。命中後の49
+          msは動作が止まり、時間表示は進みます。
+        </p>
+        <p>
+          <b>03　振り抜きと復帰</b
+          >両画面とも同じ入力で撮影したゲームの連番です。固定視点は12枚、追従カメラは7枚で再生します。
+        </p>
+      </div>
+    </main>
+    <script type="module" src="/src/review.ts"></script>
+  </body>
+</html>
