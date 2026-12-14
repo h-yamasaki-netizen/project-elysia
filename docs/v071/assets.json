@@ -227,7 +227,7 @@
  },
  "Master": {
   "file": "Serena071-Master.glb",
-  "sha256": "67ad4b318345be7a4eaf2903b4c5879a4b0ea81f2ffca97939c78d8f1c4e1034",
+  "sha256": "4efa8ad3f9ae9736c5edce355cd35334723817c17cbc928c29ef21fcd653badb",
   "bytes": 15842544,
   "bufferBytes": 12861601,
   "images": [
@@ -353,7 +353,7 @@
  },
  "Game": {
   "file": "Serena071-Game.glb",
-  "sha256": "da567c5b31dbce13811c37471d2124b224d78afda9b6f6bec6b4a810433a92ac",
+  "sha256": "e0a1f9e219ffebdb2e204bf4307d28eaf35fc097d577b0c24ee31d1ee1187e28",
   "bytes": 6720988,
   "bufferBytes": 5342293,
   "images": [

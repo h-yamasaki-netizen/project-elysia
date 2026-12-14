@@ -1,0 +1,958 @@
+{
+ "Game": {
+  "Grip-0": {
+   "right": {
+    "glove": {
+     "Hand": 0,
+     "Index": 0,
+     "Middle": 0,
+     "Ring": 0,
+     "Little": 0,
+     "Thumb": 0
+    },
+    "digits": {
+     "Index-Middle": 0,
+     "Index-Ring": 0,
+     "Index-Little": 0,
+     "Index-Thumb": 0,
+     "Middle-Ring": 0,
+     "Middle-Little": 0,
+     "Middle-Thumb": 0,
+     "Ring-Little": 0,
+     "Ring-Thumb": 0,
+     "Little-Thumb": 0
+    },
+    "fabric": {
+     "UpperArm-Capelet": 71,
+     "UpperArm-Hair_Temples": 0,
+     "UpperArm-Hair_Mantle": 0,
+     "LowerArm-Capelet": 0,
+     "LowerArm-Hair_Temples": 0,
+     "LowerArm-Hair_Mantle": 0,
+     "Hand-Capelet": 0,
+     "Hand-Hair_Temples": 0,
+     "Hand-Hair_Mantle": 0
+    }
+   },
+   "left": {
+    "glove": {
+     "Hand": 0,
+     "Index": 0,
+     "Middle": 0,
+     "Ring": 0,
+     "Little": 0,
+     "Thumb": 0
+    },
+    "digits": {
+     "Index-Middle": 0,
+     "Index-Ring": 0,
+     "Index-Little": 0,
+     "Index-Thumb": 0,
+     "Middle-Ring": 0,
+     "Middle-Little": 0,
+     "Middle-Thumb": 0,
+     "Ring-Little": 0,
+     "Ring-Thumb": 0,
+     "Little-Thumb": 0
+    },
+    "fabric": {
+     "UpperArm-Capelet": 71,
+     "UpperArm-Hair_Temples": 0,
+     "UpperArm-Hair_Mantle": 0,
+     "LowerArm-Capelet": 0,
+     "LowerArm-Hair_Temples": 0,
+     "LowerArm-Hair_Mantle": 0,
+     "Hand-Capelet": 0,
+     "Hand-Hair_Temples": 0,
+     "Hand-Hair_Mantle": 0
+    }
+   }
+  },
+  "run-11": {
+   "right": {
+    "glove": {
+     "Hand": 0,
+     "Index": 0,
+     "Middle": 0,
+     "Ring": 0,
+     "Little": 0,
+     "Thumb": 0
+    },
+    "digits": {
+     "Index-Middle": 0,
+     "Index-Ring": 0,
+     "Index-Little": 0,
+     "Index-Thumb": 0,
+     "Middle-Ring": 0,
+     "Middle-Little": 0,
+     "Middle-Thumb": 0,
+     "Ring-Little": 0,
+     "Ring-Thumb": 0,
+     "Little-Thumb": 0
+    },
+    "fabric": {
+     "UpperArm-Capelet": 36,
+     "UpperArm-Hair_Temples": 0,
+     "UpperArm-Hair_Mantle": 0,
+     "LowerArm-Capelet": 0,
+     "LowerArm-Hair_Temples": 0,
+     "LowerArm-Hair_Mantle": 0,
+     "Hand-Capelet": 0,
+     "Hand-Hair_Temples": 0,
+     "Hand-Hair_Mantle": 0
+    }
+   },
+   "left": {
+    "glove": {
+     "Hand": 0,
+     "Index": 0,
+     "Middle": 0,
+     "Ring": 0,
+     "Little": 0,
+     "Thumb": 0
+    },
+    "digits": {
+     "Index-Middle": 0,
+     "Index-Ring": 0,
+     "Index-Little": 0,
+     "Index-Thumb": 0,
+     "Middle-Ring": 0,
+     "Middle-Little": 0,
+     "Middle-Thumb": 0,
+     "Ring-Little": 0,
+     "Ring-Thumb": 0,
+     "Little-Thumb": 0
+    },
+    "fabric": {
+     "UpperArm-Capelet": 38,
+     "UpperArm-Hair_Temples": 0,
+     "UpperArm-Hair_Mantle": 0,
+     "LowerArm-Capelet": 0,
+     "LowerArm-Hair_Temples": 0,
+     "LowerArm-Hair_Mantle": 0,
+     "Hand-Capelet": 0,
+     "Hand-Hair_Temples": 0,
+     "Hand-Hair_Mantle": 0
+    }
+   }
+  },
+  "run-35": {
+   "right": {
+    "glove": {
+     "Hand": 0,
+     "Index": 0,
+     "Middle": 0,
+     "Ring": 0,
+     "Little": 0,
+     "Thumb": 0
+    },
+    "digits": {
+     "Index-Middle": 0,
+     "Index-Ring": 0,
+     "Index-Little": 0,
+     "Index-Thumb": 0,
+     "Middle-Ring": 0,
+     "Middle-Little": 0,
+     "Middle-Thumb": 0,
+     "Ring-Little": 0,
+     "Ring-Thumb": 0,
+     "Little-Thumb": 0
+    },
+    "fabric": {
+     "UpperArm-Capelet": 37,
+     "UpperArm-Hair_Temples": 0,
+     "UpperArm-Hair_Mantle": 0,
+     "LowerArm-Capelet": 0,
+     "LowerArm-Hair_Temples": 0,
+     "LowerArm-Hair_Mantle": 0,
+     "Hand-Capelet": 0,
+     "Hand-Hair_Temples": 0,
+     "Hand-Hair_Mantle": 0
+    }
+   },
+   "left": {
+    "glove": {
+     "Hand": 0,
+     "Index": 0,
+     "Middle": 0,
+     "Ring": 0,
+     "Little": 0,
+     "Thumb": 0
+    },
+    "digits": {
+     "Index-Middle": 0,
+     "Index-Ring": 0,
+     "Index-Little": 0,
+     "Index-Thumb": 0,
+     "Middle-Ring": 0,
+     "Middle-Little": 0,
+     "Middle-Thumb": 0,
+     "Ring-Little": 0,
+     "Ring-Thumb": 0,
+     "Little-Thumb": 0
+    },
+    "fabric": {
+     "UpperArm-Capelet": 36,
+     "UpperArm-Hair_Temples": 0,
+     "UpperArm-Hair_Mantle": 0,
+     "LowerArm-Capelet": 0,
+     "LowerArm-Hair_Temples": 0,
+     "LowerArm-Hair_Mantle": 0,
+     "Hand-Capelet": 0,
+     "Hand-Hair_Temples": 0,
+     "Hand-Hair_Mantle": 0
+    }
+   }
+  },
+  "strike01-2": {
+   "right": {
+    "glove": {
+     "Hand": 0,
+     "Index": 0,
+     "Middle": 0,
+     "Ring": 0,
+     "Little": 0,
+     "Thumb": 0
+    },
+    "digits": {
+     "Index-Middle": 0,
+     "Index-Ring": 0,
+     "Index-Little": 0,
+     "Index-Thumb": 0,
+     "Middle-Ring": 0,
+     "Middle-Little": 0,
+     "Middle-Thumb": 0,
+     "Ring-Little": 0,
+     "Ring-Thumb": 0,
+     "Little-Thumb": 0
+    },
+    "fabric": {
+     "UpperArm-Capelet": 35,
+     "UpperArm-Hair_Temples": 0,
+     "UpperArm-Hair_Mantle": 0,
+     "LowerArm-Capelet": 0,
+     "LowerArm-Hair_Temples": 0,
+     "LowerArm-Hair_Mantle": 0,
+     "Hand-Capelet": 0,
+     "Hand-Hair_Temples": 0,
+     "Hand-Hair_Mantle": 0
+    }
+   },
+   "left": {
+    "glove": {
+     "Hand": 0,
+     "Index": 0,
+     "Middle": 0,
+     "Ring": 0,
+     "Little": 0,
+     "Thumb": 0
+    },
+    "digits": {
+     "Index-Middle": 0,
+     "Index-Ring": 0,
+     "Index-Little": 0,
+     "Index-Thumb": 0,
+     "Middle-Ring": 0,
+     "Middle-Little": 0,
+     "Middle-Thumb": 0,
+     "Ring-Little": 0,
+     "Ring-Thumb": 0,
+     "Little-Thumb": 0
+    },
+    "fabric": {
+     "UpperArm-Capelet": 34,
+     "UpperArm-Hair_Temples": 0,
+     "UpperArm-Hair_Mantle": 0,
+     "LowerArm-Capelet": 0,
+     "LowerArm-Hair_Temples": 0,
+     "LowerArm-Hair_Mantle": 0,
+     "Hand-Capelet": 0,
+     "Hand-Hair_Temples": 0,
+     "Hand-Hair_Mantle": 0
+    }
+   }
+  },
+  "strike01-17": {
+   "right": {
+    "glove": {
+     "Hand": 0,
+     "Index": 0,
+     "Middle": 0,
+     "Ring": 0,
+     "Little": 0,
+     "Thumb": 0
+    },
+    "digits": {
+     "Index-Middle": 0,
+     "Index-Ring": 0,
+     "Index-Little": 0,
+     "Index-Thumb": 0,
+     "Middle-Ring": 0,
+     "Middle-Little": 0,
+     "Middle-Thumb": 0,
+     "Ring-Little": 0,
+     "Ring-Thumb": 0,
+     "Little-Thumb": 0
+    },
+    "fabric": {
+     "UpperArm-Capelet": 100,
+     "UpperArm-Hair_Temples": 0,
+     "UpperArm-Hair_Mantle": 172,
+     "LowerArm-Capelet": 0,
+     "LowerArm-Hair_Temples": 0,
+     "LowerArm-Hair_Mantle": 0,
+     "Hand-Capelet": 0,
+     "Hand-Hair_Temples": 0,
+     "Hand-Hair_Mantle": 0
+    }
+   },
+   "left": {
+    "glove": {
+     "Hand": 0,
+     "Index": 0,
+     "Middle": 0,
+     "Ring": 0,
+     "Little": 0,
+     "Thumb": 0
+    },
+    "digits": {
+     "Index-Middle": 0,
+     "Index-Ring": 0,
+     "Index-Little": 0,
+     "Index-Thumb": 0,
+     "Middle-Ring": 0,
+     "Middle-Little": 0,
+     "Middle-Thumb": 0,
+     "Ring-Little": 0,
+     "Ring-Thumb": 0,
+     "Little-Thumb": 0
+    },
+    "fabric": {
+     "UpperArm-Capelet": 42,
+     "UpperArm-Hair_Temples": 0,
+     "UpperArm-Hair_Mantle": 0,
+     "LowerArm-Capelet": 0,
+     "LowerArm-Hair_Temples": 0,
+     "LowerArm-Hair_Mantle": 0,
+     "Hand-Capelet": 0,
+     "Hand-Hair_Temples": 0,
+     "Hand-Hair_Mantle": 0
+    }
+   }
+  },
+  "strike01-31": {
+   "right": {
+    "glove": {
+     "Hand": 0,
+     "Index": 0,
+     "Middle": 0,
+     "Ring": 0,
+     "Little": 0,
+     "Thumb": 0
+    },
+    "digits": {
+     "Index-Middle": 0,
+     "Index-Ring": 0,
+     "Index-Little": 0,
+     "Index-Thumb": 0,
+     "Middle-Ring": 0,
+     "Middle-Little": 0,
+     "Middle-Thumb": 0,
+     "Ring-Little": 0,
+     "Ring-Thumb": 0,
+     "Little-Thumb": 0
+    },
+    "fabric": {
+     "UpperArm-Capelet": 136,
+     "UpperArm-Hair_Temples": 0,
+     "UpperArm-Hair_Mantle": 0,
+     "LowerArm-Capelet": 0,
+     "LowerArm-Hair_Temples": 0,
+     "LowerArm-Hair_Mantle": 0,
+     "Hand-Capelet": 0,
+     "Hand-Hair_Temples": 0,
+     "Hand-Hair_Mantle": 0
+    }
+   },
+   "left": {
+    "glove": {
+     "Hand": 0,
+     "Index": 0,
+     "Middle": 0,
+     "Ring": 0,
+     "Little": 0,
+     "Thumb": 0
+    },
+    "digits": {
+     "Index-Middle": 0,
+     "Index-Ring": 0,
+     "Index-Little": 0,
+     "Index-Thumb": 0,
+     "Middle-Ring": 0,
+     "Middle-Little": 0,
+     "Middle-Thumb": 0,
+     "Ring-Little": 0,
+     "Ring-Thumb": 0,
+     "Little-Thumb": 0
+    },
+    "fabric": {
+     "UpperArm-Capelet": 60,
+     "UpperArm-Hair_Temples": 0,
+     "UpperArm-Hair_Mantle": 246,
+     "LowerArm-Capelet": 0,
+     "LowerArm-Hair_Temples": 0,
+     "LowerArm-Hair_Mantle": 0,
+     "Hand-Capelet": 0,
+     "Hand-Hair_Temples": 0,
+     "Hand-Hair_Mantle": 0
+    }
+   }
+  },
+  "strike01-47": {
+   "right": {
+    "glove": {
+     "Hand": 0,
+     "Index": 0,
+     "Middle": 0,
+     "Ring": 0,
+     "Little": 0,
+     "Thumb": 0
+    },
+    "digits": {
+     "Index-Middle": 0,
+     "Index-Ring": 0,
+     "Index-Little": 0,
+     "Index-Thumb": 0,
+     "Middle-Ring": 0,
+     "Middle-Little": 0,
+     "Middle-Thumb": 0,
+     "Ring-Little": 0,
+     "Ring-Thumb": 0,
+     "Little-Thumb": 0
+    },
+    "fabric": {
+     "UpperArm-Capelet": 82,
+     "UpperArm-Hair_Temples": 16,
+     "UpperArm-Hair_Mantle": 0,
+     "LowerArm-Capelet": 0,
+     "LowerArm-Hair_Temples": 0,
+     "LowerArm-Hair_Mantle": 0,
+     "Hand-Capelet": 0,
+     "Hand-Hair_Temples": 0,
+     "Hand-Hair_Mantle": 0
+    }
+   },
+   "left": {
+    "glove": {
+     "Hand": 0,
+     "Index": 0,
+     "Middle": 0,
+     "Ring": 0,
+     "Little": 0,
+     "Thumb": 0
+    },
+    "digits": {
+     "Index-Middle": 0,
+     "Index-Ring": 0,
+     "Index-Little": 0,
+     "Index-Thumb": 0,
+     "Middle-Ring": 0,
+     "Middle-Little": 0,
+     "Middle-Thumb": 0,
+     "Ring-Little": 0,
+     "Ring-Thumb": 0,
+     "Little-Thumb": 0
+    },
+    "fabric": {
+     "UpperArm-Capelet": 40,
+     "UpperArm-Hair_Temples": 0,
+     "UpperArm-Hair_Mantle": 165,
+     "LowerArm-Capelet": 0,
+     "LowerArm-Hair_Temples": 0,
+     "LowerArm-Hair_Mantle": 0,
+     "Hand-Capelet": 0,
+     "Hand-Hair_Temples": 0,
+     "Hand-Hair_Mantle": 0
+    }
+   }
+  }
+ },
+ "Master": {
+  "Grip-0": {
+   "right": {
+    "glove": {
+     "Hand": 6,
+     "Index": 0,
+     "Middle": 0,
+     "Ring": 0,
+     "Little": 0,
+     "Thumb": 0
+    },
+    "digits": {
+     "Index-Middle": 0,
+     "Index-Ring": 0,
+     "Index-Little": 0,
+     "Index-Thumb": 0,
+     "Middle-Ring": 0,
+     "Middle-Little": 0,
+     "Middle-Thumb": 0,
+     "Ring-Little": 0,
+     "Ring-Thumb": 0,
+     "Little-Thumb": 0
+    },
+    "fabric": {
+     "UpperArm-Capelet": 154,
+     "UpperArm-Hair_Temples": 0,
+     "UpperArm-Hair_Mantle": 0,
+     "LowerArm-Capelet": 0,
+     "LowerArm-Hair_Temples": 0,
+     "LowerArm-Hair_Mantle": 0,
+     "Hand-Capelet": 0,
+     "Hand-Hair_Temples": 0,
+     "Hand-Hair_Mantle": 0
+    }
+   },
+   "left": {
+    "glove": {
+     "Hand": 0,
+     "Index": 0,
+     "Middle": 0,
+     "Ring": 0,
+     "Little": 0,
+     "Thumb": 0
+    },
+    "digits": {
+     "Index-Middle": 0,
+     "Index-Ring": 0,
+     "Index-Little": 0,
+     "Index-Thumb": 0,
+     "Middle-Ring": 0,
+     "Middle-Little": 0,
+     "Middle-Thumb": 0,
+     "Ring-Little": 0,
+     "Ring-Thumb": 0,
+     "Little-Thumb": 0
+    },
+    "fabric": {
+     "UpperArm-Capelet": 154,
+     "UpperArm-Hair_Temples": 0,
+     "UpperArm-Hair_Mantle": 0,
+     "LowerArm-Capelet": 0,
+     "LowerArm-Hair_Temples": 0,
+     "LowerArm-Hair_Mantle": 0,
+     "Hand-Capelet": 0,
+     "Hand-Hair_Temples": 0,
+     "Hand-Hair_Mantle": 0
+    }
+   }
+  },
+  "run-11": {
+   "right": {
+    "glove": {
+     "Hand": 6,
+     "Index": 0,
+     "Middle": 0,
+     "Ring": 0,
+     "Little": 0,
+     "Thumb": 0
+    },
+    "digits": {
+     "Index-Middle": 0,
+     "Index-Ring": 0,
+     "Index-Little": 0,
+     "Index-Thumb": 0,
+     "Middle-Ring": 0,
+     "Middle-Little": 0,
+     "Middle-Thumb": 0,
+     "Ring-Little": 0,
+     "Ring-Thumb": 0,
+     "Little-Thumb": 0
+    },
+    "fabric": {
+     "UpperArm-Capelet": 92,
+     "UpperArm-Hair_Temples": 0,
+     "UpperArm-Hair_Mantle": 0,
+     "LowerArm-Capelet": 0,
+     "LowerArm-Hair_Temples": 0,
+     "LowerArm-Hair_Mantle": 0,
+     "Hand-Capelet": 0,
+     "Hand-Hair_Temples": 0,
+     "Hand-Hair_Mantle": 0
+    }
+   },
+   "left": {
+    "glove": {
+     "Hand": 0,
+     "Index": 0,
+     "Middle": 0,
+     "Ring": 0,
+     "Little": 0,
+     "Thumb": 0
+    },
+    "digits": {
+     "Index-Middle": 0,
+     "Index-Ring": 0,
+     "Index-Little": 0,
+     "Index-Thumb": 0,
+     "Middle-Ring": 0,
+     "Middle-Little": 0,
+     "Middle-Thumb": 0,
+     "Ring-Little": 0,
+     "Ring-Thumb": 0,
+     "Little-Thumb": 0
+    },
+    "fabric": {
+     "UpperArm-Capelet": 84,
+     "UpperArm-Hair_Temples": 0,
+     "UpperArm-Hair_Mantle": 0,
+     "LowerArm-Capelet": 0,
+     "LowerArm-Hair_Temples": 0,
+     "LowerArm-Hair_Mantle": 0,
+     "Hand-Capelet": 0,
+     "Hand-Hair_Temples": 0,
+     "Hand-Hair_Mantle": 0
+    }
+   }
+  },
+  "run-35": {
+   "right": {
+    "glove": {
+     "Hand": 6,
+     "Index": 0,
+     "Middle": 0,
+     "Ring": 0,
+     "Little": 0,
+     "Thumb": 0
+    },
+    "digits": {
+     "Index-Middle": 0,
+     "Index-Ring": 0,
+     "Index-Little": 0,
+     "Index-Thumb": 0,
+     "Middle-Ring": 0,
+     "Middle-Little": 0,
+     "Middle-Thumb": 0,
+     "Ring-Little": 0,
+     "Ring-Thumb": 0,
+     "Little-Thumb": 0
+    },
+    "fabric": {
+     "UpperArm-Capelet": 88,
+     "UpperArm-Hair_Temples": 0,
+     "UpperArm-Hair_Mantle": 0,
+     "LowerArm-Capelet": 0,
+     "LowerArm-Hair_Temples": 0,
+     "LowerArm-Hair_Mantle": 0,
+     "Hand-Capelet": 0,
+     "Hand-Hair_Temples": 0,
+     "Hand-Hair_Mantle": 0
+    }
+   },
+   "left": {
+    "glove": {
+     "Hand": 0,
+     "Index": 0,
+     "Middle": 0,
+     "Ring": 0,
+     "Little": 0,
+     "Thumb": 0
+    },
+    "digits": {
+     "Index-Middle": 0,
+     "Index-Ring": 0,
+     "Index-Little": 0,
+     "Index-Thumb": 0,
+     "Middle-Ring": 0,
+     "Middle-Little": 0,
+     "Middle-Thumb": 0,
+     "Ring-Little": 0,
+     "Ring-Thumb": 0,
+     "Little-Thumb": 0
+    },
+    "fabric": {
+     "UpperArm-Capelet": 85,
+     "UpperArm-Hair_Temples": 0,
+     "UpperArm-Hair_Mantle": 0,
+     "LowerArm-Capelet": 0,
+     "LowerArm-Hair_Temples": 0,
+     "LowerArm-Hair_Mantle": 0,
+     "Hand-Capelet": 0,
+     "Hand-Hair_Temples": 0,
+     "Hand-Hair_Mantle": 0
+    }
+   }
+  },
+  "strike01-2": {
+   "right": {
+    "glove": {
+     "Hand": 6,
+     "Index": 0,
+     "Middle": 0,
+     "Ring": 0,
+     "Little": 0,
+     "Thumb": 0
+    },
+    "digits": {
+     "Index-Middle": 0,
+     "Index-Ring": 0,
+     "Index-Little": 0,
+     "Index-Thumb": 0,
+     "Middle-Ring": 0,
+     "Middle-Little": 0,
+     "Middle-Thumb": 0,
+     "Ring-Little": 0,
+     "Ring-Thumb": 0,
+     "Little-Thumb": 0
+    },
+    "fabric": {
+     "UpperArm-Capelet": 80,
+     "UpperArm-Hair_Temples": 0,
+     "UpperArm-Hair_Mantle": 0,
+     "LowerArm-Capelet": 0,
+     "LowerArm-Hair_Temples": 0,
+     "LowerArm-Hair_Mantle": 0,
+     "Hand-Capelet": 0,
+     "Hand-Hair_Temples": 0,
+     "Hand-Hair_Mantle": 0
+    }
+   },
+   "left": {
+    "glove": {
+     "Hand": 0,
+     "Index": 0,
+     "Middle": 0,
+     "Ring": 0,
+     "Little": 0,
+     "Thumb": 0
+    },
+    "digits": {
+     "Index-Middle": 0,
+     "Index-Ring": 0,
+     "Index-Little": 0,
+     "Index-Thumb": 0,
+     "Middle-Ring": 0,
+     "Middle-Little": 0,
+     "Middle-Thumb": 0,
+     "Ring-Little": 0,
+     "Ring-Thumb": 0,
+     "Little-Thumb": 0
+    },
+    "fabric": {
+     "UpperArm-Capelet": 80,
+     "UpperArm-Hair_Temples": 0,
+     "UpperArm-Hair_Mantle": 0,
+     "LowerArm-Capelet": 0,
+     "LowerArm-Hair_Temples": 0,
+     "LowerArm-Hair_Mantle": 0,
+     "Hand-Capelet": 0,
+     "Hand-Hair_Temples": 0,
+     "Hand-Hair_Mantle": 0
+    }
+   }
+  },
+  "strike01-17": {
+   "right": {
+    "glove": {
+     "Hand": 6,
+     "Index": 0,
+     "Middle": 0,
+     "Ring": 0,
+     "Little": 0,
+     "Thumb": 0
+    },
+    "digits": {
+     "Index-Middle": 0,
+     "Index-Ring": 0,
+     "Index-Little": 0,
+     "Index-Thumb": 0,
+     "Middle-Ring": 0,
+     "Middle-Little": 0,
+     "Middle-Thumb": 0,
+     "Ring-Little": 0,
+     "Ring-Thumb": 0,
+     "Little-Thumb": 0
+    },
+    "fabric": {
+     "UpperArm-Capelet": 218,
+     "UpperArm-Hair_Temples": 0,
+     "UpperArm-Hair_Mantle": 397,
+     "LowerArm-Capelet": 0,
+     "LowerArm-Hair_Temples": 0,
+     "LowerArm-Hair_Mantle": 0,
+     "Hand-Capelet": 0,
+     "Hand-Hair_Temples": 0,
+     "Hand-Hair_Mantle": 0
+    }
+   },
+   "left": {
+    "glove": {
+     "Hand": 0,
+     "Index": 0,
+     "Middle": 0,
+     "Ring": 0,
+     "Little": 0,
+     "Thumb": 0
+    },
+    "digits": {
+     "Index-Middle": 0,
+     "Index-Ring": 0,
+     "Index-Little": 0,
+     "Index-Thumb": 0,
+     "Middle-Ring": 0,
+     "Middle-Little": 0,
+     "Middle-Thumb": 0,
+     "Ring-Little": 0,
+     "Ring-Thumb": 0,
+     "Little-Thumb": 0
+    },
+    "fabric": {
+     "UpperArm-Capelet": 102,
+     "UpperArm-Hair_Temples": 0,
+     "UpperArm-Hair_Mantle": 0,
+     "LowerArm-Capelet": 0,
+     "LowerArm-Hair_Temples": 0,
+     "LowerArm-Hair_Mantle": 0,
+     "Hand-Capelet": 0,
+     "Hand-Hair_Temples": 0,
+     "Hand-Hair_Mantle": 0
+    }
+   }
+  },
+  "strike01-31": {
+   "right": {
+    "glove": {
+     "Hand": 6,
+     "Index": 0,
+     "Middle": 0,
+     "Ring": 0,
+     "Little": 0,
+     "Thumb": 0
+    },
+    "digits": {
+     "Index-Middle": 0,
+     "Index-Ring": 0,
+     "Index-Little": 0,
+     "Index-Thumb": 0,
+     "Middle-Ring": 0,
+     "Middle-Little": 0,
+     "Middle-Thumb": 0,
+     "Ring-Little": 0,
+     "Ring-Thumb": 0,
+     "Little-Thumb": 0
+    },
+    "fabric": {
+     "UpperArm-Capelet": 276,
+     "UpperArm-Hair_Temples": 0,
+     "UpperArm-Hair_Mantle": 0,
+     "LowerArm-Capelet": 0,
+     "LowerArm-Hair_Temples": 0,
+     "LowerArm-Hair_Mantle": 0,
+     "Hand-Capelet": 0,
+     "Hand-Hair_Temples": 0,
+     "Hand-Hair_Mantle": 0
+    }
+   },
+   "left": {
+    "glove": {
+     "Hand": 0,
+     "Index": 0,
+     "Middle": 0,
+     "Ring": 0,
+     "Little": 0,
+     "Thumb": 0
+    },
+    "digits": {
+     "Index-Middle": 0,
+     "Index-Ring": 0,
+     "Index-Little": 0,
+     "Index-Thumb": 0,
+     "Middle-Ring": 0,
+     "Middle-Little": 0,
+     "Middle-Thumb": 0,
+     "Ring-Little": 0,
+     "Ring-Thumb": 0,
+     "Little-Thumb": 0
+    },
+    "fabric": {
+     "UpperArm-Capelet": 135,
+     "UpperArm-Hair_Temples": 0,
+     "UpperArm-Hair_Mantle": 466,
+     "LowerArm-Capelet": 0,
+     "LowerArm-Hair_Temples": 0,
+     "LowerArm-Hair_Mantle": 0,
+     "Hand-Capelet": 0,
+     "Hand-Hair_Temples": 0,
+     "Hand-Hair_Mantle": 0
+    }
+   }
+  },
+  "strike01-47": {
+   "right": {
+    "glove": {
+     "Hand": 6,
+     "Index": 0,
+     "Middle": 0,
+     "Ring": 0,
+     "Little": 0,
+     "Thumb": 0
+    },
+    "digits": {
+     "Index-Middle": 0,
+     "Index-Ring": 0,
+     "Index-Little": 0,
+     "Index-Thumb": 0,
+     "Middle-Ring": 0,
+     "Middle-Little": 0,
+     "Middle-Thumb": 0,
+     "Ring-Little": 0,
+     "Ring-Thumb": 0,
+     "Little-Thumb": 0
+    },
+    "fabric": {
+     "UpperArm-Capelet": 165,
+     "UpperArm-Hair_Temples": 39,
+     "UpperArm-Hair_Mantle": 0,
+     "LowerArm-Capelet": 0,
+     "LowerArm-Hair_Temples": 0,
+     "LowerArm-Hair_Mantle": 0,
+     "Hand-Capelet": 0,
+     "Hand-Hair_Temples": 0,
+     "Hand-Hair_Mantle": 0
+    }
+   },
+   "left": {
+    "glove": {
+     "Hand": 0,
+     "Index": 0,
+     "Middle": 0,
+     "Ring": 0,
+     "Little": 0,
+     "Thumb": 0
+    },
+    "digits": {
+     "Index-Middle": 0,
+     "Index-Ring": 0,
+     "Index-Little": 0,
+     "Index-Thumb": 0,
+     "Middle-Ring": 0,
+     "Middle-Little": 0,
+     "Middle-Thumb": 0,
+     "Ring-Little": 0,
+     "Ring-Thumb": 0,
+     "Little-Thumb": 0
+    },
+    "fabric": {
+     "UpperArm-Capelet": 101,
+     "UpperArm-Hair_Temples": 0,
+     "UpperArm-Hair_Mantle": 370,
+     "LowerArm-Capelet": 0,
+     "LowerArm-Hair_Temples": 0,
+     "LowerArm-Hair_Mantle": 0,
+     "Hand-Capelet": 0,
+     "Hand-Hair_Temples": 0,
+     "Hand-Hair_Mantle": 0
+    }
+   }
+  }
+ }
+}

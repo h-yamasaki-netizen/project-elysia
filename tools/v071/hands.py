@@ -102,6 +102,10 @@ def articulation():
                 q = a.rotation_difference(parent.inverted() @ b)
                 parent = parent @ q
                 k = h + name + part
+                # Release the thumb pad slightly. A 2° change at the first
+                # joint clears the index and middle glove surfaces in both LODs.
+                if name == "Thumb" and j == 0:
+                    q = Quaternion((0, 0, 1), -s * radians(2)) @ q
                 grip[k] = tuple(q.to_euler("ZXY"))
                 loose[k] = (
                     (0, 0, -s * (0.13 + 0.047 * i) * [1, 1.25, 0.62][j])
@@ -252,4 +256,12 @@ def props(o, s, h, shape):
     x, y, z = local(s, c)
     for i in range(k, len(o.pos)):
         xx, yy, zz = o.pos[i]
-        o.pos[i] = b((x + xx / U - 192 * s, y - yy / U, z + zz / U - (FLOOR - 150)))
+        dx, dy, dz = xx / U - 192 * s, -yy / U, zz / U - (FLOOR - 150)
+        # Flatten the embossed thread under the glove. Keep its colour in the
+        # gaps between fingers, with full relief beyond the palm.
+        r = sqrt(dx * dx + dy * dy)
+        relief = smooth(10.7, 14.6, abs(dz))
+        if r > 3.57 and abs(dz) < 14.6:
+            ratio = mix(3.57 / r, 1.0, relief)
+            dx, dy = dx * ratio, dy * ratio
+        o.pos[i] = b((x + dx, y + dy, z + dz))

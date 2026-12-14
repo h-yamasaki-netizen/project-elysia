@@ -1,0 +1,57 @@
+@import "../body/style.css";
+
+#note {
+  color: var(--secondary);
+  font-size: 12px;
+  line-height: 1.6;
+  margin: 11px 0 0;
+}
+.tabrow button {
+  font-size: 13px;
+}
+@media (min-width: 801px) and (min-height: 561px) {
+  body {
+    height: max(100dvh, 690px);
+  }
+  main {
+    min-height: 0;
+    grid-template-rows: minmax(0, 1fr);
+    margin-top: 15px;
+  }
+  aside {
+    overflow-y: auto;
+    scrollbar-width: thin;
+    padding: 18px 21px;
+  }
+  #stage {
+    min-height: 0;
+  }
+  .segment button {
+    height: 31px;
+  }
+  #views button {
+    height: 36px;
+  }
+  .switch,
+  .slider {
+    margin-top: 12px;
+  }
+  h1 {
+    font-size: 39px;
+  }
+  .segment + .segment {
+    margin-top: 5px;
+  }
+  .section {
+    padding-top: 10px;
+    margin-top: 10px;
+  }
+  .intro p {
+    display: none;
+  }
+}
+@media (max-height: 560px) and (orientation: landscape) {
+  .segment button {
+    padding-inline: 2px;
+  }
+}
