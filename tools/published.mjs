@@ -5,7 +5,7 @@ import assert from "node:assert/strict";
 const base = new URL(process.env.TEST_URL).origin;
 const hash = (data) => createHash("sha256").update(data).digest("hex");
 const errors = [];
-mkdirSync("docs/quality/live", { recursive: true });
+mkdirSync("docs/v06/live", { recursive: true });
 try {
   for (const [route, name, mobile] of [
     ["/studio.html?test", "viewer", false],
@@ -37,6 +37,8 @@ try {
     }
     if (name === "review") {
       await page.locator("#now img").evaluate((o) => o.decode());
+      assert.equal(await page.locator("#time").innerText(), "333 ms");
+      await page.locator("#cross").click();
       assert.equal(await page.locator("#time").innerText(), "500 ms");
       await page.locator("#eclipse").click();
       await page.locator("#now img").evaluate((o) => o.decode());
@@ -47,7 +49,7 @@ try {
       assert.equal(await page.locator("#time").innerText(), "250 ms");
       await page.locator("#next").click();
       assert.equal(await page.locator("#time").innerText(), "333 ms");
-      await page.locator("#eclipse").click();
+      await page.locator("#side").click();
       await page
         .locator("figure:not([hidden]) img")
         .evaluateAll((imgs) => Promise.all(imgs.map((i) => i.decode())));
@@ -72,7 +74,7 @@ try {
       );
     }
     await page.screenshot({
-      path: "docs/quality/live/" + name + ".png",
+      path: "docs/v06/live/" + name + ".png",
       timeout: 210000,
     });
     console.log(route, r.status(), await page.title());
@@ -87,26 +89,32 @@ try {
           .filter((o) => o.isFile())
           .map((o) => "assets/" + o.name),
       ];
-      for (const path of files) {
-        const result = await page.evaluate(
-          async (path) => {
-            const r = await fetch(path, { cache: "force-cache" });
-            const digest = await crypto.subtle.digest(
-              "SHA-256",
-              await r.arrayBuffer(),
+      let current = 0;
+      await Promise.all(
+        Array.from({ length: 5 }, async () => {
+          while (current < files.length) {
+            const path = files[current++];
+            const result = await page.evaluate(
+              async (path) => {
+                const r = await fetch(path, { cache: "force-cache" });
+                const digest = await crypto.subtle.digest(
+                  "SHA-256",
+                  await r.arrayBuffer(),
+                );
+                return {
+                  status: r.status,
+                  hash: Array.from(new Uint8Array(digest), (x) =>
+                    x.toString(16).padStart(2, "0"),
+                  ).join(""),
+                };
+              },
+              "/" + (path === "index.html" ? "" : path),
             );
-            return {
-              status: r.status,
-              hash: Array.from(new Uint8Array(digest), (x) =>
-                x.toString(16).padStart(2, "0"),
-              ).join(""),
-            };
-          },
-          "/" + (path === "index.html" ? "" : path),
-        );
-        assert.equal(result.status, 200);
-        assert.equal(result.hash, hash(readFileSync("dist/" + path)), path);
-      }
+            assert.equal(result.status, 200);
+            assert.equal(result.hash, hash(readFileSync("dist/" + path)), path);
+          }
+        }),
+      );
       console.log("Verified files by SHA-256", files.length);
     }
     await page.close();

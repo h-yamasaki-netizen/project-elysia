@@ -12,7 +12,7 @@ const materialProps = {
   blending: T.AdditiveBlending,
 } as const;
 export type Axis = { base: T.Vector3; tip: T.Vector3 };
-export function axis(blade: T.Group, index: number): Axis {
+export function axis(blade: T.Object3D, index: number): Axis {
   return {
     base: blade.localToWorld(new V(0, 0.092, 0)),
     tip: blade.localToWorld(new V(index === 0 ? -0.093 : 0.093, 0.918, 0)),

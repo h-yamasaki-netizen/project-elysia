@@ -1,7 +1,8 @@
 import * as T from "three";
+import { vesper } from "./vesper";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
-import { V, pi, scene, time } from "../../src/render";
+import { V, pi, scene, time, quality, camera } from "../../src/render";
 const star = (
   (await new GLTFLoader().loadAsync("/star.gltf")).scene.children[0] as T.Mesh
 ).geometry;
@@ -129,6 +130,28 @@ export function enemyModel(type: number) {
   const color = [0x993254, 0x344ea1, 0x4b2977][type],
     glow = [0xff824a, 0x47eaff, 0xffb83b][type];
   root.scale.setScalar([0.88, 0.94, 1.92][type]);
+  const warn = new T.Mesh(
+    new T.RingGeometry(0.9, 1, 64, 3),
+    new T.MeshBasicMaterial({
+      color: 0xff4332,
+      transparent: true,
+      opacity: 0.85,
+      side: T.DoubleSide,
+    }),
+  );
+  warn.rotation.x = -pi / 2;
+  scene.add(warn);
+  warn.visible = false;
+  if (type === 0) {
+    const update = vesper(root);
+    return {
+      root,
+      warn,
+      pose: (_phase: number, hit: boolean, down: boolean, _recoil = 0) =>
+        update(down ? "down" : hit ? "hurt" : "idle", 0, 1, 0),
+      update,
+    };
+  }
   part(chest, helm, navy, 0, 0, 0);
   part(chest, helm, color, 0, 0.31, 0.032, 1.21, 0.87, 1.19);
   part(chest, star, gold, 0, 1.217, -0.461, 0.162);
@@ -236,23 +259,15 @@ export function enemyModel(type: number) {
       "outgoingLight+=vec3(.53,.17,.052);\n#include <opaque_fragment>",
     );
   };
-  const warn = new T.Mesh(
-    new T.RingGeometry(0.9, 1, 64, 3),
-    new T.MeshBasicMaterial({
-      color: 0xff4332,
-      transparent: true,
-      opacity: 0.85,
-      side: T.DoubleSide,
-    }),
-  );
-  warn.rotation.x = -pi / 2;
-  scene.add(warn);
-  warn.visible = false;
   return {
     root,
     warn,
     pose: (phase: number, hit: boolean, down: boolean, recoil = 0) => {
       chest.traverse((o) => {
+        if (o instanceof T.Mesh && o.material === ink)
+          o.visible =
+            quality > 0 ||
+            root.position.distanceToSquared(camera.position) < 144;
         if (o instanceof T.Mesh && o.material !== ink)
           o.material = hit && recoil > 0.68 ? flash : toon;
       });

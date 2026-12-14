@@ -236,6 +236,7 @@ export class Combat {
   hurt = 0;
   iframe = 0;
   queued = false;
+  buffered = false;
   get active() {
     return this.elapsed < this.duration;
   }
@@ -243,6 +244,9 @@ export class Combat {
     return this.active ? this.elapsed / this.duration : 0;
   }
   start(k: number): boolean {
+    // At most one tap in the last 120 ms of a dodge. Consume on exit, never during invulnerability lock.
+    if (this.hp > 0 && k === 0 && this.dodge > 0 && this.dodge <= 0.12000001)
+      this.buffered = true;
     if (
       this.hp <= 0 ||
       this.dodge > 0 ||
@@ -251,7 +255,7 @@ export class Combat {
     )
       return false;
     if (this.active) {
-      if (!k && this.progress > (this.first ? 0.26 : 0.35)) {
+      if (!k && this.progress > (this.first ? 0.16 : 0.28)) {
         if (this.elapsed + 1e-8 >= this.plan.cancel[0]) {
           this.elapsed = this.duration;
           this.queued = false;
@@ -262,6 +266,7 @@ export class Combat {
       return false;
     }
     if (k === 5) this.energy = 0;
+    this.buffered = false;
     this.kind = k;
     this.combo = k ? 0 : this.timeout > 0 ? (this.combo % 5) + 1 : 1;
     this.plan = timeline(k, this.combo);
@@ -284,7 +289,7 @@ export class Combat {
     )
       return false;
     this.duration = 0;
-    this.trail = this.queued = false;
+    this.buffered = this.trail = this.queued = false;
     this.stamina -= 24;
     this.iframe = 0.45;
     this.dodge = dodgeSeconds;
@@ -297,7 +302,7 @@ export class Combat {
     this.iframe = 0.62;
     if (!this.hp) {
       this.duration = 0;
-      this.trail = this.queued = false;
+      this.buffered = this.trail = this.queued = false;
       this.dodge = 0;
     }
     return true;

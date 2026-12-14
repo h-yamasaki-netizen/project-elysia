@@ -18,6 +18,7 @@ export function body(r: number) {
   return world.createCollider(R.ColliderDesc.capsule(0.38, r).setSensor(true));
 }
 export function move(p: T.Vector3, b: R.Collider, d: T.Vector3) {
+  if (d.lengthSq() < 1e-16) return;
   b.setTranslation({ x: p.x, y: p.y + 0.8, z: p.z });
   controller.computeColliderMovement(b, d, R.QueryFilterFlags.EXCLUDE_SENSORS);
   const a = controller.computedMovement();
@@ -782,10 +783,21 @@ for (const [g, list] of batches) {
     }
   }
 }
+// Use a coarser faceted silhouette only for repeated geometry on low.
+const cheapRock = new T.IcosahedronGeometry(1, 0),
+  cheapTrunk = new T.CylinderGeometry(0.56, 1, 1, 6, 1, true);
+const detail: [T.InstancedMesh, T.BufferGeometry, T.BufferGeometry][] = [];
+for (const o of scene.children)
+  if (
+    o instanceof T.InstancedMesh &&
+    (o.geometry === trunk || o.geometry === rock)
+  )
+    detail.push([o, o.geometry, o.geometry === rock ? cheapRock : cheapTrunk]);
 const updateGrove = grove(height, path, channel, trees);
 world.step();
 export function field() {
   updateGrove();
+  for (const [o, g, low] of detail) o.geometry = quality === 0 ? low : g;
   crystal.rotation.y = time.value;
   crystal.position.y = 0.4 * sin(time.value);
   for (const { mesh, x, z, grass, canopy } of patches) {

@@ -81,6 +81,31 @@
       <button data-angle="180">背面</button>
       <button data-angle="face">顔アップ</button>
     </nav>
+    <details id="inspect">
+      <summary>モデル検証</summary>
+      <label
+        >表示<select id="meshView">
+          <option value="solid">通常</option>
+          <option value="wire">ワイヤー</option>
+          <option value="skeleton">骨格</option>
+        </select></label
+      >
+      <label
+        >詳細度<select id="detailLevel">
+          <option value="high">高精細</option>
+          <option value="low">軽量</option>
+        </select></label
+      >
+      <label
+        >表情<select id="expression">
+          <option value="auto">自動</option>
+          <option value="focus">集中</option>
+          <option value="blink">閉眼</option>
+          <option value="smile">微笑</option>
+        </select></label
+      >
+      <a href="/review.html?move=first#design">原画と実画面</a>
+    </details>
     <div id="tools">
       <button
         id="spin"

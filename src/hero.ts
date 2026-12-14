@@ -1,181 +1,114 @@
-import { sculpt } from "../assets/characters/sculpt";
-import { locks } from "../assets/characters/locks";
-import modelURL from "../assets/characters/Serena.vrm?url";
 import * as T from "three";
-import {
-  VRMLoaderPlugin,
-  VRM,
-  VRMHumanBoneName,
-  VRMUtils,
-} from "@pixiv/three-vrm";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
+import modelURL from "../assets/characters/Serena06.glb?url";
 import { V, time, pi } from "./actorContext";
-import { costume } from "../assets/weapons/regalia";
 import { choreography } from "../assets/animations/motion";
-const loader = new GLTFLoader().register(
-  (parser) => new VRMLoaderPlugin(parser),
-);
-const avatar: VRM = (await loader.loadAsync(modelURL)).userData.vrm;
-VRMUtils.removeUnnecessaryVertices(avatar.scene);
+const gltf = await new GLTFLoader().loadAsync(modelURL);
 const flare = { value: 0 };
-const silk = `
-vec3 midnight=vec3(.016,.027,.091),indigo=vec3(.038,.113,.42),sunGold=vec3(1.,.62,.185);
-float x=abs(rest.x),y=rest.y,z=rest.z;
-float edge=y-1.246-x*.29;
-float f=abs(x-.083-(y-1.)*.20);
-col=mix(midnight,indigo,smoothstep(.0,.16,x));
-if(edge>.0) col=mix(vec3(.76,.855,1.),vec3(.93,.965,1.),smoothstep(.0,.04,edge));
-if(y<1.04)col=midnight;
-if(abs(edge)<.007||abs(edge+.022)<.002||abs(y-1.017)<.006||abs(y-1.044)<.003|| (f<.004 && edge<0.&&y>1.04))col=sunGold;
-if(x>.18){col=indigo;if(x>.286)col=midnight;if(abs(x-.284)<.006||abs(x-.311)<.003)col=sunGold;}
-float fold=abs(x-.019-(y-1.037)*.415);
- if(y<1.23&&x<.16&&fold<.012)col=indigo;
- if(y<1.23&&x<.16&&(fold<.002||abs(fold-.014)<.0017))col=sunGold;
- if(x<.014-abs(y-1.15)*.45)col=vec3(.85,.93,1.);
- if(y>1.246&&x<.122)col=midnight;
-`;
-function shade(m: T.Material) {
-  const base = m as T.MeshStandardMaterial & { isOutline?: boolean };
-  if (base.isOutline) return m;
-  const name = m.name;
-  const hair = name.includes("HAIR"),
-    face = name.includes("Face_"),
-    skin = name.includes("SKIN"),
-    iris = name.includes("Iris");
-  const material = new T.MeshLambertMaterial({
-    map: base.map,
-    side: m.side,
-    transparent: m.transparent,
-    alphaTest: m.alphaTest,
-    depthWrite: m.depthWrite,
-  });
-  material.name = name;
-  material.customProgramCacheKey = () => name;
-  material.onBeforeCompile = (s) => {
+function toon(map: T.Texture) {
+  const m = new T.MeshLambertMaterial({ map, side: T.DoubleSide });
+  m.onBeforeCompile = (s) => {
     s.uniforms.flare = flare;
     s.vertexShader =
-      "attribute vec3 design;varying vec3 rest;\n" +
+      "varying vec3 rest;\n" +
       s.vertexShader.replace(
         "#include <begin_vertex>",
-        "#include <begin_vertex>\nrest=design;",
+        "#include <begin_vertex>\nrest=position;",
       );
     s.fragmentShader =
-      "varying vec3 rest;uniform float flare;\n" +
+      "uniform float flare;varying vec3 rest;\n" +
       s.fragmentShader.replace(
         "#include <opaque_fragment>",
         `
  vec3 col=diffuseColor.rgb;
  vec3 wn=inverseTransformDirection(normal,viewMatrix);
- float N=dot(wn,normalize(vec3(-.53,.77,.39)));
+ float n=dot(wn,normalize(vec3(-.47,.78,.46)));
  float rim=pow(1.-abs(dot(normal,normalize(vViewPosition))),3.);
- float shade=.55+.33*smoothstep(-.15,-.1,N)+.15*smoothstep(.5,.55,N);
- ${
-   hair
-     ? `
- float l=sqrt(col.r);
- col=mix(vec3(.174,.155,.349),vec3(.679,.666,.931),smoothstep(.06,.52,l));
- col=mix(vec3(.106,.151,.41),col,smoothstep(.98,1.34,rest.y));
- float halo=rest.y-1.535+.13*abs(rest.x)+.005*sin(rest.x*411.);
- col+=vec3(.19,.17,.14)*(1.-smoothstep(.005,.016,abs(halo)))*smoothstep(.05,.45,l);
- shade=.68+.32*smoothstep(-.34,-.27,N);
- rim*=.46;
- `
-     : ""
+ float lit=.55+.31*smoothstep(-.15,-.04,n)+.14*smoothstep(.39,.45,n);
+ float tile=floor(vMapUv.x*8.)+8.*(3.-floor(vMapUv.y*4.));
+ vec2 p=vec2(abs(rest.x),rest.y);
+ if(tile==14. && p.y>1.185 && p.x>.082){
+   vec2 motif=(p-vec2(.162,1.248))*vec2(24.,53.);
+   float filigree=abs(motif.x)+abs(motif.y);
+   float thread=abs(p.y-1.247+.044*pow(abs(p.x-.158)*8.,1.35));
+   col=mix(col,vec3(.928,.59,.28),.86*max(1.-smoothstep(.041,.105,abs(filigree-.74)),1.-smoothstep(.0002,.0014,thread)));
  }
- ${
-   iris
-     ? `
- vec2 uv=vec2((rest.x-sign(rest.x)*.03925)/.014,(rest.y-1.443)/.0136);
- float r=length(uv),a=atan(uv.x,uv.y);
- float sparks=pow(max(0.,sin(27.*a+1.6*sin(6.*a))),5.)*(.12+.37*pow(abs(cos(a*9.)),4.));
- float filaments=.72+.62*col.b+sparks;
- float light=(1.-smoothstep(-.67,.87,uv.y))*(1.-smoothstep(.745,.97,r))*filaments;
- float ring=1.-smoothstep(.054,.101,abs(r-.56));
- col=mix(vec3(.009,.007,.057),vec3(.011,.22,.79),light*.88);
- col+=vec3(.07,.62,.56)*(1.-smoothstep(-.63,-.15,uv.y))*light;
- col+=ring*vec3(.18,.59,.62)*light;
- col=mix(col,vec3(.006,.006,.042),1.-smoothstep(.292,.36,length(uv*vec2(1.13,.84))));
- col+=vec3(.82,.62,.26)*pow(max(0.,1.-length((uv-vec2(.07,-.58))*vec2(2.,3.))),2.);
- float star=abs(uv.x)*1.36+abs(uv.y);
- col+=vec3(.43,.65,.96)*(1.-smoothstep(.11,.19,star));
- col=mix(col,vec3(.17,.045,.006)+vec3(2.9,1.1,.1)*light,smoothstep(.05,.69,flare));
- col+=vec3(1.,.86,.51)*flare*3.7*(1.-smoothstep(.23,.32,star));
- col+=vec3(1.,1.,1.)*((1.-smoothstep(.115,.156,length(uv-vec2(.36,.36))))+(1.-smoothstep(.035,.071,length(uv-vec2(-.42,-.39)))));
- shade=1.;rim=0.;
- `
-     : ""
- }
- ${
-   face
-     ? `
- float x=abs(rest.x),y=rest.y;
- float fringe=1.465+.024*smoothstep(.002,.031,x)-.032*smoothstep(.032,.075,x);
- float shadowBand=smoothstep(fringe-.003,fringe+.0005,y);
- float side=smoothstep(.058,.095,x+.009*sign(rest.x)*N);
- col*=vec3(.992,.839,.84);
- col=mix(col,vec3(1.,.342,.333),.31*exp(-dot(pow(abs(vec2((x-.053)*47.,(y-1.42)*90.)),vec2(2.)),vec2(1.))));
- col*=mix(vec3(1.),vec3(.794,.694,.794),max(side*.78,shadowBand*.78));
- float nose=(1.-smoothstep(.001,.0035,abs(rest.x-.0015)))*(1.-smoothstep(.002,.009,abs(y-1.412)));
- col+=.138*nose;
- float under=abs(y-1.429+(.043-x)*.21);
- float corner=smoothstep(.039,.058,x)*(1.-smoothstep(.061,.069,x));
- col=mix(col,vec3(.28,.112,.152),corner*(1.-smoothstep(.0001,.00115,under))*.59);
- col*=1.-vec3(.14,.29,.24)*(1.-smoothstep(.0013,.0034,abs(y-1.402+.45*rest.x)))*(1.-smoothstep(.0,.006,x));
- col*=1.-vec3(.032,.143,.128)*(1.-smoothstep(.003,.006,abs(y-1.387)))*(1.-smoothstep(.005,.021,x));
- float lip=abs(y-1.3845-5.4*x*x);
- col=mix(col,vec3(.206,.069,.085),.47*(1.-smoothstep(.00029,.00094,lip))*(1.-smoothstep(.011,.0175,x)));
- col+=.035*(1.-smoothstep(.00055,.0017,abs(y-1.383)))*(1.-smoothstep(.003,.007,x));
- shade=.984;rim*=.076;
- `
-     : skin
-       ? `
- shade=.76+.24*smoothstep(-.4,-.29,N);
- float h=rest.y;
- if(h<1.092||abs(rest.x)>.319){
- float angle=atan(rest.x-sign(rest.x)*.078,rest.z-.009);
- float arc=abs(.205-abs(.8-h))-.047*abs(sin(angle));
- col=vec3(.024,.027,.069)+.043*max(0.,N);
- if(h<.49)col*=.55;
- if(abs(h-.641)<.004||abs(h-.478)<.003||abs(abs(rest.x)-.49)<.006||abs(arc)<.004||abs(h-.135-.02*cos(2.*angle))<.004)col=vec3(1.,.63,.21);
- }
- `
-       : ""
- }
- ${name.includes("Eyeline") ? "col*=vec3(.25,.32,.72);" : ""}
- ${name.includes("Brow") ? "col=mix(col,vec3(.09,.044,.11),.87);" : ""}
- ${name.includes("White") ? "col*=mix(vec3(1.,.945,.938),vec3(.44,.384,.6),smoothstep(1.441,1.45,rest.y));" : ""}
- ${name.includes("Tops") ? silk : name.includes("CLOTH") ? "col=vec3(.017,.027,.095)+col*.035; if(abs(rest.y-.077)<.006)col=vec3(1.,.65,.24);" : ""}
- ${/Highlight|Eyeline|Brow|White|Mouth/.test(name) ? "shade=1.;rim=0.;" : ""}
- outgoingLight=col*mix(vec3(.72,.76,1.),vec3(1.,.988,.965),shade)*shade+rim*vec3(.23,.33,.46);
+ if(tile<1.5){
+   lit=.993;rim=0.;
+   float fringe=smoothstep(1.445,1.454,p.y-.023*smoothstep(.0,.042,p.x));
+   float shadow=max(fringe,.55*smoothstep(.056,.078,p.x));
+   col*=mix(vec3(1.),vec3(.822,.682,.84),shadow);col*=vec3(1.,.985,.997);
+   vec2 cheek=(p-vec2(.046,1.404))*vec2(50.,87.);
+   col=mix(col,vec3(1.,.32,.35),.23*exp(-dot(cheek,cheek)));
+   col+=.16*exp(-length((p-vec2(.0,1.398))*vec2(391.,157.)));
+   col*=1.-.31*(1.-smoothstep(1.317,1.352,p.y));
+ }else if(tile<4.5){
+   lit=.745+.26*smoothstep(-.24,-.12,n);
+   float h=p.y-1.522+p.x*.23+.004*sin(p.x*303.);
+   col+=vec3(.23,.19,.218)*(1.-smoothstep(.003,.012,abs(h)));
+   col=mix(col*.83+vec3(.027,.036,.093),col,smoothstep(.987,1.33,p.y));
+   float contour=1.-smoothstep(.0,.27,abs(dot(normal,normalize(vViewPosition))));
+   col*=1.-.53*contour;rim*=.17;
+ }else if(tile==19.){
+   lit=1.1;rim=0.;
+   float tint=smoothstep(.04,.35,col.b-col.r);
+   col=mix(col,vec3(2.,.38,.025)*(.33+col.g*2.6),tint*flare);
+ }else if(tile==7.||tile==18.||tile==21.){lit=.96;rim=0.;}
+ else if(tile==15.||tile==17.){col*=1.44+flare*3.;lit=1.;}
+ else if(tile==12.||tile==13.){lit=.86+.38*smoothstep(.43,.61,n);}
+ outgoingLight=col*mix(vec3(.745,.76,1.),vec3(1.,.99,.965),lit)*lit+rim*vec3(.109,.131,.212);
  #include <opaque_fragment>`,
       );
   };
-  return material;
+  return m;
 }
-export function hero(scene: T.Scene, mtoon = false) {
-  const root = new T.Group();
+export function hero(scene: T.Scene) {
+  const root = new T.Group(),
+    body = gltf.scene;
   scene.add(root);
-  root.add(avatar.scene);
-  avatar.scene.rotation.y = pi;
-  avatar.scene.scale.setScalar(1.14);
-  avatar.scene.traverse((o) => {
-    if (!(o instanceof T.Mesh)) return;
-    sculpt(o, (Array.isArray(o.material) ? o.material[0] : o.material).name);
-    o.frustumCulled = false;
-    o.castShadow = true;
-    if (!mtoon)
-      o.material = Array.isArray(o.material)
-        ? o.material.map(shade)
-        : shade(o.material);
+  root.add(body);
+  body.rotation.y = pi;
+  body.scale.setScalar(1.14);
+  const bone = (name: string) => body.getObjectByName(name)!;
+  const mesh: T.SkinnedMesh[] = [];
+  const material = toon(
+    (bone("H_Regalia") as T.Mesh<T.BufferGeometry, T.MeshStandardMaterial>)
+      .material.map!,
+  );
+  body.traverse((o) => {
+    if (o instanceof T.SkinnedMesh) {
+      mesh.push(o);
+      o.frustumCulled = false;
+      o.castShadow = true;
+      o.material = material;
+    }
   });
-  const bone = (name: string) =>
-    avatar.humanoid.getNormalizedBoneNode(name as VRMHumanBoneName)!;
-  root.updateMatrixWorld(true);
-  avatar.springBoneManager?.setInitState();
-  avatar.springBoneManager?.reset();
-  const outfit = costume(bone);
-  const hair = locks(bone("head"));
-  const play = choreography(avatar.scene, bone);
+  let low: boolean | undefined,
+    expression = "auto";
+  function lod(cheap: boolean) {
+    if (cheap === low) return;
+    low = cheap;
+    mesh.forEach((o) => (o.visible = o.name.startsWith(cheap ? "L_" : "H_")));
+  }
+  lod(false);
+  const play = choreography(body, bone, gltf.animations);
+  const head = bone("head"),
+    chest = bone("chest");
+  const arms = ["right", "left"].map((h, i) => ({
+    s: i ? 1 : -1,
+    blade: bone(h + "Socket"),
+    lock: bone(h + "Locks"),
+    end: bone(h + "Ends"),
+    tail: bone(h + "Ribbon"),
+    pleat: bone(h + "Pleat"),
+    leg: bone(h + "UpperLeg"),
+  }));
+  const blades = arms.map((a) => a.blade),
+    feet = [bone("rightFoot"), bone("leftFoot")];
+  let pull = 0,
+    prior = 0,
+    turn = 0,
+    brake = 0;
   function animate(
     dt: number,
     speed: number,
@@ -190,52 +123,95 @@ export function hero(scene: T.Scene, mtoon = false) {
     sample?: number,
   ) {
     play(dt, speed, air, dodge, hit, dead, a, k, combo, land, sample);
-    const blink = Math.max(0, 1 - Math.abs((time.value % 3.75) - 3.4) * 14);
-    const exp = avatar.expressionManager!;
-    exp.setValue(
-      "blink",
-      dead
-        ? 1
-        : k === 5 && a
-          ? 0.12 + 0.82 * (1 - T.MathUtils.smoothstep(a, 0.116, 0.225))
-          : 0.09 + 0.91 * blink,
+    const now = time.value;
+    const blink = Math.max(0, 1 - Math.abs((now % 3.75) - 3.4) * 14);
+    const ult = !!(k === 5 && a);
+    for (const o of mesh)
+      if (o.morphTargetInfluences) {
+        const m = o.morphTargetInfluences;
+        m[0] =
+          expression === "blink" || dead
+            ? 1
+            : ult
+              ? 1 - T.MathUtils.smoothstep(a, 0.116, 0.225)
+              : blink;
+        m[1] = expression === "focus" ? 1 : a ? 0.86 : hit * 0.7;
+        m[2] = Math.min(1, hit + Math.sin(pi * a) * 0.36);
+        m[3] = expression === "smile" ? 1 : ult ? 0.68 : 0;
+      }
+    flare.value = ult
+      ? T.MathUtils.smoothstep(a, 0.145, 0.26) *
+        (1 - T.MathUtils.smoothstep(a, 0.74, 0.97))
+      : 0;
+    const force = Math.min(
+      1,
+      speed / 6 + (dodge ? 0.77 : 0) + Math.sin(pi * a) * 0.73,
     );
-    exp.setValue(
-      "angry",
-      k === 5 && a ? 0.26 : a > 0 ? 0.61 : 0.17 + hit * 0.4,
+    pull = sample !== undefined ? force : T.MathUtils.damp(pull, force, 11, dt);
+    // Body settles on the planted leg, shoulders bank through a turn. No extra root travel.
+    const dy = root.rotation.y - prior;
+    prior = root.rotation.y;
+    turn = T.MathUtils.damp(
+      turn,
+      !a && !dodge && speed > 1
+        ? T.MathUtils.clamp(
+            Math.atan2(Math.sin(dy), Math.cos(dy)) * 1.12,
+            -0.27,
+            0.27,
+          )
+        : 0,
+      21,
+      dt,
     );
-    exp.setValue(
-      "aa",
-      k === 5 && a < 0.41 ? 0 : Math.min(1, hit + Math.sin(a * pi) * 0.26),
+    brake = T.MathUtils.damp(
+      brake,
+      speed < 0.2 && !a && !dodge ? pull : 0,
+      26,
+      dt,
     );
-    exp.setValue(
-      "relaxed",
-      k === 5 && a && a < 0.41 ? 0.34 : a || hit ? 0 : 0.05,
-    );
-    flare.value =
-      k === 5 && a
-        ? T.MathUtils.smoothstep(a, 0.145, 0.26) *
-          (1 - T.MathUtils.smoothstep(a, 0.74, 0.97))
-        : 0;
-    hair(
-      Math.min(
-        1,
-        speed / 6 + (dodge > 0 ? 0.63 : 0) + Math.sin(Math.PI * a) * 0.65,
-      ),
-    );
-    outfit.update(
-      speed,
-      a,
-      flare.value,
-      k === 0 && combo === 1,
-      k === 1 || k === 5 || (k === 0 && combo > 1),
-    );
-    root.updateMatrixWorld(true);
-    if (dt > 0) avatar.update(Math.min(0.034, dt));
-    else if (sample !== undefined) {
-      avatar.humanoid.update();
-      avatar.expressionManager?.update();
-      avatar.nodeConstraintManager?.update();
+
+    chest.rotateZ(-turn);
+    chest.rotateX(0.14 * brake);
+    const twin = k === 1 || k === 5 || (k === 0 && combo > 1);
+    for (const [
+      i,
+      { s, blade, lock, end, tail, pleat, leg },
+    ] of arms.entries()) {
+      const sw = Math.sin(now * 2.65 + i);
+      lock.rotation.set(
+        0.29 * pull + 0.045 * sw,
+        s * 0.025 * sw,
+        s * (0.044 + 0.039 * sw),
+      );
+      end.rotation.set(
+        0.28 * pull + 0.088 * Math.sin(now * 3.1 - 1),
+        0,
+        s * 0.062 * sw,
+      );
+      tail.rotation.set(
+        0.104 + 0.661 * pull + 0.095 * sw,
+        0.09 * s * sw,
+        0.056 * s,
+      );
+      pleat.rotation.x = Math.min(0.068, leg.rotation.x * 0.68);
+      const f = Math.sin(pi * a);
+      if ((twin || (k === 0 && combo === 1 && i === 0)) && a > 0) {
+        const extend =
+          T.MathUtils.smoothstep(a, 0.04, twin ? 0.19 : 0.28) *
+          (1 - T.MathUtils.smoothstep(a, twin ? 0.724 : 0.61, 0.98));
+        blade.rotation.set(
+          -0.53 * (1 - extend),
+          0,
+          -s * (0.64 + 0.9 * extend),
+          "ZXY",
+        );
+      } else
+        blade.rotation.set(
+          -0.53 + f * 1.21 + flare.value * 0.45,
+          0,
+          s * (-0.61 + f * 0.5),
+          "ZXY",
+        );
     }
     root.updateMatrixWorld(true);
   }
@@ -243,12 +219,17 @@ export function hero(scene: T.Scene, mtoon = false) {
   return {
     root,
     animate,
-    blades: outfit.blades,
-    settle: () => avatar.springBoneManager?.reset(),
-    ankle: (left: boolean) =>
-      bone(left ? "leftFoot" : "rightFoot").getWorldPosition(new V()),
-    gaze: () => bone("head").getWorldQuaternion(new T.Quaternion()),
-    face: () => bone("head").localToWorld(new V(0, 0.044, 0.052)),
+    blades,
+    lod,
+    material,
+    express: (mode: string) => (expression = mode),
+    settle: () => {
+      pull = turn = brake = 0;
+      prior = root.rotation.y;
+    },
+    ankle: (left: boolean) => feet[Number(left)].getWorldPosition(new V()),
+    gaze: () => head.getWorldQuaternion(new T.Quaternion()),
+    face: () => head.localToWorld(new V(0, 0.082, 0.058)),
   };
 }
 export function portrait(

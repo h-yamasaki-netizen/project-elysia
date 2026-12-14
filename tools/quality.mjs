@@ -25,11 +25,9 @@ const state = () =>
   page.evaluate(() => JSON.parse(window.render_game_to_text()));
 const advance = (ms) => page.evaluate((ms) => window.advanceTime(ms), ms);
 try {
-  await page.goto(
-    base +
-      "/studio.html?test" +
-      (process.argv.includes("--mtoon") ? "&mtoon" : ""),
-  );
+  if (process.argv.includes("--mtoon"))
+    throw Error("Use the v0.5.2 checkout to capture legacy MToon shaders.");
+  await page.goto(base + "/studio.html?test");
   await page.waitForFunction(() => window.render_game_to_text);
   await advance(400);
   await snap("studio");

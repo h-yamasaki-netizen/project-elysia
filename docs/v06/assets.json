@@ -1,0 +1,50 @@
+[
+  {
+    "file": "assets/characters/Serena06.glb",
+    "bytes": 4443332,
+    "sha256": "b4b70ef2834637a489ceed382632a176262eef11c3275c2cc8cbb6c6a00147ec",
+    "animationKeys": [
+      "run",
+      "strike01"
+    ],
+    "meshStats": {
+      "H": {
+        "triangles": 56918,
+        "meshes": 3
+      },
+      "L": {
+        "triangles": 20928,
+        "meshes": 3
+      }
+    },
+    "joints": 59,
+    "embeddedImages": 1,
+    "materials": 1
+  },
+  {
+    "file": "assets/enemies/Vesper.glb",
+    "bytes": 1743272,
+    "sha256": "8371334f89fa26285d50303bcc0effc2c75ce6d90e5af0d5cf6d416d455b00c2",
+    "animationKeys": [
+      "Bound",
+      "Fall",
+      "Flinch",
+      "Pounce",
+      "Stalk",
+      "Watch"
+    ],
+    "meshStats": {
+      "H": {
+        "triangles": 12684,
+        "meshes": 1
+      },
+      "L": {
+        "triangles": 4658,
+        "meshes": 1
+      }
+    },
+    "joints": 18,
+    "embeddedImages": 1,
+    "materials": 1
+  }
+]

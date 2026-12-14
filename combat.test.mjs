@@ -114,3 +114,30 @@ assert.ok(dodgeCancel.evade());
 dodgeCancel.tick(0.95, () => count++);
 assert.equal(count, 1);
 console.log("phase D cues, root motion, cooldown, buffer and dodge ok");
+
+// An early dodge tap expires. A late tap is a single request for the
+// simulation to consume after the lock. Repeated taps cannot stack attacks.
+const tapped = new Combat();
+assert.ok(tapped.evade());
+const never = () => assert.fail("attack while evading");
+tapped.tick(0.19, never);
+assert.equal(tapped.start(0), false);
+assert.equal(tapped.buffered, false);
+tapped.tick(0.01, never);
+assert.equal(tapped.start(1), false);
+assert.equal(tapped.buffered, false);
+for (let n = 0; n < 4; n++) assert.equal(tapped.start(0), false);
+assert.equal(tapped.buffered, true);
+tapped.tick(0.121, never);
+assert.equal(tapped.dodge, 0);
+assert.ok(tapped.start(0));
+assert.equal(tapped.buffered, false);
+assert.equal(tapped.id, 1);
+tapped.tick(0.125, never);
+tapped.start(0);
+assert.equal(tapped.queued, true);
+assert.ok(tapped.evade());
+assert.equal(tapped.queued, false);
+tapped.tick(0.57, never);
+assert.equal(tapped.id, 1);
+console.log("v0.6 dodge buffer and first-strike queue ok");

@@ -1,0 +1,51 @@
+--- a/src/game.ts
++++ b/src/game.ts
+@@ -0,0 +1 @@
++import { meter } from "./meter";
+@@ -302,0 +304 @@
++  if(/^(Key[WASDR]|Shift|Space|Digit)/.test(e.code))meter?.input(e.code,e);
+@@ -324,0 +327 @@
++    meter?.input("attack",e);
+@@ -330,0 +334 @@
++    meter?.input("view",e);
+@@ -379,0 +384 @@
++  meter?.step();
+@@ -417,0 +423 @@
++    const physicsStart=meter?performance.now():0;
+@@ -449,0 +456 @@
++    meter?.split("physics",physicsStart);
+@@ -455,0 +463 @@
++  const actorStart=meter?performance.now():0;
+@@ -468,0 +477,2 @@
++  meter?.split("actor",actorStart);
++  const vfxStart=meter?performance.now():0;
+@@ -515,0 +526 @@
++  meter?.split("vfx",vfxStart);
+@@ -529,0 +541 @@
++  meter?.camera();
+@@ -615,0 +628 @@
++      meter?.begin(now);
+@@ -617,0 +631 @@
++      meter?.draw();
+@@ -618,0 +633 @@
++      meter?.end();
+@@ -621 +636 @@
+-      update();
++      const started=meter?performance.now():0;update();meter?.split("hud",started);
+--- a/src/main.tsx
++++ b/src/main.tsx
+@@ -0,0 +1 @@
++import {meter} from "./meter";
+@@ -54 +55 @@
+-      onPointerDown={() => action(k)}
++      onPointerDown={e=>{meter?.input("action"+k,e.nativeEvent);action(k)}}
+@@ -163,0 +165 @@
++    meter?.input("move",e.nativeEvent);
+@@ -194,0 +197 @@
++          meter?.input("attack",e.nativeEvent);
+@@ -205 +208 @@
+-        onPointerDown={() => action(6)}
++        onPointerDown={e=>{meter?.input("action"+6,e.nativeEvent);action(6)}}
+@@ -212 +215 @@
+-        onPointerDown={() => action(7)}
++        onPointerDown={e=>{meter?.input("action"+7,e.nativeEvent);action(7)}}

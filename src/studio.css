@@ -472,3 +472,61 @@ header a + a {
     letter-spacing: 1.5px;
   }
 }
+#inspect {
+  position: fixed;
+  top: clamp(70px, 11vh, 116px);
+  right: var(--pad);
+  font: 13px system-ui;
+  color: #f3dda6;
+  border: 1px solid #d6c2946b;
+  border-radius: 5px;
+  background: #0e1c35c9;
+  z-index: 4;
+}
+#inspect summary {
+  padding: 7px 11px;
+  cursor: pointer;
+}
+#inspect[open] {
+  background: #0d1b35f5;
+}
+#inspect label,
+#inspect a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 6px 12px;
+  color: #def;
+}
+#inspect a {
+  padding: 11px 12px;
+}
+#inspect select {
+  font: inherit;
+  color: #fff;
+  border: 1px solid #6684a4;
+  background: #203551;
+  padding: 4px;
+  width: 95px;
+}
+.clean #inspect {
+  display: none;
+}
+@media (max-height: 500px) {
+  #inspect {
+    top: 46px;
+    right: 14px;
+    font-size: 11px;
+  }
+  #inspect summary {
+    padding: 4px 7px;
+  }
+}
+@media (max-width: 560px) {
+  #inspect {
+    top: 61px;
+    right: 14px;
+    font-size: 11px;
+  }
+}

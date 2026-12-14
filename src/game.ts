@@ -1,3 +1,4 @@
+import { meter } from "./meter";
 import { frameSeconds } from "./timestep";
 import * as T from "three";
 import R from "@dimforge/rapier3d-compat";
@@ -97,7 +98,7 @@ twilight.visible = false;
 scene.add(twilight);
 const shadows = contactShadows(player, foes);
 // The portrait pass excludes foreground enemies, leaves and foliage. The
-// character and the environment still use the same VRM, lens and renderer.
+// character and the environment still use the same GLB, lens and renderer.
 player.root.traverse((o) => o.layers.enable(1));
 twilight.layers.enable(1);
 scene.children.forEach((o) => {
@@ -130,19 +131,35 @@ const dir = () =>
     .clampLength(0, 1)
     .applyAxisAngle(up, state.yaw);
 function aim() {
-  return foes
-    .filter((e) => e.hp && p.distanceTo(e.p) < 10)
-    .sort((a, b) => p.distanceTo(a.p) - p.distanceTo(b.p))[0];
+  let best = 100,
+    picked: Enemy | undefined;
+  for (const e of foes) {
+    if (!e.hp) continue;
+    const d = p.distanceToSquared(e.p);
+    if (d < best) {
+      best = d;
+      picked = e;
+    }
+  }
+  return picked;
 }
+let dirty = false;
+const feedback = () => {
+  dirty = true;
+};
 export function action(k: number) {
   if (state.menu || !c.hp || state.won) return;
+
   if (k === 6) {
     if (!state.air && !vy && !c.active) {
+      feedback();
       vy = 7.7;
       sound(0);
     }
   } else if (k === 7) {
     if (c.evade()) {
+      freeze = 0;
+      feedback();
       arts.clear();
       dash.copy(dir());
       if (!dash.length()) dash.copy(facing());
@@ -150,6 +167,7 @@ export function action(k: number) {
       sound(0);
     }
   } else if (c.start(k)) {
+    feedback();
     const enemy = aim();
     if (enemy)
       player.root.rotation.y = Math.atan2(p.x - enemy.p.x, p.z - enemy.p.z);
@@ -159,10 +177,13 @@ export function action(k: number) {
   }
 }
 function nearestContact(blade: Axis, enemy: Enemy) {
-  // Swept blade against a forgiving sphere around the hovering core.
+  // Swept blade against a forgiving sphere around the shoulder or core.
   const center = enemy.p
     .clone()
-    .addScaledVector(up, enemy.type === 2 ? 1.49 : 1.08);
+    .addScaledVector(
+      up,
+      enemy.type === 2 ? 1.49 : enemy.type === 0 ? 0.793 : 1.08,
+    );
   if (c.elapsed < c.plan.active[0] || c.elapsed > c.plan.active[1]) return;
   const prev = lastBlade ?? blade;
   const closest = new V(),
@@ -238,7 +259,7 @@ function strike(n: number, r: number, i: number, blade: Axis) {
     else if (special || kind === 0) {
       const center = e.p
         .clone()
-        .addScaledVector(up, e.type === 2 ? 1.46 : 1.12);
+        .addScaledVector(up, e.type === 2 ? 1.46 : e.type === 0 ? 0.78 : 1.12);
       if (kind <= 1 && center.distanceTo(blade.tip) < 0.85)
         center.lerp(blade.tip, 0.32);
       contactFx(center, a);
@@ -278,9 +299,11 @@ export function look(dx: number, dy: number) {
   state.pitch = T.MathUtils.clamp(state.pitch + dy * 0.004, -0.13, 1.1);
 }
 export function pause(menu: string) {
+  dirty = true;
   state.menu = menu;
   keys.clear();
   state.held = false;
+  c.buffered = false;
   state.stick.setScalar(0);
 }
 const mapping: Record<string, number> = {
@@ -300,6 +323,7 @@ addEventListener("keydown", (e) => {
     return;
   }
   if (state.menu) return;
+  if (/^(Key[WASDR]|Shift|Space|Digit)/.test(e.code)) meter?.input(e.code, e);
   keys.add(e.code);
   if (e.code in mapping) {
     e.preventDefault();
@@ -309,10 +333,12 @@ addEventListener("keydown", (e) => {
 addEventListener("keyup", (e) => keys.delete(e.code));
 addEventListener("blur", () => {
   pointer = -1;
+  canvasAttack = false;
   pause(state.menu);
 });
 canvas.oncontextmenu = (e) => e.preventDefault();
-let pointer = -1,
+let canvasAttack = false,
+  pointer = -1,
   x = 0,
   y = 0;
 canvas.onpointerdown = (e) => {
@@ -322,12 +348,15 @@ canvas.onpointerdown = (e) => {
   x = e.clientX;
   y = e.clientY;
   if (e.pointerType === "mouse" && e.button === 0) {
+    canvasAttack = true;
+    meter?.input("attack", e);
     state.held = true;
     action(0);
   }
 };
 canvas.onpointermove = (e) => {
   if (pointer === e.pointerId) {
+    meter?.input("view", e);
     look(e.clientX - x, e.clientY - y);
     x = e.clientX;
     y = e.clientY;
@@ -336,7 +365,8 @@ canvas.onpointermove = (e) => {
 canvas.onlostpointercapture = (e) => {
   if (pointer === e.pointerId) {
     pointer = -1;
-    state.held = false;
+    if (canvasAttack) state.held = false;
+    canvasAttack = false;
   }
 };
 // Split a browser tick at cue timestamps. A contact can consume part of the
@@ -352,7 +382,7 @@ export function step(real: number) {
       updateCamera(pause);
       continue;
     }
-    if (state.held && !c.active) action(0);
+    if ((state.held || c.buffered) && !c.active && !c.dodge) action(0);
     if (state.held && c.first && c.elapsed > 0.2) c.queued = true;
     const rate =
       c.active && c.kind === 5 ? director.cinema.rate(c.progress || 1e-6) : 1;
@@ -375,8 +405,10 @@ export function step(real: number) {
   }
   field();
   shadows();
+  projectDamage();
 }
 function advance(dt: number) {
+  meter?.step();
   time.value += dt;
   let paceNow = 0;
   let release: number | undefined;
@@ -387,12 +419,13 @@ function advance(dt: number) {
       run = keys.has("ShiftLeft") || keys.has("ShiftRight");
     const pace =
       run && c.stamina > 2 && moving ? 8 : keys.has("ControlLeft") ? 2.1 : 5.1;
-    speed = T.MathUtils.damp(speed, moving * pace, 18, dt);
+    // Keep stride distance and enemy alert timing. Start the pose immediately and settle on release.
+    speed = T.MathUtils.damp(speed, moving * pace, moving ? 18 : 52, dt);
     if (pace === 8) c.stamina = Math.max(0, c.stamina - 31 * dt);
     if (moving && !c.active && !c.dodge) {
       const angle = Math.atan2(-d.x, -d.z) - player.root.rotation.y;
       player.root.rotation.y +=
-        Math.atan2(Math.sin(angle), Math.cos(angle)) * (1 - Math.exp(-dt * 19));
+        Math.atan2(Math.sin(angle), Math.cos(angle)) * (1 - Math.exp(-dt * 30));
     }
     const before = p.clone();
     d.normalize().multiplyScalar(
@@ -415,6 +448,7 @@ function advance(dt: number) {
         displacement(c.elapsed + dt, curve) - displacement(c.elapsed, curve);
       d.addScaledVector(facing(), Math.min(room, travel));
     }
+    const physicsStart = meter ? performance.now() : 0;
     move(p, collider, d);
     for (const e of foes) {
       const v = p.clone().sub(e.p).setY(0),
@@ -447,12 +481,15 @@ function advance(dt: number) {
     );
     for (const e of foes) e.tick(dt, p, incoming);
     world.step();
+    meter?.split("physics", physicsStart);
   }
   const lift =
     c.active && c.kind === 4
       ? Math.sin(Math.min(1, c.progress / 0.74) * Math.PI) * 2.6
       : 0;
   p.y = height(p.x, p.z) + state.air + lift;
+  const actorStart = meter ? performance.now() : 0;
+  player.lod(quality === 0 && !(c.active && c.kind === 5 && c.elapsed < 0.72));
   player.animate(
     dt,
     paceNow,
@@ -465,7 +502,9 @@ function advance(dt: number) {
     c.combo,
     land,
   );
-  // VRM update and world matrices must be current before any sweep or VFX.
+  // Animation and world matrices must be current before any sweep or VFX.
+  meter?.split("actor", actorStart);
+  const vfxStart = meter ? performance.now() : 0;
   const axes = player.blades.map(axis);
   if (release !== undefined && c.hp) {
     const enemy = aim();
@@ -513,6 +552,7 @@ function advance(dt: number) {
     !state.won && c.hp && c.active && c.kind === 5 ? c.elapsed : 0,
     p,
   );
+  meter?.split("vfx", vfxStart);
 }
 function updateCamera(real: number) {
   const enemy = aim();
@@ -527,7 +567,7 @@ function updateCamera(real: number) {
     c.hp && !state.won && c.kind === 5 ? c.progress : 0,
     player,
   );
-  projectDamage();
+  meter?.camera();
   const phase = c.hp && !state.won && c.kind === 5 ? c.progress : 0;
   solarEclipse(phase);
   twilight.material.uniforms.reveal.value = T.MathUtils.smoothstep(
@@ -607,18 +647,28 @@ export function loop(update: () => void) {
       void import("./lab").then(({ mount }) => mount());
     return;
   }
+  if (import.meta.env.DEV && new URLSearchParams(location.search).has("trial"))
+    Object.assign(window, {
+      trial: { resetEncounter, c, foes, state, player, action },
+    });
   let last = performance.now(),
     ui = 0;
   function frame(now: number) {
     const dt = frameSeconds(last, now);
     last = Math.max(last, now);
     if (!state.menu) {
-      const n = Math.max(1, Math.ceil(dt * 60));
-      for (let i = 0; i < n; i++) step(dt / n);
+      meter?.begin(now);
+      // step already slices at physics and combat boundaries. Cull once per display frame.
+      step(dt);
+      meter?.draw();
       render();
+      meter?.end();
     }
-    if (now - ui >= 70) {
+    if (dirty || now - ui >= 70) {
+      dirty = false;
+      const started = meter ? performance.now() : 0;
       update();
+      meter?.split("hud", started);
       ui = now;
     }
     requestAnimationFrame(frame);
@@ -641,6 +691,7 @@ export function resetEncounter(distance = 1.87) {
   lastBlade = undefined;
   p.set(0, 0, 0);
   player.root.rotation.y = 0;
+  player.settle();
   time.value = vy = land = freeze = lastEcho = speed = 0;
   Object.assign(c, new Combat());
   director.reset();

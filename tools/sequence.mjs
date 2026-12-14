@@ -1,7 +1,7 @@
 import { browser, open } from "../check.mjs";
 import { mkdir, writeFile } from "node:fs/promises";
 const name = process.argv[2] || "after";
-const dest = "docs/screenshots/" + name;
+const dest = "docs/v06/" + name;
 await mkdir(dest, { recursive: true });
 const results = [];
 try {

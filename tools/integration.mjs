@@ -1,7 +1,7 @@
 import { browser, open } from "../check.mjs";
 import assert from "node:assert/strict";
 import { mkdir, writeFile } from "node:fs/promises";
-const dest = "docs/screenshots/after";
+const dest = "docs/v06/after";
 await mkdir(dest, { recursive: true });
 try {
   const p = await open(true, { width: 844, height: 390 }, 0);
@@ -288,7 +288,7 @@ try {
       frame.hud && !frame.cut && frame.layer === 1 && frame.light === 0,
     );
   await writeFile(
-    "docs/phase-d/measurements.json",
+    "docs/v06/after/arts-timing.json",
     JSON.stringify(d, null, 2) + "\n",
   );
   await p.getByLabel("設定").tap();

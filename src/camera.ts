@@ -156,7 +156,7 @@ export class CameraDirector {
     this.initialized = true;
     this.focus.lerp(target, first ? 1 : follow(real, 16));
     const goal = this.focus.clone().addScaledVector(desired, ideal);
-    this.base.lerp(goal, first ? 1 : follow(real, this.input ? 28 : 12));
+    this.base.lerp(goal, first ? 1 : follow(real, this.input ? 78 : 14));
     const offset = this.base.clone().sub(this.focus);
     const len = Math.max(0.001, offset.length());
     const out = offset.divideScalar(len);

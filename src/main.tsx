@@ -1,3 +1,4 @@
+import { meter } from "./meter";
 import * as rendering from "./render";
 import React, { useState } from "react";
 import { createRoot } from "react-dom/client";
@@ -51,7 +52,10 @@ function Skill({ k }: { k: number }) {
       aria-label={names[k]}
       title={names[k]}
       className={"skill s" + k + (disabled ? " dim" : "")}
-      onPointerDown={() => action(k)}
+      onPointerDown={(e) => {
+        meter?.input("action" + k, e.nativeEvent);
+        action(k);
+      }}
     >
       <svg viewBox="0 0 48 48">
         <path d={paths[k]} fill="currentColor" />
@@ -158,9 +162,12 @@ function MapHUD() {
   );
 }
 function Touch() {
-  const [joy, set] = useState([0, 0]);
+  const stickOwner = React.useRef(-1),
+    attackOwner = React.useRef(-1);
+  const knob = React.useRef<HTMLElement>(null);
   function stick(e: React.PointerEvent<HTMLElement>) {
-    if (!e.currentTarget.hasPointerCapture(e.pointerId)) return;
+    if (stickOwner.current !== e.pointerId) return;
+    meter?.input("move", e.nativeEvent);
     const b = e.currentTarget.getBoundingClientRect();
     state.stick
       .set(
@@ -169,47 +176,66 @@ function Touch() {
         ((e.clientY - b.top) / b.height) * 2 - 1,
       )
       .clampLength(0, 1);
-    set([state.stick.x * 34, state.stick.z * 34]);
+    knob.current!.style.transform =
+      "translate(" + state.stick.x * 34 + "px," + state.stick.z * 34 + "px)";
   }
   return (
     <>
       <div
         className="joy"
         onPointerDown={(e) => {
+          if (stickOwner.current !== -1) return;
+          stickOwner.current = e.pointerId;
           e.currentTarget.setPointerCapture(e.pointerId);
           stick(e);
         }}
         onPointerMove={stick}
-        onLostPointerCapture={() => {
+        onLostPointerCapture={(e) => {
+          if (stickOwner.current !== e.pointerId) return;
+          stickOwner.current = -1;
           state.stick.setScalar(0);
-          set([0, 0]);
+          knob.current!.style.transform = "";
         }}
       >
-        <i style={{ transform: `translate(${joy[0]}px,${joy[1]}px)` }} />
+        <i ref={knob} />
       </div>
       <button
         className="atk"
         aria-label="攻撃"
         onPointerDown={(e) => {
+          if (attackOwner.current !== -1) return;
+          attackOwner.current = e.pointerId;
           e.currentTarget.setPointerCapture(e.pointerId);
+          meter?.input("attack", e.nativeEvent);
           state.held = true;
           action(0);
         }}
-        onLostPointerCapture={() => (state.held = false)}
+        onLostPointerCapture={(e) => {
+          if (attackOwner.current === e.pointerId) {
+            attackOwner.current = -1;
+            state.held = false;
+          }
+        }}
       >
         <Swords />
       </button>
       <button
         className="jump"
         aria-label="ジャンプ"
-        onPointerDown={() => action(6)}
+        onPointerDown={(e) => {
+          meter?.input("action" + 6, e.nativeEvent);
+          action(6);
+        }}
       >
         <ChevronUp />
       </button>
       <button
         className="dodge"
         aria-label="回避"
-        onPointerDown={() => action(7)}
+        onPointerDown={(e) => {
+          meter?.input("action" + 7, e.nativeEvent);
+          action(7);
+        }}
       >
         <Wind />
       </button>
@@ -368,7 +394,9 @@ function HUD() {
             <div
               className="enemy"
               key={i}
-              style={project(e.p.clone().add(new V(0, 2.26, 0)))}
+              style={project(
+                e.p.clone().add(new V(0, e.type === 0 ? 1.49 : 2.26, 0)),
+              )}
             >
               <b>Lv. {e.type + 3}</b>
               <div className="bar">

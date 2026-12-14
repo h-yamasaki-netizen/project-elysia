@@ -5,7 +5,7 @@ import { mkdir } from "node:fs/promises";
 const server = await preview({
   preview: { host: "127.0.0.1", port: 4182, strictPort: true },
 });
-const out = "docs/screenshots";
+const out = "docs/v06";
 await mkdir(out, { recursive: true });
 try {
   const errors = [];
@@ -22,12 +22,27 @@ try {
     page.on("pageerror", (e) => errors.push(e.message));
     await page.goto("http://127.0.0.1:4182/review.html");
     await page
-      .locator("img")
+      .locator("figure img")
       .evaluateAll((img) => Promise.all(img.map((i) => i.decode())));
+    assert.equal(await page.locator("#time").innerText(), "333 ms");
+    assert.equal(await page.locator("#boards a").count(), 9);
+    await page.locator("#boards img").evaluateAll((imgs) =>
+      Promise.all(
+        imgs.map((img) => {
+          img.loading = "eager";
+          return img.decode();
+        }),
+      ),
+    );
+    assert.ok(
+      await page.evaluate(() => document.body.scrollWidth <= innerWidth),
+    );
+    await page.locator("#cross").click();
+    await page.locator("#now img").evaluate((o) => o.decode());
     assert.equal(await page.locator("#time").innerText(), "500 ms");
     assert.equal(await page.locator("#now .stat").innerText(), "敵 HP 68");
     await page.screenshot({
-      path: "docs/phase-d/review-" + w + ".jpg",
+      path: "docs/v06/archive-" + w + ".jpg",
       quality: 93,
     });
     await page.locator("#eclipse").click();
@@ -38,7 +53,7 @@ try {
       await page.evaluate(() => document.body.scrollWidth <= innerWidth),
     );
     await page.screenshot({
-      path: "docs/phase-d/review-ultimate-" + w + ".jpg",
+      path: "docs/v06/archive-ultimate-" + w + ".jpg",
       quality: 93,
     });
     await page.keyboard.press("ArrowRight");
@@ -50,7 +65,7 @@ try {
     );
     await page.locator("#first").click();
     await page
-      .locator("img")
+      .locator("figure img")
       .evaluateAll((imgs) => Promise.all(imgs.map((i) => i.decode())));
     assert.equal(await page.locator("#time").innerText(), "333 ms");
     assert.ok(
@@ -65,7 +80,7 @@ try {
     await page.waitForFunction(() => document.getElementById("seek").value > 0);
     await page.locator("#go").click();
     await page
-      .locator("img")
+      .locator("figure img")
       .evaluateAll((img) => Promise.all(img.map((i) => i.decode())));
     assert.equal(
       await page.locator("#side").getAttribute("aria-pressed"),

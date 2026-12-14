@@ -171,7 +171,7 @@ export function echo(root: T.Object3D) {
   mat.opacity = 0.19;
   root.traverse((o) => {
     if (!(o instanceof T.SkinnedMesh) || !o.visible) return;
-    if (quality === 0 && !/Body|Hair|Face/i.test(o.name)) return;
+    if (quality === 0 && !/Regalia|Cascade|Visage/i.test(o.name)) return;
     let frozen = skeletons.get(o.skeleton);
     if (!frozen) {
       const bones = o.skeleton.bones.map((b: T.Bone) => {

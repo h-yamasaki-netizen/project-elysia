@@ -1,11 +1,11 @@
-import before from "../docs/screenshots/before/timing.json";
-import after from "../docs/screenshots/after/timing.json";
+import before from "../docs/v06/before/timing.json";
+import after from "../docs/v06/after/timing.json";
 import oldArts from "../docs/phase-d/before/timing.json";
 import newArts from "../docs/phase-d/after/timing.json";
 
 const frames = import.meta.glob<string>(
   [
-    "../docs/screenshots/{before,after}/{play,side}[0-9][0-9].jpg",
+    "../docs/v06/{before,after}/{play,side}[0-9][0-9].jpg",
     "../docs/phase-d/{before,after}/{cross,eclipse}[0-9][0-9].jpg",
   ],
   { eager: true, query: "?url", import: "default" },
@@ -78,7 +78,7 @@ const slots = () =>
 const url = (path: string, i: number) => {
   const part =
     move === "first"
-      ? "screenshots/" + path + "/" + (follow ? "play" : "side")
+      ? "v06/" + path + "/" + (follow ? "play" : "side")
       : "phase-d/" + path + "/" + move;
   return frames["../docs/" + part + String(i).padStart(2, "0") + ".jpg"];
 };
@@ -210,14 +210,14 @@ function choose(key: Move) {
   frame = moves[key].start;
   const first = move === "first";
   id("section").textContent = first
-    ? "COMBAT STUDY　 /　 FIRST STRIKE"
-    : "COMBAT STUDY　 /　 PHASE D";
+    ? "COMBAT STUDY　 /　 v0.6"
+    : "ARCHIVE　 /　 v0.5.2　 PHASE D";
   id("move").textContent = moves[key].title;
   id("views").hidden = !first;
   for (const name of Object.keys(moves))
     id(name).ariaPressed = String(name === move);
-  panels[0].version.textContent = first ? "v0.2.0" : "Phase C";
-  panels[1].version.textContent = "Phase D";
+  panels[0].version.textContent = first ? "v0.5.2" : "Phase C";
+  panels[1].version.textContent = first ? "v0.6" : "Phase D";
   id("end").textContent = data()[0].at(-1)!.ms + " ms";
   id("notes").innerHTML = first
     ? originalNotes
@@ -248,4 +248,30 @@ document.addEventListener("keydown", (e) => {
   }
 });
 const query = new URLSearchParams(location.search).get("move");
-choose(query === "eclipse" || query === "first" ? query : "cross");
+choose(query === "eclipse" || query === "cross" ? query : "first");
+const boards = import.meta.glob<string>(
+  [
+    "../docs/v06/design/*.png",
+    "../docs/v06/{process,mesh,beast,run,serena}.jpg",
+  ],
+  { eager: true, query: "?url", import: "default" },
+);
+for (const [file, label] of [
+  ["process.jpg", "セレナの設計と実装"],
+  ["serena.jpg", "旧版と新モデル"],
+  ["mesh.jpg", "骨格・表情・軽量版"],
+  ["beast.jpg", "魔晶獣の造形と戦闘"],
+  ["run.jpg", "走行の連続フレーム"],
+  ["design/serena.png", "四方向 T ポーズ"],
+  ["design/head.png", "顔と髪の設計"],
+  ["design/parts.png", "素体と衣装の分解図"],
+  ["design/beast.png", "魔晶獣の設計"],
+]) {
+  const a = document.createElement("a"),
+    img = document.createElement("img");
+  img.src = a.href = boards["../docs/v06/" + file];
+  img.alt = label;
+  img.loading = "lazy";
+  a.append(img, document.createTextNode(label + " ↗"));
+  id("boards").append(a);
+}

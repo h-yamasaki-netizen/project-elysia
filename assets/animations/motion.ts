@@ -169,11 +169,52 @@ function grip(p: Pose) {
   }
   return p;
 }
-export function choreography(scene: T.Group, bone: (n: string) => T.Object3D) {
+export function choreography(
+  scene: T.Group,
+  bone: (n: string) => T.Object3D,
+  authored: T.AnimationClip[],
+) {
   const mixer = new T.AnimationMixer(scene),
     clips = new Map<string, T.AnimationAction>();
   const rest = bone("hips").position.clone();
   function make(name: string) {
+    const source = authored.find((a) => a.name === name);
+    if (source) {
+      // Blender bakes identity keys on every joint. Let the runtime own fingers, sockets and secondary motion.
+      const clip = source.clone();
+      clip.tracks = clip.tracks.filter(
+        (track) =>
+          track.name === "hips.position" ||
+          (track.name.endsWith(".quaternion") &&
+            !/Index|Middle|Little|Ring|Thumb|Locks|Ends|Pleat|Ribbon|Socket/.test(
+              track.name,
+            )),
+      );
+      for (const t of clip.tracks) {
+        t.name =
+          bone(t.name.split(".")[0]).uuid + t.name.slice(t.name.indexOf("."));
+        t.scale(1 / source.duration);
+      }
+      clip.duration = 1;
+      const hands = grip({});
+      for (const [key, angles] of Object.entries(hands)) {
+        const q = new T.Quaternion().setFromEuler(
+          new T.Euler(...(angles as [number, number, number]), "YXZ"),
+        );
+        clip.tracks.push(
+          new T.QuaternionKeyframeTrack(
+            bone(key).uuid + ".quaternion",
+            [0, 1],
+            [...q.toArray(), ...q.toArray()],
+          ),
+        );
+      }
+      const baked = mixer.clipAction(clip);
+      baked.clampWhenFinished = true;
+      baked.setLoop(T.LoopOnce, 1);
+      clips.set(name, baked);
+      return;
+    }
     const times = samples(name);
     const frames = times.map((t) => pose(name, t));
     const tracks: T.KeyframeTrack[] = [];
@@ -283,7 +324,7 @@ export function choreography(scene: T.Group, bone: (n: string) => T.Object3D) {
       if (active)
         next.crossFadeFrom(
           active,
-          a || dodge || hit || land ? 0.056 : 0.115,
+          a || dodge || hit || land ? 0.032 : speed > 0 ? 0.063 : 0.091,
           false,
         );
       active = next;

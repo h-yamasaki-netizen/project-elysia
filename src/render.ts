@@ -7,10 +7,19 @@ import { UnrealBloomPass } from "three/examples/jsm/postprocessing/UnrealBloomPa
 import { OutputPass } from "three/examples/jsm/postprocessing/OutputPass.js";
 import { V, time, pi } from "./actorContext";
 export { V, time, pi };
+// MSAA allocates a multisampled canvas for the lifetime of its context.
+// Avoid that cost when booting into low. High always has its own FXAA pass.
+const lowBoot =
+  localStorage.elysiaQuality === "0" ||
+  (!localStorage.elysiaQuality && matchMedia("(pointer:coarse)").matches);
 export const scene = new T.Scene(),
   camera = new T.PerspectiveCamera(51, 1, 0.06, 220),
   canvas = document.querySelector("canvas")!,
-  renderer = new T.WebGLRenderer({ canvas, antialias: true });
+  renderer = new T.WebGLRenderer({
+    canvas,
+    antialias: !lowBoot,
+    powerPreference: "high-performance",
+  });
 export const mobile = matchMedia("(pointer:coarse)").matches;
 scene.fog = new T.FogExp2(0xa3b6e4, 0.021);
 const ambient = new T.HemisphereLight(0xfff7ff, 0xa1a2ee, 1.51);
@@ -50,6 +59,8 @@ gl_FragColor=vec4(mix(c,c*vec3(.104,.057,.19),eclipseLight),1.);
 }`,
   }),
 );
+// Let opaque geometry reject sky fragments before computing five octaves of clouds.
+sky.renderOrder = 9;
 scene.add(sky);
 const env = new T.DataTexture(
   new Uint8Array([

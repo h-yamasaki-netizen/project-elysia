@@ -35,10 +35,23 @@ const { hero } = await import("./hero").catch((e) => {
     "読み込めません。ページを再読み込みしてください。";
   throw e;
 });
-const actor = hero(
-  scene,
-  import.meta.env.DEV && test && location.search.includes("mtoon"),
-);
+const actor = hero(scene);
+const skeleton = new T.SkeletonHelper(actor.root);
+skeleton.visible = false;
+skeleton.renderOrder = 30;
+const lines = skeleton.material as T.LineBasicMaterial;
+lines.depthTest = false;
+lines.transparent = true;
+scene.add(skeleton);
+function inspect() {
+  const value = (id: string) => (byId(id) as HTMLSelectElement).value;
+  actor.lod(value("detailLevel") === "low");
+  actor.express(value("expression"));
+  actor.material.wireframe = value("meshView") === "wire";
+  skeleton.visible = value("meshView") === "skeleton";
+  if (test) draw(0, true);
+}
+byId("inspect").onchange = inspect;
 const shadow = new T.Mesh(
   new T.PlaneGeometry(2.1, 1.4),
   new T.ShaderMaterial({

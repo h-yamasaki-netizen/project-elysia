@@ -34,6 +34,7 @@ export class Enemy {
     this.state = state;
     this.age = 0;
     this.model.warn.visible = false;
+    this.model.warn.userData.baked = false;
   }
   hurt(n: number) {
     this.hp = Math.max(0, this.hp - n);
@@ -59,7 +60,12 @@ export class Enemy {
     let phase = 0;
     switch (state) {
       case "dead":
-        model.root.scale.multiplyScalar(Math.exp(-dt * 6));
+        if (model.update) {
+          model.update(state, this.age, this.wind, dt);
+          model.root.scale.setScalar(
+            0.88 * (1 - T.MathUtils.smoothstep(this.age, 0.49, 0.79)),
+          );
+        } else model.root.scale.multiplyScalar(Math.exp(-dt * 6));
         model.root.visible = this.age < 0.8;
         return;
       case "down":
@@ -117,14 +123,18 @@ export class Enemy {
         model.warn.position.copy(this.target);
         model.warn.position.y += 0.09;
         const attr = model.warn.geometry.attributes.position;
-        for (let i = 0; i < attr.count; i++) {
-          const h = height(
-            this.target.x + attr.getX(i) * this.radius,
-            this.target.z - attr.getY(i) * this.radius,
-          );
-          attr.setZ(i, h - this.target.y);
+        if (!model.warn.userData.baked)
+          for (let i = 0; i < attr.count; i++) {
+            const h = height(
+              this.target.x + attr.getX(i) * this.radius,
+              this.target.z - attr.getY(i) * this.radius,
+            );
+            attr.setZ(i, h - this.target.y);
+          }
+        if (!model.warn.userData.baked) {
+          attr.needsUpdate = true;
+          model.warn.userData.baked = true;
         }
-        attr.needsUpdate = true;
         model.warn.scale.setScalar(this.radius);
         model.warn.material.opacity = 0.48 + 0.48 * phase;
         if (phase >= 1) {
@@ -139,11 +149,13 @@ export class Enemy {
     }
     if (state === "chase" || state === "alert")
       model.root.rotation.y = Math.atan2(-delta.x, -delta.z);
-    model.pose(
-      phase,
-      state === "hurt",
-      state === "down",
-      state === "hurt" ? Math.max(0, 1 - this.age / 0.21) : 0,
-    );
+    if (model.update) model.update(this.state, this.age, this.wind, dt);
+    else
+      model.pose(
+        phase,
+        state === "hurt",
+        state === "down",
+        state === "hurt" ? Math.max(0, 1 - this.age / 0.21) : 0,
+      );
   }
 }

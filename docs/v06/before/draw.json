@@ -1,0 +1,223 @@
+[
+ {
+  "q": 2,
+  "calls": 200,
+  "tris": 810611,
+  "parts": {
+   "CylinderGeometry-58": {
+    "draw": 2,
+    "tris": 54432
+   },
+   "IcosahedronGeometry-60": {
+    "draw": 21,
+    "tris": 93600
+   },
+   "DodecahedronGeometry-108": {
+    "draw": 2,
+    "tris": 99504
+   },
+   "CylinderGeometry-76": {
+    "draw": 2,
+    "tris": 17664
+   },
+   "BoxGeometry-24": {
+    "draw": 2,
+    "tris": 15720
+   },
+   "enemy": {
+    "draw": 38,
+    "tris": 95104
+   },
+   "player": {
+    "draw": 99,
+    "tris": 306280
+   },
+   "SphereGeometry-1353": {
+    "draw": 1,
+    "tris": 2480
+   },
+   "PlaneGeometry-85255": {
+    "draw": 1,
+    "tris": 34080
+   },
+   "PlaneGeometry-3757": {
+    "draw": 1,
+    "tris": 7040
+   },
+   "TorusGeometry-729": {
+    "draw": 3,
+    "tris": 3840
+   },
+   "OctahedronGeometry-24": {
+    "draw": 1,
+    "tris": 8
+   },
+   "BufferGeometry-9": {
+    "draw": 10,
+    "tris": 34929
+   },
+   "BufferGeometry-33": {
+    "draw": 10,
+    "tris": 14652
+   },
+   "BufferGeometry-114": {
+    "draw": 2,
+    "tris": 8740
+   },
+   "PlaneGeometry-9": {
+    "draw": 4,
+    "tris": 22528
+   },
+   "PlaneGeometry-4": {
+    "draw": 1,
+    "tris": 10
+   }
+  }
+ },
+ {
+  "q": 1,
+  "calls": 187,
+  "tris": 766111,
+  "parts": {
+   "CylinderGeometry-58": {
+    "draw": 2,
+    "tris": 54432
+   },
+   "IcosahedronGeometry-60": {
+    "draw": 16,
+    "tris": 74980
+   },
+   "DodecahedronGeometry-108": {
+    "draw": 2,
+    "tris": 99504
+   },
+   "CylinderGeometry-76": {
+    "draw": 2,
+    "tris": 17664
+   },
+   "BoxGeometry-24": {
+    "draw": 2,
+    "tris": 15720
+   },
+   "enemy": {
+    "draw": 38,
+    "tris": 95104
+   },
+   "player": {
+    "draw": 99,
+    "tris": 306280
+   },
+   "SphereGeometry-1353": {
+    "draw": 1,
+    "tris": 2480
+   },
+   "PlaneGeometry-85255": {
+    "draw": 1,
+    "tris": 34080
+   },
+   "PlaneGeometry-3757": {
+    "draw": 1,
+    "tris": 7040
+   },
+   "TorusGeometry-729": {
+    "draw": 3,
+    "tris": 3840
+   },
+   "OctahedronGeometry-24": {
+    "draw": 1,
+    "tris": 8
+   },
+   "BufferGeometry-9": {
+    "draw": 6,
+    "tris": 16218
+   },
+   "BufferGeometry-33": {
+    "draw": 6,
+    "tris": 8987
+   },
+   "BufferGeometry-114": {
+    "draw": 2,
+    "tris": 8740
+   },
+   "PlaneGeometry-9": {
+    "draw": 4,
+    "tris": 21024
+   },
+   "PlaneGeometry-4": {
+    "draw": 1,
+    "tris": 10
+   }
+  }
+ },
+ {
+  "q": 0,
+  "calls": 115,
+  "tris": 410004,
+  "parts": {
+   "SphereGeometry-1353": {
+    "draw": 1,
+    "tris": 2480
+   },
+   "PlaneGeometry-85255": {
+    "draw": 1,
+    "tris": 34080
+   },
+   "PlaneGeometry-3757": {
+    "draw": 1,
+    "tris": 7040
+   },
+   "TorusGeometry-729": {
+    "draw": 3,
+    "tris": 3840
+   },
+   "OctahedronGeometry-24": {
+    "draw": 1,
+    "tris": 8
+   },
+   "CylinderGeometry-58": {
+    "draw": 1,
+    "tris": 27216
+   },
+   "IcosahedronGeometry-60": {
+    "draw": 4,
+    "tris": 8880
+   },
+   "DodecahedronGeometry-108": {
+    "draw": 1,
+    "tris": 49752
+   },
+   "CylinderGeometry-76": {
+    "draw": 1,
+    "tris": 8832
+   },
+   "BoxGeometry-24": {
+    "draw": 1,
+    "tris": 7860
+   },
+   "BufferGeometry-9": {
+    "draw": 4,
+    "tris": 6489
+   },
+   "BufferGeometry-33": {
+    "draw": 4,
+    "tris": 4961
+   },
+   "PlaneGeometry-9": {
+    "draw": 4,
+    "tris": 14832
+   },
+   "enemy": {
+    "draw": 30,
+    "tris": 76040
+   },
+   "player": {
+    "draw": 57,
+    "tris": 157684
+   },
+   "PlaneGeometry-4": {
+    "draw": 1,
+    "tris": 10
+   }
+  }
+ }
+]
