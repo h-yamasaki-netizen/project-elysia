@@ -58,7 +58,8 @@ const vault=[
 ];
 
 export type Movement074={speed:number;dodge:number;strike:number;enabled:boolean;sway?:boolean};
-export function weightShift(root:T.Object3D){
+export const gait074={stepIn:.071,afterStrike:.191,clearance:.09,unroll:17.8,turnDecay:15};
+export function weightShift(root:T.Object3D,gait=gait074){
   const lookup=new Map<string,T.Object3D>();
   root.traverse(b=>{if(b.name)lookup.set(b.name,b)});
   const get=(n:string)=>lookup.get(n)!;
@@ -131,8 +132,8 @@ export function weightShift(root:T.Object3D){
       savePose();return mode;
     }
     const cutOn=mode==="strike",jump=mode==="dodge",moving=mode==="run";
-    if(prev!==mode&&moving)cycle=prev==="strike"?.191:.071;
-    turnLag=first?0:wrap(turnLag+turn)*Math.exp(-(cutOn?38:15)*dt);
+    if(prev!==mode&&moving)cycle=prev==="strike"?gait.afterStrike:gait.stepIn;
+    turnLag=first?0:wrap(turnLag+turn)*Math.exp(-(cutOn?38:gait.turnDecay)*dt);
     if(abs(turnLag)<.0002)turnLag=0;
     const travelAxis=orientation.clone().multiply(euler(0,-turnLag,0));
     const t=cutOn?clock.t:0, u=jump?clamp(clock.t/dodgeSeconds):0;
@@ -201,7 +202,7 @@ export function weightShift(root:T.Object3D){
         const w=swingTime, peak=sin(PI*w)**2;
         support=f<stance;
         offset=span*.5-stride*f+stride*ease(w) - .065*peak*sin(tau*w);
-        height=(peak*(.08+.116*load+.068*cos(PI*w))+.09*sin(PI*w))*(1-.55*slow);
+        height=(peak*(.08+.116*load+.068*cos(PI*w))+gait.clearance*sin(PI*w))*(1-.55*slow);
         roll=peak*(1.28-.74*slow)*cos(2.61*w-.29);
         lateral=.008+.037*peak;
       }else if(jump){
@@ -291,7 +292,7 @@ export function weightShift(root:T.Object3D){
       if(!first && prev!=="base" && !l.support){
         for(const joint of [l.U,l.L,l.F]){
           const i=chain.indexOf(joint);
-          const limit=joint===l.L?17.8:20;
+          const limit=joint===l.L?gait.unroll:gait.unroll*1.12;
           const d=previous[i].angleTo(joint.quaternion);
           if(d>limit*dt)joint.quaternion.slerp(previous[i],1-limit*dt/d);
         }

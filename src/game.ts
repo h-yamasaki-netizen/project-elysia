@@ -457,10 +457,6 @@ function advance(dt: number) {
       if (e.hp && v.length() < min)
         move(p, collider, v.normalize().multiplyScalar(min - v.length()));
     }
-    paceNow =
-      moving && !c.active && !c.dodge
-        ? Math.min(pace, Math.hypot(p.x - before.x, p.z - before.z) / dt)
-        : 0;
     land = Math.max(0, land - dt / landSeconds);
     vy -= 20 * dt;
     state.air += vy * dt;
@@ -480,6 +476,11 @@ function advance(dt: number) {
         if (cue === "push") director.anticipate();
       },
     );
+    // Resolve the exit of a single-shot action before choosing a gait.
+    paceNow =
+      moving && !c.active && !c.dodge
+        ? Math.min(pace, Math.hypot(p.x - before.x, p.z - before.z) / dt)
+        : 0;
     for (const e of foes) e.tick(dt, p, incoming);
     world.step();
     meter?.split("physics", physicsStart);

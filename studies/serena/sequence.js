@@ -15,12 +15,12 @@ function drive(time){
  if(time>=3.8&&time<4.5)return 0;
  return null;
 }
-export function simulate(model, old, hz=60, interrupt=Infinity){
+export function simulate(model, old, hz=60, interrupt=Infinity,gait){
  const {root,joints}=model;
  root.position.copy(origin);root.rotation.set(0,0,0);
  model.apply({pose:'T',swords:true,sway:false});
  root.updateMatrixWorld(true);
- const c=new Combat(), controller=weightShift(root), data=[];
+ const c=new Combat(), controller=weightShift(root,gait), data=[];
  const footMarkers=controller.legs.map(l=>[
    l.F.worldToLocal(vec(l.position.x,0,l.position.z-.018)),
    l.F.worldToLocal(vec(l.position.x,0,l.position.z+.084))
