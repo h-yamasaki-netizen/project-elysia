@@ -1,0 +1,1 @@
+export function init(draw,canvas){const state={variant:'New',view:'face'};let angle=0;canvas.style.width='min(99vw,90vh)';const update=()=>draw({...state,angle},900,900);canvas.onpointermove=e=>{if(e.buttons){angle+=e.movementX;update()}};update()}

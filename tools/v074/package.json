@@ -1,0 +1,9 @@
+{
+  "name": "serena-study",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "pngjs": "7.0.0",
+    "gltf-validator": "2.0.0-dev.3.10"
+  }
+}

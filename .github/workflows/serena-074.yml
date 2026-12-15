@@ -25,19 +25,49 @@ jobs:
           node-version: '24'
       - run: npm ci
       - run: npm ci --prefix tools/v073
+      - run: npm ci --prefix tools/v074
       - run: node tools/v073/verify.mjs
+      - run: node tools/v074/build.mjs
       - run: npm run build && node combat.test.mjs
       - run: npx playwright install chromium --with-deps
-      - name: Capture the original A and B at the same angles
+      - name: Reproduce fixed-camera comparisons
         run: |
-          npx vite build studies/atelier --base ./
-          node tools/v073/review.mjs
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq fonts-noto-cjk ffmpeg
+          npx vite build studies/serena --base ./
+          node tools/v074/review.mjs
       - uses: actions/upload-artifact@v4
         with:
           name: serena-review
           path: |
-            docs/v073/portrait.jpg
-            docs/v073/full.jpg
-            docs/v073/hair.jpg
-            docs/v073/action.jpg
-          retention-days: 3
+            docs/v074/*.jpg
+            docs/v074/*.json
+            docs/v074/*.mp4
+            assets/characters/v074/*-Game.glb
+            assets/characters/v074/*-Master.glb.gz
+          retention-days: 2
+  record:
+    needs: review
+    if: github.repository == 'h-yamasaki-netizen/project-elysia' && github.ref == 'refs/heads/art/v0.7.4-serena-rework'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: serena-review
+          path: review-output
+      - name: Version only the generated model and review plates on this branch
+        run: |
+          mkdir -p assets/characters/v074 docs/v074
+          cp review-output/assets/characters/v074/Serena074-{Game.glb,Master.glb.gz} assets/characters/v074/
+          find review-output/docs/v074 -maxdepth 1 -type f \( -name '*.jpg' -o -name '*.json' -o -name '*.mp4' \) -exec cp {} docs/v074/ \;
+          git add -f assets/characters/v074/Serena074-{Game.glb,Master.glb.gz} docs/v074/
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          if ! git diff --cached --quiet; then
+            git commit -m "Record Serena 074 GLBs and measured renders from ${GITHUB_SHA:0:8}"
+            git push origin HEAD:refs/heads/art/v0.7.4-serena-rework
+          fi
