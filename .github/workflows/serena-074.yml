@@ -29,13 +29,12 @@ jobs:
       - run: node tools/v073/verify.mjs
       - run: node tools/v074/build.mjs
       - run: npm run build && node combat.test.mjs
+      - run: node tools/v074/measure.mjs
       - run: npx playwright install chromium --with-deps
       - name: Reproduce fixed-camera comparisons
         run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y -qq fonts-noto-cjk ffmpeg
           npx vite build studies/serena --base ./
-          node tools/v074/review.mjs
+          node tools/v074/poses.mjs
       - uses: actions/upload-artifact@v4
         with:
           name: serena-review

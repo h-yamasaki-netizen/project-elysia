@@ -1,3 +1,4 @@
+import { travelSpeed } from "../assets/animations/weightShift";
 import { meter } from "./meter";
 import { frameSeconds } from "./timestep";
 import * as T from "three";
@@ -418,7 +419,7 @@ function advance(dt: number) {
       moving = d.length(),
       run = keys.has("ShiftLeft") || keys.has("ShiftRight");
     const pace =
-      run && c.stamina > 2 && moving ? 8 : keys.has("ControlLeft") ? 2.1 : 5.1;
+      run && c.stamina > 2 && moving ? travelSpeed.sprint : keys.has("ControlLeft") ? travelSpeed.walk : travelSpeed.run;
     // Keep stride distance and enemy alert timing. Start the pose immediately and settle on release.
     speed = T.MathUtils.damp(speed, moving * pace, moving ? 18 : 52, dt);
     if (pace === 8) c.stamina = Math.max(0, c.stamina - 31 * dt);
@@ -437,7 +438,7 @@ function advance(dt: number) {
             ? 0.26
             : 1),
     );
-    if (c.dodge) d.copy(dash).multiplyScalar(12 * Math.min(dt, c.dodge));
+    if (c.dodge) d.copy(dash).multiplyScalar(travelSpeed.dodge * Math.min(dt, c.dodge));
     if (c.active) {
       const enemy = aim();
       const room = enemy

@@ -1,3 +1,4 @@
+import {weightShift} from "../assets/animations/weightShift";
 import * as T from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import modelURL from "../assets/characters/Serena06.glb?url";
@@ -92,6 +93,7 @@ export function hero(scene: T.Scene) {
   }
   lod(false);
   const play = choreography(body, bone, gltf.animations);
+  const grounded = weightShift(body);
   const head = bone("head"),
     chest = bone("chest");
   const arms = ["right", "left"].map((h, i) => ({
@@ -213,6 +215,14 @@ export function hero(scene: T.Scene) {
           "ZXY",
         );
     }
+    // The original mixer owns the other actions, facial channels and hand
+    // articulation. Grounded motion is evaluated last (no baked-run override).
+    if (sample === undefined) {
+      grounded.step(dt, {
+        speed, dodge, strike: a,
+        enabled: !air && !land && !hit && !dead && (!a || (k===0 && combo===1)),
+      });
+    } else grounded.reset(); // retained studio's isolated historical frames
     root.updateMatrixWorld(true);
   }
   animate(0.016, 0, 0, 0, 0, false, 0, 0, 0, 0);
@@ -220,10 +230,12 @@ export function hero(scene: T.Scene) {
     root,
     animate,
     blades,
+    poseSource: grounded.source,
     lod,
     material,
     express: (mode: string) => (expression = mode),
     settle: () => {
+      grounded.reset();
       pull = turn = brake = 0;
       prior = root.rotation.y;
     },
