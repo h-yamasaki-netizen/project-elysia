@@ -59,7 +59,9 @@ const vault=[
 
 export type Movement074={speed:number;dodge:number;strike:number;enabled:boolean;sway?:boolean};
 export function weightShift(root:T.Object3D){
-  const get=(n:string)=>root.getObjectByName(n)!;
+  const lookup=new Map<string,T.Object3D>();
+  root.traverse(b=>{if(b.name)lookup.set(b.name,b)});
+  const get=(n:string)=>lookup.get(n)!;
   const hips=get("hips"),home=hips.position.clone();
   root.updateWorldMatrix(true,true);
   const legs=[1,-1].map(s=>{
@@ -70,7 +72,8 @@ export function weightShift(root:T.Object3D){
     const toe=V(0,-ankle.y,.076);
     return {s,prefix,U,L,F,ankle,toe,lenA:upper.distanceTo(shin),lenB:shin.distanceTo(ankle),
       anchor:world(F),bearing:worldQ(F),position:world(F),rotation:worldQ(F),
-      support:false,atRest:false,groundY:0,vertical:0,angle:0,lastTouch:0};
+      support:false,groundY:0,stopFrom:world(F),stopQ:worldQ(F),
+      stopDelay:0,settle:false};
   });
   const chain=["hips","spine","chest","neck","head",...legs.flatMap(({prefix:p})=>
     ["Shoulder","UpperArm","LowerArm","Hand","UpperLeg","LowerLeg","Foot","Locks","Ends",
@@ -78,11 +81,11 @@ export function weightShift(root:T.Object3D){
   const previous=chain.map(b=>b.quaternion.clone());
   const saved=home.clone();
   let time=0,cycle=.072,load=0,braking=0,bank=0,accel=0,headTurn=0,drive=0,tail=0,ends=0;
-  let oldSpeed=0,lastYaw=0,entry=0,landing=0,prevMode="",previousRoot=world(root);
+  let turnLag=0,oldSpeed=0,lastYaw=0,entry=0,landing=0,prevMode="",previousRoot=world(root);
   const reset=()=>{
-    prevMode=""; time=load=braking=bank=accel=headTurn=drive=tail=ends=oldSpeed=landing=entry=0;
+    prevMode=""; turnLag=0;time=load=braking=bank=accel=headTurn=drive=tail=ends=oldSpeed=landing=entry=0;
     cycle=.072;
-    for(const l of legs)l.support=l.atRest=false;
+    for(const l of legs)l.support=l.settle=false;
   };
   // Invert a two-segment leg in world space. The pole comes from the pelvis,
   // not the view. Bone axes and lengths are read independently from each rig.
@@ -122,10 +125,14 @@ export function weightShift(root:T.Object3D){
     };
     if(mode==="base"){
       if(!first&&entry<.105)blendPose(1-Math.exp(-42*dt));
-      for(const l of legs)l.support=l.atRest=false;
+      for(const l of legs)l.support=l.settle=false;
       savePose();return mode;
     }
     const cutOn=mode==="strike",jump=mode==="dodge",moving=mode==="run";
+    if(prev!==mode&&moving)cycle=.071;
+    turnLag=first?0:wrap(turnLag+turn)*Math.exp(-(cutOn?38:15)*dt);
+    if(abs(turnLag)<.0002)turnLag=0;
+    const travelAxis=orientation.clone().multiply(euler(0,-turnLag,0));
     const t=cutOn?clock.t:0, u=jump?clamp(clock.t/dodgeSeconds):0;
     const [twist,thorax,swing,drop,fold,down,transfer,flick]=channel(t,cut);
     const [dip,bow,wind,float]=channel(u,vault);
@@ -147,8 +154,8 @@ export function weightShift(root:T.Object3D){
     const breath=sin(time*1.97), stagger=sin(time*1.97-.55);
     const force=jump?1:cutOn?bell(t,contact,.157):run;
     drive=approach(drive,force,15,dt);tail=approach(tail,drive,9,dt);ends=approach(ends,tail,7,dt);
-    const fall=.044*run*cos(2*phase-1.16);
-    const compress=down+dip+fall+.024*run+.066*braking+.108*landing+.034*accel;
+    const fall=.027*run*cos(2*phase-1.25);
+    const compress=down+dip+fall+.036*run+.066*braking+.108*landing+.034*accel;
     hips.position.copy(home).add(V(
       transfer+.02*sway+.01*breath*(1-run)+bank*.036,
       -compress+.003*breath, .03*run+.032*float-.036*braking));
@@ -156,12 +163,13 @@ export function weightShift(root:T.Object3D){
     const set=(name:string,x:number,y:number,z:number)=>{
       const b=get(name);if(b)b.rotation.set(x,y,z,"YXZ");
     };
-    set("hips",lean*.17,twist+wind-.128*pump,.028*sway-.081*bank);
+    set("hips",lean*.17,twist+wind-.128*pump-turnLag,.028*sway-.081*bank);
     set("spine",.018+lean*.56,thorax*.49+.158*run*cos(phase-.98),-.057*sway-.083*bank);
     set("chest",lean*.29+.018*stagger,thorax*.51+.218*run*cos(phase-1.26),.047*run*cos(phase-1.33)-.065*bank+transfer*1.23);
     set("neck",-lean*.56,-.39*(twist+thorax)+.14*bank-.091*pump,.062*headTurn);
     set("head",-.022-lean*.35+.013*sin(time*1.97-1.1),-.36*(twist+thorax)+.14*headTurn-.09*run*cos(phase-1.47),.012*stagger+.06*headTurn);
-    const sideAxis=V(1,0,0).applyQuaternion(orientation);
+    const sideAxis=V(1,0,0).applyQuaternion(travelAxis);
+    heading.set(0,0,1).applyQuaternion(travelAxis);
     for(const l of legs){
       const {s,prefix:p}=l;
       const f=(cycle+(s>0?0:.5))%1;
@@ -181,7 +189,7 @@ export function weightShift(root:T.Object3D){
         -s*(.06+.13*run+.23*float+attack*(other?-.18*reach:flick)),
         -s*(.055+.072*run+.078*float+.19*attack*reach));
       const slow=ease(speed,3.2,1.9);
-      const stance=.232+.24*slow-.046*ease(speed,5.1,8);
+      const stance=.222+.24*slow-.046*ease(speed,5.1,8);
       const swingTime=clamp((f-stance)/(1-stance));
       const stride=1.56+1.19*ease(speed,1.8,5.1)+.74*ease(speed,5.1,8);
       const span=stride*stance;
@@ -190,8 +198,8 @@ export function weightShift(root:T.Object3D){
       if(moving){
         const w=swingTime, peak=sin(PI*w)**2;
         support=f<stance;
-        offset=span*.5-stride*f+stride*ease(w) - .12*peak*sin(tau*w);
-        height=peak*(.118+.19*load+.088*cos(PI*w))*(1-.63*slow);
+        offset=span*.5-stride*f+stride*ease(w) - .065*peak*sin(tau*w);
+        height=(peak*(.08+.116*load+.068*cos(PI*w))+.09*sin(PI*w))*(1-.55*slow);
         roll=peak*(1.28-.74*slow)*cos(2.61*w-.29);
         lateral=.008+.037*peak;
       }else if(jump){
@@ -210,16 +218,33 @@ export function weightShift(root:T.Object3D){
         height=(lead?.14:.081)*sin(PI*walk);
         roll=(lead?.29:.46)*sin(tau*walk);
       }
-      const goal=root.localToWorld(V(l.ankle.x+s*lateral,l.ankle.y+height,l.ankle.z+offset));
-      const rotation=orientation.clone().multiply(euler(roll,s*.059,0));
+      const goal=V(l.ankle.x+s*lateral,l.ankle.y+height,l.ankle.z+offset)
+        .applyQuaternion(travelAxis).multiplyScalar(scale).add(now);
+      const rotation=travelAxis.clone().multiply(euler(roll,s*.059,0));
+      // Deceleration: keep the supporting heel down while the other leg
+      // completes its arc. Never replace a raised knee with the idle pose.
+      if(!first && mode==="idle" && prev!==mode && prev!=="base"){
+        l.stopFrom.copy(l.position);l.stopQ.copy(l.rotation);
+        l.stopDelay=l.support?.119:0;
+        l.settle=!l.support||goal.distanceTo(l.position)>.145*scale;
+      }
+      if(l.settle&&mode==="idle"){
+        const reach=clamp((entry-l.stopDelay)/.19);
+        const h=ease(reach);
+        goal.lerpVectors(l.stopFrom,goal,h);
+        goal.y+=.028*scale*sin(PI*h);
+        rotation.slerp(l.stopQ,1-h);
+        support=reach>=1||reach===0;
+        if(reach>=1)l.settle=false;
+      }else l.settle=false;
       const dist=world(l.U).distanceTo(l.anchor);
       if(first||prev==="base"||!l.support||!support||
-          (prev!==mode && (jump||prev==="dodge"))||dist>(l.lenA+l.lenB)*scale*1.022){
+          (prev!==mode && (jump||prev==="dodge"))||dist>(l.lenA+l.lenB)*scale*1.29){
         if(support){
           if(!first && prev!=="base" && l.support && prev!==mode && !jump && prev!=="dodge" &&
              dist<(l.lenA+l.lenB)*scale){
             goal.x=l.position.x;goal.z=l.position.z;
-          }else if(!first&&prev!=="base"&&mode==="idle"){
+          }else if(!first&&prev!=="base"&&mode==="idle"&&l.support){
             goal.x=l.position.x;goal.z=l.position.z;
           }
           l.anchor.copy(goal);l.bearing.copy(rotation);l.groundY=now.y;
@@ -229,7 +254,7 @@ export function weightShift(root:T.Object3D){
         l.anchor.y+=now.y-l.groundY;l.groundY=now.y;
         goal.copy(l.anchor);rotation.copy(l.bearing);
       }
-      if(!first&&entry<.106&&prev!=="base"&&!support){
+      if(!first&&entry<.115&&prev!=="base"&&!support&&mode!=='idle'){
         const k=1-Math.exp(-(jump?55:32)*dt);
         goal.lerp(l.position,1-k);rotation.slerp(l.rotation,1-k);
       }
@@ -243,7 +268,7 @@ export function weightShift(root:T.Object3D){
       const q=world(l.U).sub(l.position),d=(l.lenA+l.lenB-.002)*scale;
       sink=max(sink,q.y-sqrt(max(0,d*d-q.x*q.x-q.z*q.z)));
     }
-    hips.position.y-=min(.116,sink/scale);
+    hips.position.y-=min(.19,sink/scale);
     for(const l of legs){
       const {s,prefix:p}=l;
       solve(l,l.position,l.rotation,heading.clone().addScaledVector(sideAxis,s*(.11+.12*float)),scale);
@@ -263,7 +288,7 @@ export function weightShift(root:T.Object3D){
       const k=1-Math.exp(-(jump?31:23)*dt);
       for(const [i,b] of chain.entries()){
         if(legs.some(l=>l.support&&(b===l.F||b===l.U||b===l.L)))continue;
-        if(b!==hips)b.quaternion.slerp(previous[i],1-k);
+        if(b!==hips&&!legs.some(l=>b===l.F||b===l.U||b===l.L))b.quaternion.slerp(previous[i],1-k);
       }
     }
     savePose();root.updateWorldMatrix(true,true);
