@@ -1,7 +1,7 @@
 import * as T from "three";
 import {figure,files,unit} from "../fit/figure.js";
 import {style} from "../atelier/materials.js";
-import {applyFrame} from './sequence.js';
+import {applyFrame,length} from './sequence.js';
 import {init} from "./ui.js";
 files.AGame = new URL(
   "../../assets/characters/v073/Serena073-A-Game.glb",
@@ -22,6 +22,16 @@ files.BMaster = new URL(
 
 files.NewGame=new URL("../../assets/characters/v074/Serena074-Game.glb",import.meta.url).href;
 files.NewMaster=new URL("../../assets/characters/v074/Serena074-Master.glb.gz",import.meta.url).href;
+// Use repository-relative URLs only in the self-contained static document.
+// Vite's own build continues to serve content-hashed assets.
+if(document.documentElement.hasAttribute('data-checkout')){
+  for(const [variant,stem] of Object.entries({A:'v073/Serena073-A-',B:'v073/Serena073-B-',New:'v074/Serena074-'})){
+    for(const detail of ['Game','Master']){
+      const path='../../assets/characters/'+stem+detail+'.glb'+(detail==='Master'?'.gz':'');
+      files[variant+detail]=new URL(path,location.href).href;
+    }
+  }
+}
 const canvas = document.querySelector("#model");
 const renderer = new T.WebGLRenderer({ canvas, antialias: true, alpha: true });
 const scene = new T.Scene();
@@ -49,7 +59,7 @@ const frames = {
   hair: [305, 142],
   body: [714, 334],
   action: [930, 310],
-  cloth: [345, 245],
+  cloth: [345, 245], cape:[120,225], eyelid:[24,64], lips:[23,89], backHair:[411,194],
 };
 // A normal build resolves GLBs through Vite. The offline edition embeds
 // gzip blocks under non-executable script tags and inflates only on demand.
@@ -139,6 +149,10 @@ async function draw(state, width, height) {
   const a = (angle * Math.PI) / 180;
   camera.position.set(4 * Math.sin(a), (668 - y) * unit, 4 * Math.cos(a));
   camera.lookAt(0, (668 - y) * unit, 0);
+  // The detail macro uses the exact same orthographic camera on all rigs.
+  if(view==='eyelid'){
+    camera.position.x-=.041;camera.lookAt(-.041,(668-y)*unit,0);
+  }
   camera.updateProjectionMatrix();
   camera.updateMatrixWorld();
   let frame;
@@ -194,5 +208,5 @@ async function draw(state, width, height) {
   return {calls,triangles,source:frame?.source,mode:frame?.mode,expressions:[...new Set(model.parts.flatMap(p=>Object.keys(p.morphTargetDictionary||{})))]};
 }
 if(new URLSearchParams(location.search).has('capture')){
- window.study={draw};
+ window.study={draw,length};
 }else init(draw,canvas);

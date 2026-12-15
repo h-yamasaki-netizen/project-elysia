@@ -57,6 +57,7 @@ for(const lod of ['Game','Master']){
  info[lod]={sha256:digest(buf),bytes:buf.length,images:doc.images.map((_,i)=>digest(re.png(i))),
    triangles:Object.values(meshes).reduce((a,b)=>a+b,0),meshes,joints:doc.skins[0].joints.length,
    expressions:[...names],fitted,silk,errors:issues.numErrors,warnings:issues.numWarnings,
+   notes:issues.messages.filter(m=>m.severity===1).slice(0,8),
    clips:doc.animations.map(a=>a.name)};
  info[lod].bones=doc.skins[0].joints.map(i=>doc.nodes[i]).filter(n=>!/(Thumb|Index|Ring|Little|Middle|right)/.test(n.name)).map(n=>[n.name,n.translation?.map(a=>+a.toFixed(5))]);
 }

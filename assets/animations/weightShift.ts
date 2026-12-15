@@ -81,6 +81,7 @@ export function weightShift(root:T.Object3D){
   const previous=chain.map(b=>b.quaternion.clone());
   const saved=home.clone();
   let time=0,cycle=.072,load=0,braking=0,bank=0,accel=0,headTurn=0,drive=0,tail=0,ends=0;
+  let catchStep=false;
   let turnLag=0,oldSpeed=0,lastYaw=0,entry=0,landing=0,prevMode="",previousRoot=world(root);
   const reset=()=>{
     prevMode=""; turnLag=0;time=load=braking=bank=accel=headTurn=drive=tail=ends=oldSpeed=landing=entry=0;
@@ -116,6 +117,7 @@ export function weightShift(root:T.Object3D){
     const distance=first?0:Math.hypot(now.x-previousRoot.x,now.z-previousRoot.z)/scale;
     if(prevMode!==mode)entry=0;
     const prev=prevMode;
+    if(prev!==mode)catchStep=prev==="strike"&&mode==="run";
     if(prev==="dodge" && mode!=="dodge")landing=1;
     previousRoot=now;lastYaw=angle;prevMode=mode;time+=dt;entry+=dt;
     const savePose=()=>{saved.copy(hips.position);chain.forEach((b,i)=>previous[i].copy(b.quaternion))};
@@ -129,7 +131,7 @@ export function weightShift(root:T.Object3D){
       savePose();return mode;
     }
     const cutOn=mode==="strike",jump=mode==="dodge",moving=mode==="run";
-    if(prev!==mode&&moving)cycle=.071;
+    if(prev!==mode&&moving)cycle=prev==="strike"?.191:.071;
     turnLag=first?0:wrap(turnLag+turn)*Math.exp(-(cutOn?38:15)*dt);
     if(abs(turnLag)<.0002)turnLag=0;
     const travelAxis=orientation.clone().multiply(euler(0,-turnLag,0));
@@ -238,6 +240,18 @@ export function weightShift(root:T.Object3D){
         if(reach>=1)l.settle=false;
       }else l.settle=false;
       const dist=world(l.U).distanceTo(l.anchor);
+      // Run input is already moving the capsule near the end of the cut.
+      // Release the trailing ankle before it hits the extension limit.
+      if(cutOn && t>.575 && distance>.008){
+        const release=ease(t,.575,.755);
+        if(s<0){
+          support=false;
+          goal.y+=.052*scale*release;
+          goal.z-=.048*scale*release*heading.z;
+          goal.x-=.048*scale*release*heading.x;
+        }else if(l.support&&dist>(l.lenA+l.lenB-.017)*scale) support=false;
+      }
+      if(catchStep&&entry<.082 && s<0) support=false;
       if(first||prev==="base"||!l.support||!support||
           (prev!==mode && (jump||prev==="dodge"))||dist>(l.lenA+l.lenB)*scale*1.29){
         if(support){
@@ -254,8 +268,8 @@ export function weightShift(root:T.Object3D){
         l.anchor.y+=now.y-l.groundY;l.groundY=now.y;
         goal.copy(l.anchor);rotation.copy(l.bearing);
       }
-      if(!first&&entry<.115&&prev!=="base"&&!support&&mode!=='idle'){
-        const k=1-Math.exp(-(jump?55:32)*dt);
+      if(!first&&entry<.127&&prev!=="base"&&!support&&mode!=='idle'){
+        const k=1-Math.exp(-(jump?39:catchStep?13+entry*310:32)*dt);
         goal.lerp(l.position,1-k);rotation.slerp(l.rotation,1-k);
       }
       l.support=support;
@@ -272,6 +286,16 @@ export function weightShift(root:T.Object3D){
     for(const l of legs){
       const {s,prefix:p}=l;
       solve(l,l.position,l.rotation,heading.clone().addScaledVector(sideAxis,s*(.11+.12*float)),scale);
+      // A swinging leg carries angular velocity through the exit. Bound the
+      // unweighted arc only; contact positions are still solved exactly.
+      if(!first && prev!=="base" && !l.support){
+        for(const joint of [l.U,l.L,l.F]){
+          const i=chain.indexOf(joint);
+          const limit=joint===l.L?17.8:20;
+          const d=previous[i].angleTo(joint.quaternion);
+          if(d>limit*dt)joint.quaternion.slerp(previous[i],1-limit*dt/d);
+        }
+      }
       const hair=state.sway===false?0:1;
       const wave=sin(time*2.33+s*.65);
       set(p+"Locks",hair*(.26*tail+.028*wave),-bank*.09*hair,s*(.034*wave+.057*drive)*hair);

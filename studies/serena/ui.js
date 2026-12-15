@@ -1,6 +1,8 @@
 import {changes,length,sampleRate} from './sequence.js';
 
-const sheets=Object.values(import.meta.glob('../../docs/references/serena/0*.webp',{eager:true,query:'?url',import:'default'}));
+const sheets=document.documentElement.hasAttribute('data-checkout')?
+  ["01_face_turnaround.webp","02_head_base.webp","03_hair_breakdown.webp","04_facial_details.webp","05_fullbody.webp","06_costume_parts.webp"].map(name=>'../../docs/references/serena/'+name):
+  Object.values(import.meta.glob('../../docs/references/serena/0*.webp',{eager:true,query:'?url',import:'default'}));
 const $=id=>document.getElementById(id);
 const movies={turntable:'一周',front:'正面',side:'側面',back:'背面'};
 function resources(){
@@ -8,7 +10,7 @@ function resources(){
     const a=document.createElement('a');
     a.textContent=label;a.href=url;$(id).append(a);return a;
   }
-  const plates={face:'顔',head:'髪なし',outline:'輪郭',angles:'左右の斜め',hair:'背面の髪',full:'全身',clay:'無彩色',expression:'表情',poses:'連続動作'};
+  const plates={face:'顔',head:'髪なし',outline:'輪郭',angles:'左右の斜め',hair:'背面の髪',cascade:'後ろ髪と③',parts:'目と口・肩',full:'全身',clay:'無彩色',expression:'表情',poses:'連続動作'};
   for(const [k,v] of Object.entries(plates))link('plates',v,'../../docs/v074/'+k+'.jpg');
   for(const [k,v] of Object.entries(movies))for(const suffix of k==='turntable'?['']:['','-half']){
     const a=link('films',v+(suffix?' · 0.5倍':' · 等速'),'../../docs/v074/'+k+suffix+'.mp4');

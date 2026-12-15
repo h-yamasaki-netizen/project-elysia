@@ -274,6 +274,17 @@ try {
   await board('hair',{w:422,h:474,ss:1.32,cols:reference,rows:[180,90,0].map((angle,i)=>({
     angle,view:'bust',version:'Master',pose:'T',sway:false,ref:[1,[1286,950,261][i],108,342]
   })),title:'HAIR    05',note:'外側のカール、肩越しの抜け、背中の交差を比較。'});
+  await board('parts',{...standard,w:422,h:275,cols:reference,rows:[
+    {view:'eyelid',expression:'Neutral',pose:'T',ref:[4,924,160,220]},
+    {view:'eyelid',expression:'Blink',pose:'T',ref:[4,1172,160,220]},
+    {view:'lips',expression:'Neutral',pose:'T',ref:[4,124,696,98]},
+    {view:'lips',expression:'Smile',pose:'T',ref:[4,949,696,98]},
+    {view:'cape',pose:'T',ref:[5,158,134,169]},
+  ],title:'DETAIL    04   /   06',note:'④⑥は部品図。部分を等方拡大した比較。まぶた・微笑み・肩当ての形を確認。'});
+  await board('cascade',{...standard,w:375,h:474,cols:reference,rows:[
+    {view:'backHair',angle:180,pose:'T',ref:[3,1048,158,407]},
+    {view:'backHair',angle:180,pose:'T',ref:[3,1342,158,407],mode:'clay'},
+  ],title:'WAVES    03',note:'③は髪単体の分解図。3Dは全身に取り付けたまま同じ位置で撮影。'});
   await board('expression',{...standard,w:352,h:362,cols:ABN,rows:['Neutral','Blink','Smile','Resolve','Open'].map(expression=>({expression,version:'Game',angle:22,pose:'T'})),title:'EXPRESSION'});
   await writeFile(out+'/sections.json', JSON.stringify(await page.evaluate(()=>window.widths()),null,2)+'\n');
   await writeFile(out+'/renders.json',JSON.stringify(report,null,2)+'\n');
