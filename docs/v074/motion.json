@@ -496,7 +496,7 @@
     ],
     "matchingSupportWindowsMM": {
       "count": 19,
-      "mean": 216.072,
+      "mean": 236.7608,
       "p95": 524.2745,
       "max": 524.2745
     }
@@ -998,7 +998,7 @@
     ],
     "matchingSupportWindowsMM": {
       "count": 19,
-      "mean": 216.072,
+      "mean": 236.7608,
       "p95": 524.2745,
       "max": 524.2745
     }
@@ -1049,75 +1049,75 @@
       }
     ],
     "below35mmTravelPerFrameMM": {
-      "count": 24,
-      "mean": 5.0573,
-      "p95": 22.7976,
-      "max": 50.3068
+      "count": 27,
+      "mean": 7.5626,
+      "p95": 50.3068,
+      "max": 51.855
     },
     "plantedSlidingMM": {
       "count": 19,
-      "mean": 2.5919,
-      "p95": 49.2458,
-      "max": 49.2458
+      "mean": 0,
+      "p95": 0,
+      "max": 0
     },
     "plantedHeightErrorMM": {
       "count": 19,
-      "mean": 2.2266,
-      "p95": 42.306,
-      "max": 42.306
+      "mean": 0,
+      "p95": 0,
+      "max": 0
     },
     "jointStepDegrees": {
       "count": 168,
-      "mean": 16.0824,
-      "p95": 38.6867,
-      "max": 90.5894
+      "mean": 15.3074,
+      "p95": 33.9955,
+      "max": 47.4762
     },
     "transitionDegrees": {
       "count": 57,
-      "mean": 19.5073,
-      "p95": 47.4762,
-      "max": 90.5894
+      "mean": 17.7009,
+      "p95": 33.9955,
+      "max": 47.4762
     },
     "largestJumps": [
-      [
-        90.5894,
-        "rightLowerLeg",
-        3.9667
-      ],
-      [
-        59.2229,
-        "leftFoot",
-        1.6
-      ],
-      [
-        50.0653,
-        "rightLowerLeg",
-        2.3333
-      ],
       [
         47.4762,
         "hips",
         1.4333
       ],
       [
-        47.2154,
-        "rightLowerLeg",
-        4.4
+        38.1972,
+        "leftFoot",
+        1.6
       ],
       [
-        43.1726,
+        35.7584,
         "rightLowerLeg",
-        4.0667
+        0.6667
       ],
       [
-        42.5455,
+        35.5497,
         "rightLowerLeg",
-        4.0333
+        0.7667
       ],
       [
-        40.0948,
+        34.9128,
+        "rightUpperArm",
+        3.3667
+      ],
+      [
+        33.9955,
         "leftLowerLeg",
-        4.3667
+        0.6
+      ],
+      [
+        33.9955,
+        "leftLowerLeg",
+        0.6333
+      ],
+      [
+        33.9955,
+        "rightLowerLeg",
+        1.6333
       ]
     ],
     "responseMilliseconds": [
@@ -1500,9 +1500,9 @@
     ],
     "matchingSupportWindowsMM": {
       "count": 19,
-      "mean": 2.5919,
-      "p95": 49.2458,
-      "max": 49.2458
+      "mean": 0,
+      "p95": 0,
+      "max": 0
     }
   },
   "A60": {
@@ -2001,8 +2001,8 @@
       ]
     ],
     "matchingSupportWindowsMM": {
-      "count": 46,
-      "mean": 97.5112,
+      "count": 45,
+      "mean": 111.4864,
       "p95": 172.2558,
       "max": 326.1017
     }
@@ -2503,8 +2503,8 @@
       ]
     ],
     "matchingSupportWindowsMM": {
-      "count": 46,
-      "mean": 97.5112,
+      "count": 45,
+      "mean": 111.4864,
       "p95": 172.2558,
       "max": 326.1017
     }
@@ -2555,60 +2555,40 @@
       }
     ],
     "below35mmTravelPerFrameMM": {
-      "count": 59,
-      "mean": 11.682,
-      "p95": 140.9605,
-      "max": 208.4471
+      "count": 65,
+      "mean": 19.9458,
+      "p95": 147.4805,
+      "max": 341.4957
     },
     "plantedSlidingMM": {
-      "count": 46,
-      "mean": 2.0379,
-      "p95": 5.4138,
-      "max": 47.9072
+      "count": 45,
+      "mean": 0,
+      "p95": 0,
+      "max": 0
     },
     "plantedHeightErrorMM": {
-      "count": 46,
-      "mean": 2.5997,
-      "p95": 5.289,
-      "max": 74.2915
+      "count": 45,
+      "mean": 0,
+      "p95": 0,
+      "max": 0
     },
     "jointStepDegrees": {
       "count": 336,
-      "mean": 8.6583,
-      "p95": 23.6274,
-      "max": 62.2483
+      "mean": 7.9487,
+      "p95": 19.0986,
+      "max": 38.6651
     },
     "transitionDegrees": {
       "count": 114,
-      "mean": 10.4431,
-      "p95": 25.7268,
-      "max": 62.2483
+      "mean": 9.2468,
+      "p95": 19.4329,
+      "max": 38.6651
     },
     "largestJumps": [
-      [
-        62.2483,
-        "rightLowerLeg",
-        3.95
-      ],
-      [
-        50.634,
-        "leftFoot",
-        1.6
-      ],
       [
         38.6651,
         "hips",
         1.4167
-      ],
-      [
-        38.0957,
-        "rightLowerLeg",
-        4.0333
-      ],
-      [
-        31.2027,
-        "rightLowerLeg",
-        4.05
       ],
       [
         30.6982,
@@ -2616,14 +2596,34 @@
         3.35
       ],
       [
-        30.4123,
+        25.3413,
         "rightLowerLeg",
-        4.3833
+        4.2167
       ],
       [
-        29.0472,
+        25.0078,
+        "rightLowerLeg",
+        1.2
+      ],
+      [
+        22.5439,
+        "rightLowerLeg",
+        1.3167
+      ],
+      [
+        20.6666,
+        "hips",
+        3.9667
+      ],
+      [
+        20.2293,
         "leftLowerLeg",
-        0.6
+        0.9333
+      ],
+      [
+        19.7148,
+        "hips",
+        1.0167
       ]
     ],
     "responseMilliseconds": [
@@ -3005,10 +3005,10 @@
       ]
     ],
     "matchingSupportWindowsMM": {
-      "count": 46,
-      "mean": 2.0379,
-      "p95": 5.4138,
-      "max": 47.9072
+      "count": 45,
+      "mean": 0,
+      "p95": 0,
+      "max": 0
     }
   }
 }
