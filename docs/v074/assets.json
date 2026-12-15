@@ -1,0 +1,505 @@
+{
+  "Game": {
+    "sha256": "f92c14c4c1f828794a09ea1a9aa2cfe62b3e670d013ae2cde8598154db29ef79",
+    "bytes": 6966488,
+    "images": [
+      "0a985901da15a2d0ee7f9bb12206c5e86d90027ef4d27bf562e159bc492bbe7e",
+      "e4d08f04d91dba8e6067300b686bfeeaa0baa3648bd71461cc5dd952eee1d44b",
+      "3dc66b2dd769e1c71526122e26b2fed638db578564bc02249a354d07f6a48823",
+      "15dee5f4d9f7de4ba8a9c525bba3646bd796fc5adbc103adb4c7228d963c43c2",
+      "18a3b11748266244fe810ae073cccc3e215baefafdc00b147bf46a066beae159"
+    ],
+    "triangles": 146280,
+    "meshes": {
+      "Anatomy": 32292,
+      "Iris.R": 4752,
+      "Ocular.R": 5040,
+      "Pinna.R": 9592,
+      "Reflections.R": 10924,
+      "Serena • Head": 43716,
+      "Hair_Crown": 36960,
+      "Twin_Stars": 3004
+    },
+    "joints": 71,
+    "expressions": [
+      "GazeLeft",
+      "GazeRight",
+      "Blink.R",
+      "Smile",
+      "Resolve",
+      "Upper.R",
+      "Lower.R",
+      "Blink.L",
+      "Upper.L",
+      "Lower.L",
+      "Open"
+    ],
+    "fitted": {
+      "ornaments": 2906,
+      "collar": 2525
+    },
+    "silk": [
+      "30b4603b66b29026ec4c38dc0dfb7a0cbc2c8b2c152a603acc4c3ff2a4fc99c1"
+    ],
+    "errors": 0,
+    "warnings": 3,
+    "clips": [
+      "Grip",
+      "Relax",
+      "run",
+      "strike01"
+    ],
+    "bones": [
+      [
+        "hips",
+        [
+          0,
+          1.00415,
+          0
+        ]
+      ],
+      [
+        "spine",
+        [
+          0,
+          0.18512,
+          -0.0028
+        ]
+      ],
+      [
+        "chest",
+        [
+          0,
+          0.14024,
+          0.0028
+        ]
+      ],
+      [
+        "neck",
+        [
+          0,
+          0.19915,
+          -0.00841
+        ]
+      ],
+      [
+        "head",
+        [
+          0,
+          0.08709,
+          -0.0028
+        ]
+      ],
+      [
+        "leftLocks",
+        [
+          0.07293,
+          0.01402,
+          -0.05329
+        ]
+      ],
+      [
+        "leftEnds",
+        [
+          0.06451,
+          -0.24136,
+          -0.06171
+        ]
+      ],
+      [
+        "leftTemple",
+        [
+          0.08134,
+          0.00841,
+          0.07012
+        ]
+      ],
+      [
+        "leftTassel",
+        [
+          0.115,
+          0.10659,
+          0.04488
+        ]
+      ],
+      [
+        "leftShoulder",
+        [
+          0.0561,
+          0.14585,
+          0
+        ]
+      ],
+      [
+        "leftUpperArm",
+        [
+          0.10378,
+          -0.0028,
+          0
+        ]
+      ],
+      [
+        "leftLowerArm",
+        [
+          0.24683,
+          0,
+          -0.0028
+        ]
+      ],
+      [
+        "leftHand",
+        [
+          0.21598,
+          -0.0028,
+          0.0028
+        ]
+      ],
+      [
+        "leftSocket",
+        [
+          0.06311,
+          -0.02791,
+          0.00028
+        ]
+      ],
+      [
+        "leftTrailBase",
+        [
+          0,
+          0,
+          0.06732
+        ]
+      ],
+      [
+        "leftTrailTip",
+        [
+          0,
+          0,
+          0.90878
+        ]
+      ],
+      [
+        "leftUpperLeg",
+        [
+          0.07012,
+          0,
+          0
+        ]
+      ],
+      [
+        "leftLowerLeg",
+        [
+          -0.01963,
+          -0.4011,
+          0.00561
+        ]
+      ],
+      [
+        "leftFoot",
+        [
+          -0.00841,
+          -0.46841,
+          -0.00561
+        ]
+      ],
+      [
+        "leftRibbon",
+        [
+          0.10939,
+          0.1739,
+          -0.0589
+        ]
+      ],
+      [
+        "leftTrain",
+        [
+          0.08695,
+          -0.37585,
+          -0.03646
+        ]
+      ],
+      [
+        "leftPleat",
+        [
+          0.07012,
+          0.16549,
+          0.06171
+        ]
+      ],
+      [
+        "leftCounter",
+        [
+          0.07012,
+          0.16549,
+          -0.06171
+        ]
+      ]
+    ]
+  },
+  "Master": {
+    "sha256": "675f90bd80866293b8de764a047e582860914518f1ed377bffe0b010b19ac183",
+    "bytes": 15980960,
+    "images": [
+      "5227b061b02e0ca9631a794144f71dfe20f023c419adf726f2a0241e143e4eca",
+      "e4d08f04d91dba8e6067300b686bfeeaa0baa3648bd71461cc5dd952eee1d44b",
+      "3dc66b2dd769e1c71526122e26b2fed638db578564bc02249a354d07f6a48823",
+      "15dee5f4d9f7de4ba8a9c525bba3646bd796fc5adbc103adb4c7228d963c43c2",
+      "2836775022f8dbd1406cdceade24b2af5a78a57bdda4f57040329ec3dcda9605"
+    ],
+    "triangles": 295476,
+    "meshes": {
+      "Anatomy": 32796,
+      "Brows.L": 792,
+      "Brows.R": 792,
+      "Iris.L": 2376,
+      "Iris.R": 2376,
+      "Lashes.L": 720,
+      "Lashes.R": 720,
+      "Lip edges": 464,
+      "Lower lid.L": 312,
+      "Lower lid.R": 312,
+      "Ocular.L": 2520,
+      "Ocular.R": 2520,
+      "Oral lining": 2704,
+      "Pinna.L": 4796,
+      "Pinna.R": 4796,
+      "Reflections.L": 540,
+      "Reflections.R": 540,
+      "Serena • Head": 43716,
+      "Silks.L": 810,
+      "Silks.R": 810,
+      "Upper lid.L": 704,
+      "Upper lid.R": 704,
+      "Aster_Wings": 6800,
+      "Capelet": 12384,
+      "Corset": 3152,
+      "Filigree": 44624,
+      "Hair_Crown": 14112,
+      "Hair_Fringe": 23040,
+      "Hair_Mantle": 41384,
+      "Hair_Temples": 8488,
+      "Hair_Wisps": 10400,
+      "Taffeta": 13840,
+      "Twin_Stars": 10432
+    },
+    "joints": 71,
+    "expressions": [
+      "Smile",
+      "Resolve",
+      "GazeLeft",
+      "GazeRight",
+      "Blink.L",
+      "Upper.L",
+      "Blink.R",
+      "Upper.R",
+      "Open",
+      "Lower.L",
+      "Lower.R"
+    ],
+    "fitted": {
+      "ornaments": 6028,
+      "collar": 7452
+    },
+    "silk": [
+      "81cd0964555f2226a32612fe4d901303764ec07c46dbf1a26fde39a6ac89ef59",
+      "09247a5d6b513d58fc5d7719469f334d293424281822bd4e8762ecc2cb37aac5",
+      "ddf420110859e8ff0f7e9aa7d74b45ab4808d47ec9b258b6b8d87c2cef83a591",
+      "caba49dbe39a71220a9e7bfbb666a8004b24baa7b61d311133ac6aed1800b045",
+      "a6ca926fa13279ef24aa515cdbf6aeac870a432bc6b161ac9246387779f31625"
+    ],
+    "errors": 0,
+    "warnings": 12,
+    "clips": [
+      "Grip",
+      "Relax",
+      "run",
+      "strike01"
+    ],
+    "bones": [
+      [
+        "hips",
+        [
+          0,
+          1.00415,
+          0
+        ]
+      ],
+      [
+        "spine",
+        [
+          0,
+          0.18512,
+          -0.0028
+        ]
+      ],
+      [
+        "chest",
+        [
+          0,
+          0.14024,
+          0.0028
+        ]
+      ],
+      [
+        "neck",
+        [
+          0,
+          0.19915,
+          -0.00841
+        ]
+      ],
+      [
+        "head",
+        [
+          0,
+          0.08709,
+          -0.0028
+        ]
+      ],
+      [
+        "leftLocks",
+        [
+          0.07293,
+          0.01402,
+          -0.05329
+        ]
+      ],
+      [
+        "leftEnds",
+        [
+          0.06451,
+          -0.24136,
+          -0.06171
+        ]
+      ],
+      [
+        "leftTemple",
+        [
+          0.08134,
+          0.00841,
+          0.07012
+        ]
+      ],
+      [
+        "leftTassel",
+        [
+          0.115,
+          0.10659,
+          0.04488
+        ]
+      ],
+      [
+        "leftShoulder",
+        [
+          0.0561,
+          0.14585,
+          0
+        ]
+      ],
+      [
+        "leftUpperArm",
+        [
+          0.10378,
+          -0.0028,
+          0
+        ]
+      ],
+      [
+        "leftLowerArm",
+        [
+          0.24683,
+          0,
+          -0.0028
+        ]
+      ],
+      [
+        "leftHand",
+        [
+          0.21598,
+          -0.0028,
+          0.0028
+        ]
+      ],
+      [
+        "leftSocket",
+        [
+          0.06311,
+          -0.02791,
+          0.00028
+        ]
+      ],
+      [
+        "leftTrailBase",
+        [
+          0,
+          0,
+          0.06732
+        ]
+      ],
+      [
+        "leftTrailTip",
+        [
+          0,
+          0,
+          0.90878
+        ]
+      ],
+      [
+        "leftUpperLeg",
+        [
+          0.07012,
+          0,
+          0
+        ]
+      ],
+      [
+        "leftLowerLeg",
+        [
+          -0.01963,
+          -0.4011,
+          0.00561
+        ]
+      ],
+      [
+        "leftFoot",
+        [
+          -0.00841,
+          -0.46841,
+          -0.00561
+        ]
+      ],
+      [
+        "leftRibbon",
+        [
+          0.10939,
+          0.1739,
+          -0.0589
+        ]
+      ],
+      [
+        "leftTrain",
+        [
+          0.08695,
+          -0.37585,
+          -0.03646
+        ]
+      ],
+      [
+        "leftPleat",
+        [
+          0.07012,
+          0.16549,
+          0.06171
+        ]
+      ],
+      [
+        "leftCounter",
+        [
+          0.07012,
+          0.16549,
+          -0.06171
+        ]
+      ]
+    ]
+  }
+}
