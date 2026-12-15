@@ -92,32 +92,32 @@
     },
     "New": {
       "crown": {
-        "span": 116,
-        "holes": 8
+        "span": 117,
+        "holes": 9
       },
       "temple": {
-        "span": 96,
+        "span": 97,
         "holes": 0
       },
       "cheek": {
         "span": 117,
-        "holes": 17
-      },
-      "aboveShoulder": {
-        "span": 124,
         "holes": 13
       },
+      "aboveShoulder": {
+        "span": 98,
+        "holes": 0
+      },
       "scapula": {
-        "span": 200,
+        "span": 198,
         "holes": 0
       },
       "waist": {
-        "span": 185,
-        "holes": 37
+        "span": 202,
+        "holes": 54
       },
       "hem": {
-        "span": 167,
-        "holes": 34
+        "span": 179,
+        "holes": 50
       }
     }
   },
@@ -230,12 +230,12 @@
         "holes": 6
       },
       "scapula": {
-        "span": 147,
+        "span": 143,
         "holes": 4
       },
       "waist": {
         "span": 125,
-        "holes": 20
+        "holes": 23
       },
       "hem": {
         "span": 136,
@@ -336,32 +336,32 @@
     },
     "New": {
       "crown": {
-        "span": 116,
-        "holes": 8
+        "span": 117,
+        "holes": 9
       },
       "temple": {
-        "span": 96,
+        "span": 97,
         "holes": 0
       },
       "cheek": {
         "span": 117,
-        "holes": 17
-      },
-      "aboveShoulder": {
-        "span": 123,
         "holes": 13
       },
+      "aboveShoulder": {
+        "span": 99,
+        "holes": 0
+      },
       "scapula": {
-        "span": 201,
+        "span": 198,
         "holes": 0
       },
       "waist": {
-        "span": 185,
-        "holes": 35
+        "span": 203,
+        "holes": 53
       },
       "hem": {
-        "span": 167,
-        "holes": 31
+        "span": 179,
+        "holes": 49
       }
     }
   }
