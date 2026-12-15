@@ -59,7 +59,7 @@ const frames = {
   hair: [305, 142],
   body: [714, 334],
   action: [930, 310],
-  cloth: [345, 245], cape:[120,225], eyelid:[24,64], lips:[23,89], backHair:[411,194],
+  cloth: [345, 245], cape:[136,140], eyelid:[24,64], lips:[27,89], backHair:[326,143],
 };
 // A normal build resolves GLBs through Vite. The offline edition embeds
 // gzip blocks under non-executable script tags and inflates only on demand.
@@ -151,7 +151,7 @@ async function draw(state, width, height) {
   camera.lookAt(0, (668 - y) * unit, 0);
   // The detail macro uses the exact same orthographic camera on all rigs.
   if(view==='eyelid'){
-    camera.position.x-=.041;camera.lookAt(-.041,(668-y)*unit,0);
+    camera.position.x+=.041;camera.lookAt(.041,(668-y)*unit,0);
   }
   camera.updateProjectionMatrix();
   camera.updateMatrixWorld();

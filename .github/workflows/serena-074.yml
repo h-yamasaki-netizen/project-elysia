@@ -24,6 +24,147 @@ jobs:
         with:
           node-version: '24'
       - run: npm ci
-      - run: node tools/v074/gait.mjs
-      - run: node tools/v074/measure.mjs
+      - run: npm ci --prefix tools/v073
+      - run: npm ci --prefix tools/v074
+      - run: node tools/v073/verify.mjs
+      - run: node tools/v074/build.mjs
       - run: npm run build && node combat.test.mjs
+      - run: node tools/v074/measure.mjs
+      - run: npx playwright install chromium --with-deps
+      - name: Reproduce fixed-camera comparisons
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq fonts-noto-cjk ffmpeg
+          npx vite build studies/serena --base ./
+          node tools/v074/poses.mjs
+          node tools/v074/review.mjs
+          node tools/v074/mobile.mjs
+          node tools/v074/package.mjs
+          npm run dev -- --port 3000 --strictPort >/tmp/serena-vite.log 2>&1 &
+          VITE_JOB=$!
+          trap 'kill "$VITE_JOB" || true' EXIT
+          curl --retry 20 --retry-delay 1 --retry-connrefused -fsSL http://localhost:3000/ > /dev/null
+          node tools/v074/game.mjs
+          npm test
+          npm run smoke
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Create editable Master and reopen for validation
+        run: |
+          python -m pip install 'numpy<2' 'bpy==4.3.0'
+          python tools/v074/editable.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: serena-review
+          path: |
+            docs/v074/study.html
+            docs/v074/*.jpg
+            docs/v074/*.json
+            docs/v074/*.mp4
+            assets/characters/v074/Serena074-Master.blend
+            assets/characters/v074/*-Game.glb
+            assets/characters/v074/*-Master.glb.gz
+          retention-days: 2
+  record:
+    needs: [review, film]
+    outputs:
+      revision: ${{ steps.version.outputs.revision }}
+    if: github.repository == 'h-yamasaki-netizen/project-elysia' && github.ref == 'refs/heads/art/v0.7.4-serena-rework'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: serena-review
+          path: review-output
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: capture-*
+          merge-multiple: true
+          path: review-output/docs/v074
+      - id: version
+        name: Version only the generated model and review plates on this branch
+        run: |
+          mkdir -p assets/characters/v074 docs/v074
+          cp review-output/assets/characters/v074/Serena074-{Game.glb,Master.glb.gz,Master.blend} assets/characters/v074/
+          find review-output/docs/v074 -maxdepth 1 -type f \( -name '*.jpg' -o -name '*.json' -o -name '*.mp4' -o -name 'study.html' \) -exec cp {} docs/v074/ \;
+          git add -f assets/characters/v074/Serena074-{Game.glb,Master.glb.gz,Master.blend} docs/v074/
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          if ! git diff --cached --quiet; then
+            git commit -m "Record Serena 074 GLBs and measured renders from ${GITHUB_SHA:0:8}"
+            git push origin HEAD:refs/heads/art/v0.7.4-serena-rework
+          fi
+          echo "revision=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+  film:
+    strategy:
+      fail-fast: false
+      matrix:
+        angle: [side, back, front, turntable]
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm ci
+      - run: npx playwright install chromium --with-deps
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - run: npm ci --prefix tools/v073 && npm ci --prefix tools/v074
+      - run: node tools/v073/verify.mjs && node tools/v074/build.mjs
+      - run: npx vite build studies/serena --base ./
+      - run: node tools/v074/film.mjs ${{ matrix.angle }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: capture-${{ matrix.angle }}
+          path: |
+            docs/v074/${{ matrix.angle }}*.mp4
+            docs/v074/decoded-${{ matrix.angle }}.jpg
+            docs/v074/detail-${{ matrix.angle }}.jpg
+          retention-days: 2
+  publish:
+    needs: record
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          ref: ${{ needs.record.outputs.revision }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm ci
+      - run: npx playwright install chromium --with-deps
+      - run: npx vite build studies/serena --base ./ && node tools/v074/package.mjs
+      - name: Verify browser preview of public Git revision
+        continue-on-error: true
+        run: node tools/v074/published.mjs "https://raw.githack.com/h-yamasaki-netizen/project-elysia/${{ needs.record.outputs.revision }}/docs/v074/study.html"
+      - name: Upload only the public comparison to a temporary Vercel URL
+        id: guest
+        working-directory: studies/serena/dist
+        continue-on-error: true
+        timeout-minutes: 6
+        run: |
+          log="$RUNNER_TEMP/guest.log"
+          if ! npx --yes vercel deploy . --temporary --yes >"$log" 2>&1; then
+            echo "Temporary Vercel deployment unavailable"
+            exit 1
+          fi
+          preview=$(grep -oE 'https://[a-z0-9-]+\.tmp\.now' "$log" | tail -1)
+          test -n "$preview"
+          echo "Public studio $preview"
+          echo "url=$preview" >> "$GITHUB_OUTPUT"
+      - name: Verify temporary studio
+        if: steps.guest.outputs.url != ''
+        continue-on-error: true
+        run: node tools/v074/published.mjs "${{ steps.guest.outputs.url }}"
