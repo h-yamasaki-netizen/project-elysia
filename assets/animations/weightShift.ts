@@ -58,7 +58,7 @@ const vault=[
 ];
 
 export type Movement074={speed:number;dodge:number;strike:number;enabled:boolean;sway?:boolean};
-export const gait074={stepIn:.071,afterStrike:.191,clearance:.09,unroll:17.8,turnDecay:15};
+export const gait074={stepIn:.071,afterStrike:.071,clearance:.129,unroll:17.8,turnDecay:24};
 export function weightShift(root:T.Object3D,gait=gait074){
   const lookup=new Map<string,T.Object3D>();
   root.traverse(b=>{if(b.name)lookup.set(b.name,b)});

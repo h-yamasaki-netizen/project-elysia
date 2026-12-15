@@ -5,7 +5,7 @@ globalThis.self=globalThis;
 globalThis.createImageBitmap=async()=>({close(){}});
 globalThis.ProgressEvent??=class extends Event{};
 const server=await createServer({configFile:false,server:{middlewareMode:true,ws:false,hmr:false,watch:null},optimizeDeps:{noDiscovery:true}});
-const measured={};
+
 const rnd=x=>+x.toFixed(4);
 const stats=a=>{
  const sorted=a.slice().sort((a,b)=>a-b);
@@ -13,8 +13,7 @@ const stats=a=>{
 };
 try{
  const {figure,files}=await server.ssrLoadModule('/studies/fit/figure.js');
- const {simulate,changes}=await server.ssrLoadModule('/studies/serena/sequence.js');
- const {dodgeSeconds,firstStrike}=await server.ssrLoadModule('/src/combat.ts');
+ const {simulate}=await server.ssrLoadModule('/studies/serena/sequence.js');
  const read=async name=>{
    const asset='assets/characters/'+(name==='New'?'v074/Serena074-Game.glb':'v073/Serena073-'+name+'-Game.glb');
    files[name]=URL.createObjectURL(new Blob([readFileSync(asset)]));
@@ -49,6 +48,7 @@ try{
    }
    candidates.push({gait,score:rnd(score),statsByRate});
  }
+ assert(candidates.length===180 && candidates.every(x=>Number.isFinite(x.score)));
  candidates.sort((a,b)=>a.score-b.score);
  console.log('base',JSON.stringify(candidates.find(o=>JSON.stringify(o.gait)===JSON.stringify(gait074))));
  for(const row of candidates.slice(0,10))console.log('candidate',JSON.stringify(row));
