@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import {validateBytes} from 'gltf-validator';
 import {GLB} from '../v073/glb.mjs';
 import {faceB} from '../v073/faceB.mjs';
-import {silk} from '../v073/silk.mjs';
+import {silk as bakeSilk} from '../v073/silk.mjs';
 import {costume} from '../v073/costume.mjs';
 import {recutHair} from './hair.mjs';
 import {sculpt,fittings} from './sculpt.mjs';
@@ -21,7 +21,7 @@ for(const lod of ['Game','Master']){
  await costume(g,lod,'B');
  const fitted=fittings(g);
  await faceB(g,lod); // reproject UVs, bake irradiance matte after the last vertex change
- silk(g,lod,'B'); // visibility and seed on the actual individual new locks
+ bakeSilk(g,lod,'B'); // visibility and seed on the actual individual new locks
  for(const n of g.json.nodes)if(n.extras?.source?.includes('Serena-B'))n.extras.source='Serena 074';
  const file=out+'/Serena074-'+lod+'.glb';
  g.save(file);
