@@ -1,0 +1,398 @@
+{
+  "blender": "4.3.2",
+  "source": "Serena080.glb",
+  "glbSHA256": "33597d4998a4b0307b953d8f722797e9d91c130349d7de1012e3d591d8fa607e",
+  "bytes": 13964589,
+  "blendSHA256": "8d420c4a425336c60fabe3988d95ccfe45fd0ca2e1ab591b8969c3d109757c10",
+  "bones": 71,
+  "actions": [
+    "Grip_Serena071",
+    "Relax_Serena071",
+    "run_Serena071",
+    "strike01_Serena071"
+  ],
+  "drivenParts": {
+    "Blink.L": 5,
+    "Blink.R": 5,
+    "GazeLeft": 4,
+    "GazeRight": 4,
+    "Lower.L": 3,
+    "Lower.R": 3,
+    "Open": 3,
+    "Resolve": 13,
+    "Smile": 13,
+    "Upper.L": 3,
+    "Upper.R": 3
+  },
+  "packed": 5,
+  "presets": [
+    "通常",
+    "微笑",
+    "笑顔",
+    "閉眼",
+    "真剣",
+    "怒り",
+    "驚き",
+    "悲しみ",
+    "苦痛"
+  ],
+  "orbitSamples": {
+    "1": [
+      0.0,
+      -4.0,
+      1.65922
+    ],
+    "61": [
+      4.0,
+      0.0,
+      1.65922
+    ],
+    "121": [
+      -0.0,
+      4.0,
+      1.65922
+    ],
+    "181": [
+      -4.0,
+      -0.0,
+      1.65922
+    ],
+    "241": [
+      0.0,
+      -4.0,
+      1.65922
+    ]
+  },
+  "topology": {
+    "Anatomy": {
+      "vertices": 17557,
+      "triangles": 32796,
+      "islands": 23,
+      "isolated": 0,
+      "zeroArea": 0,
+      "boundary": 2272,
+      "overShared": 0,
+      "windingConflicts": 0
+    },
+    "Brows.L": {
+      "vertices": 634,
+      "triangles": 792,
+      "islands": 5,
+      "isolated": 0,
+      "zeroArea": 0,
+      "boundary": 466,
+      "overShared": 0,
+      "windingConflicts": 0
+    },
+    "Brows.R": {
+      "vertices": 634,
+      "triangles": 792,
+      "islands": 5,
+      "isolated": 0,
+      "zeroArea": 0,
+      "boundary": 466,
+      "overShared": 0,
+      "windingConflicts": 0
+    },
+    "Iris.L": {
+      "vertices": 1321,
+      "triangles": 2376,
+      "islands": 2,
+      "isolated": 0,
+      "zeroArea": 0,
+      "boundary": 264,
+      "overShared": 0,
+      "windingConflicts": 0
+    },
+    "Iris.R": {
+      "vertices": 1321,
+      "triangles": 2376,
+      "islands": 2,
+      "isolated": 0,
+      "zeroArea": 0,
+      "boundary": 264,
+      "overShared": 0,
+      "windingConflicts": 0
+    },
+    "Lashes.L": {
+      "vertices": 512,
+      "triangles": 720,
+      "islands": 8,
+      "isolated": 0,
+      "zeroArea": 0,
+      "boundary": 288,
+      "overShared": 0,
+      "windingConflicts": 0
+    },
+    "Lashes.R": {
+      "vertices": 512,
+      "triangles": 720,
+      "islands": 8,
+      "isolated": 0,
+      "zeroArea": 0,
+      "boundary": 288,
+      "overShared": 0,
+      "windingConflicts": 0
+    },
+    "Lip edges": {
+      "vertices": 354,
+      "triangles": 464,
+      "islands": 2,
+      "isolated": 0,
+      "zeroArea": 0,
+      "boundary": 240,
+      "overShared": 0,
+      "windingConflicts": 0
+    },
+    "Lower lid.L": {
+      "vertices": 238,
+      "triangles": 310,
+      "islands": 2,
+      "isolated": 0,
+      "zeroArea": 0,
+      "boundary": 162,
+      "overShared": 0,
+      "windingConflicts": 0
+    },
+    "Lower lid.R": {
+      "vertices": 238,
+      "triangles": 310,
+      "islands": 2,
+      "isolated": 0,
+      "zeroArea": 0,
+      "boundary": 162,
+      "overShared": 0,
+      "windingConflicts": 0
+    },
+    "Ocular.L": {
+      "vertices": 1297,
+      "triangles": 2520,
+      "islands": 1,
+      "isolated": 0,
+      "zeroArea": 0,
+      "boundary": 72,
+      "overShared": 0,
+      "windingConflicts": 0
+    },
+    "Ocular.R": {
+      "vertices": 1297,
+      "triangles": 2520,
+      "islands": 1,
+      "isolated": 0,
+      "zeroArea": 0,
+      "boundary": 72,
+      "overShared": 0,
+      "windingConflicts": 0
+    },
+    "Oral lining": {
+      "vertices": 1625,
+      "triangles": 2704,
+      "islands": 5,
+      "isolated": 0,
+      "zeroArea": 0,
+      "boundary": 536,
+      "overShared": 0,
+      "windingConflicts": 0
+    },
+    "Pinna.L": {
+      "vertices": 2496,
+      "triangles": 4796,
+      "islands": 2,
+      "isolated": 0,
+      "zeroArea": 0,
+      "boundary": 192,
+      "overShared": 0,
+      "windingConflicts": 0
+    },
+    "Pinna.R": {
+      "vertices": 2496,
+      "triangles": 4796,
+      "islands": 2,
+      "isolated": 0,
+      "zeroArea": 0,
+      "boundary": 192,
+      "overShared": 0,
+      "windingConflicts": 0
+    },
+    "Reflections.L": {
+      "vertices": 546,
+      "triangles": 540,
+      "islands": 12,
+      "isolated": 0,
+      "zeroArea": 0,
+      "boundary": 540,
+      "overShared": 0,
+      "windingConflicts": 0
+    },
+    "Reflections.R": {
+      "vertices": 546,
+      "triangles": 540,
+      "islands": 12,
+      "isolated": 0,
+      "zeroArea": 0,
+      "boundary": 540,
+      "overShared": 0,
+      "windingConflicts": 0
+    },
+    "Serena • Head": {
+      "vertices": 22346,
+      "triangles": 43716,
+      "islands": 4,
+      "isolated": 0,
+      "zeroArea": 0,
+      "boundary": 978,
+      "overShared": 0,
+      "windingConflicts": 0
+    },
+    "Silks.L": {
+      "vertices": 576,
+      "triangles": 810,
+      "islands": 9,
+      "isolated": 0,
+      "zeroArea": 0,
+      "boundary": 324,
+      "overShared": 0,
+      "windingConflicts": 0
+    },
+    "Silks.R": {
+      "vertices": 576,
+      "triangles": 810,
+      "islands": 9,
+      "isolated": 0,
+      "zeroArea": 0,
+      "boundary": 324,
+      "overShared": 0,
+      "windingConflicts": 0
+    },
+    "Upper lid.L": {
+      "vertices": 472,
+      "triangles": 704,
+      "islands": 2,
+      "isolated": 0,
+      "zeroArea": 0,
+      "boundary": 236,
+      "overShared": 0,
+      "windingConflicts": 0
+    },
+    "Upper lid.R": {
+      "vertices": 472,
+      "triangles": 704,
+      "islands": 2,
+      "isolated": 0,
+      "zeroArea": 0,
+      "boundary": 236,
+      "overShared": 0,
+      "windingConflicts": 0
+    },
+    "Aster_Wings": {
+      "vertices": 10182,
+      "triangles": 17712,
+      "islands": 134,
+      "isolated": 0,
+      "zeroArea": 0,
+      "boundary": 2536,
+      "overShared": 0,
+      "windingConflicts": 0
+    },
+    "Capelet": {
+      "vertices": 6834,
+      "triangles": 12384,
+      "islands": 8,
+      "isolated": 0,
+      "zeroArea": 0,
+      "boundary": 1268,
+      "overShared": 0,
+      "windingConflicts": 0
+    },
+    "Corset": {
+      "vertices": 1763,
+      "triangles": 3152,
+      "islands": 5,
+      "isolated": 0,
+      "zeroArea": 0,
+      "boundary": 364,
+      "overShared": 0,
+      "windingConflicts": 0
+    },
+    "Filigree": {
+      "vertices": 31993,
+      "triangles": 44624,
+      "islands": 1881,
+      "isolated": 0,
+      "zeroArea": 0,
+      "boundary": 15600,
+      "overShared": 0,
+      "windingConflicts": 0
+    },
+    "Hair_Crown": {
+      "vertices": 10290,
+      "triangles": 20160,
+      "islands": 11,
+      "isolated": 0,
+      "zeroArea": 0,
+      "boundary": 418,
+      "overShared": 0,
+      "windingConflicts": 0
+    },
+    "Hair_Fringe": {
+      "vertices": 17282,
+      "triangles": 33624,
+      "islands": 31,
+      "isolated": 0,
+      "zeroArea": 0,
+      "boundary": 940,
+      "overShared": 0,
+      "windingConflicts": 0
+    },
+    "Hair_Mantle": {
+      "vertices": 33250,
+      "triangles": 65352,
+      "islands": 41,
+      "isolated": 0,
+      "zeroArea": 0,
+      "boundary": 1148,
+      "overShared": 0,
+      "windingConflicts": 0
+    },
+    "Hair_Temples": {
+      "vertices": 5968,
+      "triangles": 11680,
+      "islands": 10,
+      "isolated": 0,
+      "zeroArea": 0,
+      "boundary": 256,
+      "overShared": 0,
+      "windingConflicts": 0
+    },
+    "Hair_Wisps": {
+      "vertices": 8340,
+      "triangles": 16184,
+      "islands": 28,
+      "isolated": 0,
+      "zeroArea": 0,
+      "boundary": 496,
+      "overShared": 0,
+      "windingConflicts": 0
+    },
+    "Taffeta": {
+      "vertices": 8252,
+      "triangles": 13840,
+      "islands": 76,
+      "isolated": 0,
+      "zeroArea": 0,
+      "boundary": 2512,
+      "overShared": 0,
+      "windingConflicts": 0
+    },
+    "Twin_Stars": {
+      "vertices": 11409,
+      "triangles": 10432,
+      "islands": 1664,
+      "isolated": 0,
+      "zeroArea": 0,
+      "boundary": 9058,
+      "overShared": 0,
+      "windingConflicts": 0
+    }
+  }
+}

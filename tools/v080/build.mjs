@@ -1,0 +1,84 @@
+import fs from "node:fs";
+import { createHash } from "node:crypto";
+import assert from "node:assert/strict";
+import { validateBytes } from "gltf-validator";
+import { GLB } from "../v073/glb.mjs";
+import { faceB } from "../v073/faceB.mjs";
+import { silk } from "../v073/silk.mjs";
+import { costume } from "../v073/costume.mjs";
+import { recutHair, ornaments } from "./hair.mjs";
+import { sculpt, fittings } from "../v074/sculpt.mjs";
+import { register } from "./sculpt.mjs";
+
+const origin = "assets/characters/v071/Serena071-Master.glb";
+const file = "assets/characters/v080/Serena080.glb";
+const lod = "Master",
+  g = new GLB(origin),
+  ref = new GLB(origin);
+recutHair(g, lod);
+sculpt(g);
+await costume(g, lod, "B");
+fittings(g);
+register(g);
+await faceB(g, lod);
+silk(g, lod, "B");
+ornaments(g);
+for (const n of g.json.nodes)
+  if (n.extras?.source?.includes("Serena-B")) n.extras.source = "Serena 080";
+g.save(file);
+const raw = fs.readFileSync(file),
+  fresh = new GLB(file),
+  doc = fresh.json;
+const { issues } = await validateBytes(raw, { maxIssues: 1000 });
+if (issues.numErrors) console.error(issues.messages.slice(0, 10));
+assert.equal(issues.numErrors, 0);
+assert.deepEqual(doc.skins[0].joints, ref.json.skins[0].joints);
+assert.deepEqual(
+  fresh.data(doc.skins[0].inverseBindMatrices),
+  ref.data(ref.json.skins[0].inverseBindMatrices),
+);
+for (const id of doc.skins[0].joints)
+  assert.deepEqual(doc.nodes[id], ref.json.nodes[id]);
+const names = new Set(),
+  parts = {};
+for (const m of doc.meshes) {
+  const base = ref.json.meshes.find((a) => a.name === m.name);
+  assert.deepEqual(m.extras?.targetNames, base.extras?.targetNames);
+  for (const n of m.extras?.targetNames || []) names.add(n);
+  for (const p of m.primitives) {
+    parts[m.name] = (parts[m.name] || 0) + fresh.data(p.indices).length / 3;
+    for (const shape of p.targets || [])
+      for (const id of Object.values(shape))
+        assert(fresh.data(id).every(Number.isFinite));
+    if (m.name.startsWith("Hair_"))
+      assert.equal(
+        fresh.data(p.attributes._SILK).length,
+        (4 * fresh.data(p.attributes.POSITION).length) / 3,
+      );
+  }
+}
+assert.equal(names.size, 11);
+const sha = (b) => createHash("sha256").update(b).digest("hex");
+const stats = {
+  file,
+  sha256: sha(raw),
+  bytes: raw.length,
+  triangles: Object.values(parts).reduce((x, y) => x + y, 0),
+  joints: doc.skins[0].joints.length,
+  errors: issues.numErrors,
+  warnings: issues.numWarnings,
+  parts,
+  expressions: [...names],
+  images: doc.images.map((img, i) => [img.name, sha(fresh.png(i))]),
+  actions: doc.animations.map((a) => a.name),
+  warningCodes: [
+    ...new Set(
+      issues.messages.filter((m) => m.severity === 1).map((m) => m.code),
+    ),
+  ],
+};
+fs.writeFileSync(
+  "docs/v080/assets.json",
+  JSON.stringify(stats, null, 2) + "\n",
+);
+console.log(stats.triangles, stats.bytes, stats.errors, stats.warnings);

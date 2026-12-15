@@ -1,0 +1,88 @@
+{
+  "file": "assets/characters/v080/Serena080.glb",
+  "sha256": "33597d4998a4b0307b953d8f722797e9d91c130349d7de1012e3d591d8fa607e",
+  "bytes": 18098740,
+  "triangles": 355960,
+  "joints": 71,
+  "errors": 0,
+  "warnings": 12,
+  "parts": {
+    "Anatomy": 32796,
+    "Brows.L": 792,
+    "Brows.R": 792,
+    "Iris.L": 2376,
+    "Iris.R": 2376,
+    "Lashes.L": 720,
+    "Lashes.R": 720,
+    "Lip edges": 464,
+    "Lower lid.L": 310,
+    "Lower lid.R": 310,
+    "Ocular.L": 2520,
+    "Ocular.R": 2520,
+    "Oral lining": 2704,
+    "Pinna.L": 4796,
+    "Pinna.R": 4796,
+    "Reflections.L": 540,
+    "Reflections.R": 540,
+    "Serena • Head": 43716,
+    "Silks.L": 810,
+    "Silks.R": 810,
+    "Upper lid.L": 704,
+    "Upper lid.R": 704,
+    "Aster_Wings": 17712,
+    "Capelet": 12384,
+    "Corset": 3152,
+    "Filigree": 44624,
+    "Hair_Crown": 20160,
+    "Hair_Fringe": 33624,
+    "Hair_Mantle": 65352,
+    "Hair_Temples": 11680,
+    "Hair_Wisps": 16184,
+    "Taffeta": 13840,
+    "Twin_Stars": 10432
+  },
+  "expressions": [
+    "Smile",
+    "Resolve",
+    "GazeLeft",
+    "GazeRight",
+    "Blink.L",
+    "Upper.L",
+    "Blink.R",
+    "Upper.R",
+    "Open",
+    "Lower.L",
+    "Lower.R"
+  ],
+  "images": [
+    [
+      "Serena • Woven Light",
+      "5227b061b02e0ca9631a794144f71dfe20f023c419adf726f2a0241e143e4eca"
+    ],
+    [
+      "B • Star lagoon",
+      "e4d08f04d91dba8e6067300b686bfeeaa0baa3648bd71461cc5dd952eee1d44b"
+    ],
+    [
+      "B • Sclera",
+      "3dc66b2dd769e1c71526122e26b2fed638db578564bc02249a354d07f6a48823"
+    ],
+    [
+      "Anthelix • baked",
+      "15dee5f4d9f7de4ba8a9c525bba3646bd796fc5adbc103adb4c7228d963c43c2"
+    ],
+    [
+      "B • Apricot",
+      "6eefefa2cbcf0353bba9ea8ee36c00b0ad3940679b504699000dc7e58bd902e4"
+    ]
+  ],
+  "actions": [
+    "Grip",
+    "Relax",
+    "run",
+    "strike01"
+  ],
+  "warningCodes": [
+    "NODE_SKINNED_MESH_NON_ROOT"
+  ]
+}
