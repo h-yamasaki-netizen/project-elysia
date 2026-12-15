@@ -1,3 +1,9 @@
+# v0.7.4　セレナの造形と動作
+
+[実装報告と残課題](v074/IMPLEMENTATION_REPORT.md) ・ [スマホ比較室、動作映像、GLB、編集用Blender](v074/README.md)
+
+---
+
 # v0.7.1　セレナの全身と握り
 
 [報告書と検証URL](v071/IMPLEMENTATION_REPORT.md) ・ [Blender原型・GLBと再現手順](v071/README.md) ・ [比較用の連番](v071/motion.png)。専用ブランチで顔Cと旧版を維持し、ゲーム本体への適用を保留しています。

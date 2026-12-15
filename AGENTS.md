@@ -36,3 +36,9 @@
 - ゲームと検証室は Serena06.glb と同一のモーションを使う。素材の編集は tools/model と docs/ASSET_PIPELINE.md を確認。GLB 再出力後は node tools/verify-assets.mjs、node tools/study.mjs と README のゲーム試験を行う。走行と初段の原本は Blender の run と strike01。時刻と判定の原本は src/combat.ts。
 - 固定刻みの比較と通常rAFの測定を分ける。node tools/frame-test.mjs rerun は他のブラウザと並走させない。/?perf の提出時刻と画面表示を混同しない。実機・GPUの測定有無を明記し、悪化した区間も残す。
 - スチル、連番、ゲーム実画面を見直して判定の前後・足の支持・LOD・髪と衣装の交差を検査。再撮影と記録を更新し、再ビルド後に配信先を照合する。
+
+## v0.7.4 セレナの比較
+
+- [指示書](docs/NEXT_TASK_V074.md) と [再現手順](docs/v074/README.md) に従う。原案6枚、v073の両案と旧撮影処理を保存する。新しい造形は検証室で評価し、採用の承認と main へのマージ承認は別に扱う。
+- 角度ごとの変形をせず、同じ縮尺・視点のカラー、無彩色、髪なし、左右斜め、背面を実際に開く。顔や毛束を動かしたら表情、前髪の遮蔽と髪の頂点属性を再検査する。
+- 移動と初段の姿勢は assets/animations/weightShift.ts、時刻と移動量は src/combat.ts、検証入力は studies/serena/sequence.js で管理する。固定刻みの比較、実ゲーム、実機の結果を分け、床付近の距離、角度差、復帰先と映像を検査する。
