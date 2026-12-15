@@ -1,0 +1,43 @@
+name: Serena 074 visual checks
+on:
+  push:
+    branches: ['art/v0.7.4-serena-rework']
+    paths:
+      - '.github/workflows/serena-074.yml'
+      - 'tools/v074/**'
+      - 'studies/serena/**'
+      - 'assets/animations/**'
+permissions:
+  contents: read
+concurrency:
+  group: serena-074-review
+  cancel-in-progress: true
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm ci
+      - run: npm ci --prefix tools/v073
+      - run: node tools/v073/verify.mjs
+      - run: npm run build && node combat.test.mjs
+      - run: npx playwright install chromium --with-deps
+      - name: Capture the original A and B at the same angles
+        run: |
+          npx vite build studies/atelier --base ./
+          node tools/v073/review.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: serena-review
+          path: |
+            docs/v073/portrait.jpg
+            docs/v073/full.jpg
+            docs/v073/hair.jpg
+            docs/v073/action.jpg
+          retention-days: 3
