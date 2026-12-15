@@ -104,11 +104,11 @@
         "holes": 13
       },
       "aboveShoulder": {
-        "span": 98,
-        "holes": 0
+        "span": 115,
+        "holes": 18
       },
       "scapula": {
-        "span": 198,
+        "span": 193,
         "holes": 0
       },
       "waist": {
@@ -348,11 +348,11 @@
         "holes": 13
       },
       "aboveShoulder": {
-        "span": 99,
-        "holes": 0
+        "span": 115,
+        "holes": 17
       },
       "scapula": {
-        "span": 198,
+        "span": 194,
         "holes": 0
       },
       "waist": {

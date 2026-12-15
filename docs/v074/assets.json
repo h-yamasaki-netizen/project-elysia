@@ -1,15 +1,15 @@
 {
   "Game": {
-    "sha256": "8da1ed7a571cd4d8db0b24f58749cd56756156a5c876e3404f552437847a4a28",
-    "bytes": 7010148,
+    "sha256": "935825fec677ba3a0af34ac3fddad2ffee07628d0afa761f54b7885da1511430",
+    "bytes": 7066344,
     "images": [
       "0a985901da15a2d0ee7f9bb12206c5e86d90027ef4d27bf562e159bc492bbe7e",
       "e4d08f04d91dba8e6067300b686bfeeaa0baa3648bd71461cc5dd952eee1d44b",
       "3dc66b2dd769e1c71526122e26b2fed638db578564bc02249a354d07f6a48823",
       "15dee5f4d9f7de4ba8a9c525bba3646bd796fc5adbc103adb4c7228d963c43c2",
-      "751f82c5de652d486954d57f022da352d4690e3b35d6fed87461023f1aeb3097"
+      "76cbe2cae0723a051fa86faec0b0717edb12ca21acac8dd2dfcaf55d121dba6c"
     ],
-    "triangles": 147384,
+    "triangles": 148896,
     "meshes": {
       "Anatomy": 32292,
       "Iris.R": 4752,
@@ -17,7 +17,7 @@
       "Pinna.R": 9592,
       "Reflections.R": 10924,
       "Serena • Head": 43716,
-      "Hair_Crown": 38064,
+      "Hair_Crown": 39576,
       "Twin_Stars": 3004
     },
     "joints": 71,
@@ -39,7 +39,7 @@
       "collar": 2525
     },
     "silk": [
-      "d8752ce2340c885cbff66deb516fdaa73cb430c8221af7ba24c5cf1802fcb141"
+      "ab9373e01913b26a05576f876c3ef4d7398300363f5c3f038311e562452d0e86"
     ],
     "errors": 0,
     "warnings": 3,
@@ -257,16 +257,16 @@
     ]
   },
   "Master": {
-    "sha256": "3f1b9faddbc6525d2face597b102e8633d2d4180cea344c3715e0b7b91e0cdb4",
-    "bytes": 16106732,
+    "sha256": "5cdcfe51e2ea11851185b1e4280fad371cb62a32bbc50921b7ba9c152f27d1bd",
+    "bytes": 16256620,
     "images": [
       "5227b061b02e0ca9631a794144f71dfe20f023c419adf726f2a0241e143e4eca",
       "e4d08f04d91dba8e6067300b686bfeeaa0baa3648bd71461cc5dd952eee1d44b",
       "3dc66b2dd769e1c71526122e26b2fed638db578564bc02249a354d07f6a48823",
       "15dee5f4d9f7de4ba8a9c525bba3646bd796fc5adbc103adb4c7228d963c43c2",
-      "238408623cd8421c1ab2b35ad783f54e1ddee92a65eb99fe1bc403123ffc5e7a"
+      "345cdb40107b795571ba36625fde6ff6c9416f0c542890e451b7c26c6539c4eb"
     ],
-    "triangles": 298836,
+    "triangles": 302904,
     "meshes": {
       "Anatomy": 32796,
       "Brows.L": 792,
@@ -295,10 +295,10 @@
       "Corset": 3152,
       "Filigree": 44624,
       "Hair_Crown": 14112,
-      "Hair_Fringe": 25168,
+      "Hair_Fringe": 27604,
       "Hair_Mantle": 42616,
       "Hair_Temples": 8488,
-      "Hair_Wisps": 10400,
+      "Hair_Wisps": 12032,
       "Taffeta": 13840,
       "Twin_Stars": 10432
     },
@@ -321,11 +321,11 @@
       "collar": 7452
     },
     "silk": [
-      "992d81da3ee1bd26d6b776a6a13884846263fbc3e1f636792bfc2dedf03fc621",
-      "5ab4e25bb1f48870609ee652e68bc05482724d49888bd083eb6e52cfec16cedc",
-      "7c95b683d0d4acc24efa3957031eefc2f80a136ad1418eb498e9d096d109bab5",
-      "ff9309b31ebb3f5a59d5832c1c5bb4ac5deffc36635bdb62c192162253e8c42d",
-      "9db0ebf9ed07fa6f011d7747f8eb654431e8b047fc1e8cb54e05e0da5b669173"
+      "6b5e66d8f0bf994847eb8fc53cddd4ffaba103c3321d4fbf8991080e06fb3692",
+      "23c44a7ae6450889c58bbd5004881791c321973c9f4d25f52f112a1b7f6548d6",
+      "6692fedb28f24d8e1c8bc3093e7aabc54721295ffa2064626c7a1d155b2e155c",
+      "bc42a07fd0467d4ec962124f13166e80ba9b60c8d0bd0dcb3033ce3023683516",
+      "1a1f7427915453750bc355170b39a553ff29d916ea33cddab2462fdcbdc40b49"
     ],
     "errors": 0,
     "warnings": 12,
