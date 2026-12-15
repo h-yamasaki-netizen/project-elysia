@@ -78,9 +78,9 @@ export function fittings(g){
         const wing=smooth(-Z,31,97);
         const radius=1-.21*wing;
         const fall=smooth(1750-y,48,149);
-        P[k]=(112*s+radius*(c*X+sn*Z)-s*wing*13)*.001;
-        P[k+1]=(1760+(y-1756)*(1-.07*wing-.068*fall))*.001;
-        P[k+2]=(53+(c*Z-sn*X)-wing*39-fall*21)*.001;
+        P[k]=((113+fall*5)*s+radius*(c*X+sn*Z)-s*wing*13)*.001;
+        P[k+1]=(1760+(y-1756)*(1-.07*wing-.032*fall))*.001;
+        P[k+2]=(1+(c*Z-sn*X)-wing*20-fall*14)*.001;
         const nx=N[k],nz=N[k+2];
         N[k]=c*nx+sn*nz; N[k+2]=c*nz-sn*nx;
         ornaments++;

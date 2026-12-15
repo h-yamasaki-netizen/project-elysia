@@ -1,0 +1,63 @@
+*{box-sizing:border-box}
+:root{--line:#ddd7df;--ink:#302644;--accent:#594177;--tint:#f2edf6;--paper:#fbfaf7;color:var(--ink);font:15px/1.6 system-ui,"Hiragino Sans",sans-serif;background:var(--paper);accent-color:var(--accent)}
+body,h1,h2,p{margin:0}
+[hidden]{display:none!important}
+a{color:var(--accent);text-decoration:none}
+header,.title,.mark,.line,.bar,.switch{display:flex;align-items:center}
+header,main{max-width:1360px;margin:auto;padding:0 3vw}
+header{height:72px;border-bottom:1px solid var(--line);gap:28px;font-size:13px}
+.mark{letter-spacing:.14em;font:600 15px Georgia;gap:9px}
+.mark svg{width:26px}
+.edition{font:11px system-ui;letter-spacing:.14em;color:#81768b}
+.edition b{margin-left:12px;color:#805f38}
+header a,.title output{margin-left:auto}
+.workspace{display:grid;grid-template-columns:minmax(0,1fr) 324px;gap:3vw;margin:3vh 0 6vh}
+.stage{height:clamp(536px,77svh,990px);display:grid;grid-template-rows:auto 1fr auto;min-width:0;background:radial-gradient(ellipse at 50% 46%,#fffefa 22%,#f3eff6 72%,#e8e3ef);border:1px solid var(--line);border-radius:18px;overflow:hidden;position:relative}
+.switch,.bar{gap:4px;padding:4px;border:1px solid #d8d1df;border-radius:13px;background:#fff9;justify-content:center}
+button,select,.links a{font:inherit;line-height:1.2;cursor:pointer;min-height:41px;border:1px solid var(--line);color:inherit;background:#fff;border-radius:9px;padding:8px 12px;touch-action:manipulation}
+button:hover,.links a:hover{background:var(--tint)}
+.bar button,.switch button{flex:1;border:0;background:transparent;padding:8px 6px;white-space:nowrap}
+button[aria-pressed=true],#play{background:var(--accent);color:white;box-shadow:0 2px 7px #4b366028}
+.switch{margin:14px auto 0;width:min(94%,376px)}
+#angles{margin:0 auto 14px;background:#fffd;width:min(96%,550px);font-size:14px}
+.view{min-height:0;display:flex;align-items:stretch;position:relative}
+.plane{flex:1;min-width:0;position:relative}
+#art:not(:only-child){border-right:1px solid #948ca037}
+canvas{display:block;width:100%;height:100%;position:absolute;inset:0;touch-action:none}
+i{position:absolute;top:9px;left:14px;font:500 11px system-ui;letter-spacing:.07em;color:#837492;pointer-events:none}
+#wait{position:absolute;inset:48% auto auto 50%;transform:translate(-50%,-50%);background:#fffdf8ed;font-size:13px;border-radius:14px;padding:8px 14px;max-width:90%;text-align:center}
+.tools{padding:16px 0}.title{gap:14px;margin:0 0 20px}.title span,h2 small{color:#867999;font:12px system-ui;letter-spacing:.15em}
+h1,h2{font:normal 48px/1.1 Georgia,'Yu Mincho',serif}
+.title output{font:19px Georgia;color:#80633d}
+.line{justify-content:space-between;gap:6px;margin:16px 0}
+label{display:flex;align-items:center;gap:5px;font-size:14px;min-height:34px}
+input[type=checkbox]{width:18px;height:18px}
+input[type=range]{width:100%;margin:0;height:30px;min-width:0}
+#zoom{width:70%}
+select{font-size:14px}#expression,#pose,#moment{width:61%}
+.ruled{border-top:1px solid var(--line);padding-top:14px;margin-bottom:8px}
+#source,#sheets p{font-size:13px;color:#716780;min-height:2.9em}
+#clock{font-variant-numeric:tabular-nums}
+#sheets{padding:26px 0 8vh;border-top:1px solid var(--line)}
+h2{font-size:23px;margin:15px 0}h2 small{font-size:10px;margin-left:10px}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.links a{display:flex;align-items:center;font-size:14px}
+video{display:block;width:min(100%,900px);max-height:77svh;margin:auto}
+@media(max-width:850px) and (orientation:portrait){
+header{height:48px;gap:6px}.mark{font-size:12px}.edition{display:none}
+.workspace{grid-template-columns:1fr;gap:12px;margin:10px 0 24px}
+.stage{height:clamp(338px,53svh,620px);border-radius:14px}
+.tools{padding:0 3px}.title{margin:0 0 9px}h1{font-size:27px}
+.line{margin:8px 0}.ruled{padding-top:8px}
+#angles{margin-bottom:7px;font-size:12px;gap:0}#angles button{padding:6px 2px;min-height:36px}
+.switch{margin-top:7px;font-size:14px}.switch button{min-height:36px}
+}
+@media(orientation:landscape) and (max-height:630px){
+header{height:37px}.workspace{margin:7px 0 15px;gap:2vw;grid-template-columns:minmax(0,1fr) 276px}
+.stage{height:calc(100svh - 52px);min-height:260px;position:sticky;top:6px}.tools{padding:0}
+.bar,.switch{padding:2px;font-size:13px}.switch{margin-top:4px;max-width:80%}
+#angles{margin-bottom:4px;font-size:12px}#angles button{padding:5px 2px}
+.title{margin:0 0 4px}h1{font-size:25px}.line{margin:5px 0}
+button,select,.switch button,.bar button{min-height:32px;padding:5px 7px}
+.ruled{padding-top:5px}#source{font-size:11px}
+}
