@@ -1,0 +1,368 @@
+{
+  "0": {
+    "design": {
+      "crown": {
+        "span": 122,
+        "holes": 18
+      },
+      "temple": {
+        "span": 96,
+        "holes": 27
+      },
+      "cheek": {
+        "span": 119,
+        "holes": 62
+      },
+      "aboveShoulder": {
+        "span": 128,
+        "holes": 11
+      },
+      "scapula": {
+        "span": 181,
+        "holes": 20
+      },
+      "waist": {
+        "span": 218,
+        "holes": 51
+      },
+      "hem": {
+        "span": 188,
+        "holes": 66
+      }
+    },
+    "A": {
+      "crown": {
+        "span": 117,
+        "holes": 11
+      },
+      "temple": {
+        "span": 94,
+        "holes": 0
+      },
+      "cheek": {
+        "span": 112,
+        "holes": 4
+      },
+      "aboveShoulder": {
+        "span": 137,
+        "holes": 10
+      },
+      "scapula": {
+        "span": 209,
+        "holes": 9
+      },
+      "waist": {
+        "span": 193,
+        "holes": 17
+      },
+      "hem": {
+        "span": 177,
+        "holes": 43
+      }
+    },
+    "B": {
+      "crown": {
+        "span": 117,
+        "holes": 0
+      },
+      "temple": {
+        "span": 95,
+        "holes": 0
+      },
+      "cheek": {
+        "span": 95,
+        "holes": 0
+      },
+      "aboveShoulder": {
+        "span": 138,
+        "holes": 0
+      },
+      "scapula": {
+        "span": 209,
+        "holes": 0
+      },
+      "waist": {
+        "span": 199,
+        "holes": 33
+      },
+      "hem": {
+        "span": 141,
+        "holes": 12
+      }
+    },
+    "New": {
+      "crown": {
+        "span": 116,
+        "holes": 8
+      },
+      "temple": {
+        "span": 96,
+        "holes": 0
+      },
+      "cheek": {
+        "span": 117,
+        "holes": 17
+      },
+      "aboveShoulder": {
+        "span": 124,
+        "holes": 13
+      },
+      "scapula": {
+        "span": 200,
+        "holes": 0
+      },
+      "waist": {
+        "span": 185,
+        "holes": 37
+      },
+      "hem": {
+        "span": 167,
+        "holes": 34
+      }
+    }
+  },
+  "90": {
+    "design": {
+      "crown": {
+        "span": 77,
+        "holes": 3
+      },
+      "temple": {
+        "span": 103,
+        "holes": 11
+      },
+      "cheek": {
+        "span": 86,
+        "holes": 16
+      },
+      "aboveShoulder": {
+        "span": 88,
+        "holes": 9
+      },
+      "scapula": {
+        "span": 146,
+        "holes": 21
+      },
+      "waist": {
+        "span": 137,
+        "holes": 26
+      },
+      "hem": {
+        "span": 140,
+        "holes": 44
+      }
+    },
+    "A": {
+      "crown": {
+        "span": 82,
+        "holes": 0
+      },
+      "temple": {
+        "span": 96,
+        "holes": 0
+      },
+      "cheek": {
+        "span": 100,
+        "holes": 0
+      },
+      "aboveShoulder": {
+        "span": 115,
+        "holes": 6
+      },
+      "scapula": {
+        "span": 144,
+        "holes": 3
+      },
+      "waist": {
+        "span": 133,
+        "holes": 13
+      },
+      "hem": {
+        "span": 153,
+        "holes": 5
+      }
+    },
+    "B": {
+      "crown": {
+        "span": 84,
+        "holes": 0
+      },
+      "temple": {
+        "span": 97,
+        "holes": 0
+      },
+      "cheek": {
+        "span": 100,
+        "holes": 0
+      },
+      "aboveShoulder": {
+        "span": 104,
+        "holes": 0
+      },
+      "scapula": {
+        "span": 169,
+        "holes": 7
+      },
+      "waist": {
+        "span": 137,
+        "holes": 6
+      },
+      "hem": {
+        "span": 149,
+        "holes": 11
+      }
+    },
+    "New": {
+      "crown": {
+        "span": 80,
+        "holes": 0
+      },
+      "temple": {
+        "span": 98,
+        "holes": 0
+      },
+      "cheek": {
+        "span": 97,
+        "holes": 0
+      },
+      "aboveShoulder": {
+        "span": 104,
+        "holes": 6
+      },
+      "scapula": {
+        "span": 147,
+        "holes": 4
+      },
+      "waist": {
+        "span": 125,
+        "holes": 20
+      },
+      "hem": {
+        "span": 136,
+        "holes": 7
+      }
+    }
+  },
+  "180": {
+    "design": {
+      "crown": {
+        "span": 125,
+        "holes": 20
+      },
+      "temple": {
+        "span": 84,
+        "holes": 0
+      },
+      "cheek": {
+        "span": 99,
+        "holes": 5
+      },
+      "aboveShoulder": {
+        "span": 125,
+        "holes": 10
+      },
+      "scapula": {
+        "span": 170,
+        "holes": 4
+      },
+      "waist": {
+        "span": 199,
+        "holes": 29
+      },
+      "hem": {
+        "span": 188,
+        "holes": 59
+      }
+    },
+    "A": {
+      "crown": {
+        "span": 117,
+        "holes": 11
+      },
+      "temple": {
+        "span": 94,
+        "holes": 0
+      },
+      "cheek": {
+        "span": 112,
+        "holes": 5
+      },
+      "aboveShoulder": {
+        "span": 136,
+        "holes": 11
+      },
+      "scapula": {
+        "span": 209,
+        "holes": 11
+      },
+      "waist": {
+        "span": 193,
+        "holes": 19
+      },
+      "hem": {
+        "span": 178,
+        "holes": 43
+      }
+    },
+    "B": {
+      "crown": {
+        "span": 117,
+        "holes": 0
+      },
+      "temple": {
+        "span": 95,
+        "holes": 0
+      },
+      "cheek": {
+        "span": 95,
+        "holes": 0
+      },
+      "aboveShoulder": {
+        "span": 137,
+        "holes": 3
+      },
+      "scapula": {
+        "span": 209,
+        "holes": 0
+      },
+      "waist": {
+        "span": 199,
+        "holes": 34
+      },
+      "hem": {
+        "span": 142,
+        "holes": 13
+      }
+    },
+    "New": {
+      "crown": {
+        "span": 116,
+        "holes": 8
+      },
+      "temple": {
+        "span": 96,
+        "holes": 0
+      },
+      "cheek": {
+        "span": 117,
+        "holes": 17
+      },
+      "aboveShoulder": {
+        "span": 123,
+        "holes": 13
+      },
+      "scapula": {
+        "span": 201,
+        "holes": 0
+      },
+      "waist": {
+        "span": 185,
+        "holes": 35
+      },
+      "hem": {
+        "span": 167,
+        "holes": 31
+      }
+    }
+  }
+}
