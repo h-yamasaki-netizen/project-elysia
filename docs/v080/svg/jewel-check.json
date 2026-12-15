@@ -1,0 +1,30 @@
+[
+  {
+    "name": "Gilt bezel · R",
+    "tested": 1120,
+    "overHair": 1115,
+    "clipped": 0,
+    "minimumZmm": 1.487
+  },
+  {
+    "name": "Aquamarine · R",
+    "tested": 224,
+    "overHair": 224,
+    "clipped": 0,
+    "minimumZmm": 10.466
+  },
+  {
+    "name": "Gilt bezel · L",
+    "tested": 1120,
+    "overHair": 1107,
+    "clipped": 0,
+    "minimumZmm": 4.742
+  },
+  {
+    "name": "Aquamarine · L",
+    "tested": 224,
+    "overHair": 224,
+    "clipped": 0,
+    "minimumZmm": 8.024
+  }
+]

@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" viewBox="0 0 770 770" width="770" height="770">
+<title>Serena — 07 / 15 · facial registration</title>
+<desc>770 unit sheet. Local (0,0) is the midline at eye height. The right-hand curves are shared by reflection. Edit path nodes, preserve IDs and group transforms. The iris in this sheet is a location guide; the renderer uses the separated 09 iris inside the animated opening.</desc>
+<defs>
+ <linearGradient id="violet" x2="0" y2="1"><stop stop-color="#cab7db"/><stop offset="1" stop-color="#866895"/></linearGradient>
+ <linearGradient id="aqua" x2="0" y2="1"><stop stop-color="#20132c"/><stop offset=".62" stop-color="#39bbdc"/><stop offset="1" stop-color="#c9ffff"/></linearGradient>
+ <linearGradient id="lip" x2="1" y2="0"><stop stop-color="#ae665e" stop-opacity=".4"/><stop offset=".4" stop-color="#84403b"/><stop offset="1" stop-color="#351119"/></linearGradient>
+ <clipPath id="iris-window"><use xlink:href="#aperture"/></clipPath>
+</defs>
+<g transform="translate(385 348)">
+ <g inkscape:groupmode="layer" inkscape:label="15 • Outline" id="head-guide" stroke="#522b33" fill="#ffede4" stroke-width="1.65" stroke-linejoin="round">
+  <path id="ears" d="M-139 -16 C-154 -37 -167 -23 -162 12 C-160 41 -141 45 -124 68 Q-117 76 -102 71 M139 -16 C154 -37 167 -23 162 12 C160 41 141 45 124 68 Q117 76 102 71"/>
+  <path id="contour" d="M0 -238 C91 -238 151 -165 151 -75 C151 -15 127 11 111 58 C103 79 99 96 81 113 C64 130 30 153 9 166 Q0 171.5 -9 166 C-30 153 -64 130 -81 113 C-99 96 -103 79 -111 58 C-127 11 -151 -15 -151 -75 C-151 -165 -91 -238 0 -238 Z"/>
+  <path id="bridge" d="M0 34 Q-.9 45 0 55 M0 68 L0 79" fill="none" stroke="#8e514a" stroke-width="1.15"/>
+ </g>
+ <g inkscape:groupmode="layer" inkscape:label="07 • Eyelids" id="eye-pair">
+  <g id="eye-right">
+   <path id="aperture" fill="#fffefe" d="M33.5 8.7 C48 -1.6 62 -12.55 89 -9.95 C98 -10.1 105 -10.9 107 -8.6 C106 2 98 12 88.5 17.35 C78 22.7 52 20.2 45.5 14.2 Q39 13 33.5 8.7 Z"/>
+   <g clip-path="url(#iris-window)">
+    <path id="shade" d="M32 0 C56 -7 82 -19 110 -11 L108 2 C81 -4 65 -2 34 12Z" fill="#c9bac9"/>
+    <ellipse cx="69" cy="-2.5" rx="20" ry="22" fill="url(#aqua)" stroke="#342139"/>
+    <ellipse cx="69" cy="-.7" rx="5.4" ry="9" fill="#421f3c"/>
+    <circle cx="68.5" cy="-4.5" r="3.1" fill="white"/>
+   </g>
+   <path id="crease" fill="#834338" d="M35 -6 C50 -22 65 -24.3 96 -24.3 C69 -23.3 52 -20.9 35 -6 Z"/>
+   <path id="crease-shadow" fill="#c37056" opacity=".17" d="M30 -3 Q54 -32 99 -24 Q68 -22 50 -7 L32 6Z"/>
+  </g>
+  <use xlink:href="#eye-right" transform="scale(-1 1)"/>
+ </g>
+ <g inkscape:groupmode="layer" inkscape:label="07 • Lashes" id="lashes">
+  <g id="lash-right" fill="#331424">
+   <path id="upper" d="M33.5 8.8 C40.8 .85 44 -6 49.5 -9.6 Q42 -5 35.2 -2 C54 -17.3 73 -17.3 92 -18.5 C104.5 -19.4 111 -15.9 116 -15.7 Q122 -15 130 -18 C123 -10.3 116 -11 113 -6.3 C110.8 -2 106 5 101.5 8.1 C105.2 1 108.4 -7.1 106 -8.6 C103 -11 93 -9.7 89 -9.75 C62 -12.35 48 -1.4 33.5 8.8Z"/>
+   <path id="tuft-a" d="M79 -17 Q91 -19.4 96.5 -24.5 Q94 -20 89 -17 Z"/>
+   <path id="tuft-b" d="M94 -17.7 Q105 -19 113.1 -24 Q111 -20.6 103 -17 Z"/>
+   <path id="tuft-c" d="M105.5 -16.8 Q114 -16.5 122.2 -23.8 Q118 -17.3 113.6 -14.9 Z"/>
+   <path id="corner" d="M107 1.5 Q113 -3 119 -2.2 Q115 -4 109 -4Z"/>
+   <path id="lower" fill="#622c38" d="M52 17.45 C64 20.45 81 20.22 89 16.6 Q102 10.7 107 -6 L110 -5 C106 7 98 15.2 89 18.1 Q75 22.95 52 17.45Z"/>
+   <path id="lower-a" d="M80.4 18 Q85.1 18.4 85.5 22.2 Q84 20 80.1 19Z"/>
+   <path id="lower-b" d="M88 16.8 Q92 16.7 94.9 20.2 Q91 18 86.9 18Z"/>
+   <path id="lower-c" d="M94.7 13.5 Q100 13.6 102.6 16 Q98 14.8 93.6 15Z"/>
+   <path id="lower-d" d="M98.3 10.3 Q102 9 105.7 11.6 Q101.5 10.6 97.8 11.7Z"/>
+  </g>
+  <use xlink:href="#lash-right" transform="scale(-1 1)"/>
+ </g>
+ <g inkscape:groupmode="layer" inkscape:label="07 • Eyebrow" id="brows">
+  <g id="brow-right">
+   <path id="brow" d="M29 -17 C33 -27.4 47 -32.7 69 -38.9 C92 -45.5 116 -47.4 134 -47.4 C106 -44.6 86 -41.4 69 -33.8 C51 -27 40 -25.2 29 -17Z" fill="url(#violet)" stroke="#684c7c" stroke-width=".6"/>
+   <path id="brow-ribs" d="M33 -23 Q38 -28 52 -32 M38 -25 Q47 -31 65 -36 M54 -31 Q69 -37 78 -39" fill="none" stroke="#69517e" stroke-width=".55"/>
+  </g>
+  <use xlink:href="#brow-right" transform="scale(-1 1)"/>
+ </g>
+ <g inkscape:groupmode="layer" inkscape:label="07 • Mouth" id="mouth" transform="translate(0 106.6)">
+  <path id="lip-half" d="M2 1.35 C9 -1.1 19 .1 26.7 -2.2 Q29.5 -3 28 -.4 C21 1.35 13 .45 2 1.35Z" fill="url(#lip)"/>
+  <use xlink:href="#lip-half" transform="scale(-1 1)"/>
+  <path id="lip-light" d="M-8 5 Q-6 5.5 -4 5 M0 5 L1 5 M4 5 L4.5 5" stroke="white" stroke-width="1" fill="none"/>
+  <path id="lip-shadow" d="M-8 11 Q0 10 8 11 Q1 18 -8 11" fill="#c97568" opacity=".24"/>
+ </g>
+ <g inkscape:groupmode="layer" inkscape:label="15 • Brow / 12 • Closed eye and mouth" id="alternates" style="display:none">
+  <path id="brow-base" d="M30 -24 C34 -35 46 -38.3 76 -44 C99 -48 109 -44 122 -36 Q101 -42 87 -40 Q64 -36 30 -24Z"/>
+  <path id="closed" d="M33 12 Q46 8 60 11 C79 15 100 11 115 4 Q110 9 102 11 Q115 11 124 9 C113 18 85 21 64 18 Q48 12 33 12Z"/>
+  <path id="closed-tips" d="M62 16 Q64 21 68 23 L64 16 M74 16 Q78 23 84 24 L78 16 M84 14 Q91 23 98 22 L89 14 M94 14 Q102 20 110 19 L99 12 M104 13 Q111 16 120 14 L108 9Z"/>
+  <path id="teeth" d="M-28 3 Q-26 -8 -18 -6 Q0 -3 18 -6 Q26 -8 28 3 Q28 7 22 6.5 Q1 5 -21 6.5 Q-29 7 -28 3Z"/>
+  <path id="tongue" d="M-24 5 Q-19 -2 0 .6 Q19 -2 24 5 L28 16 L-28 16Z"/>
+  <path id="tooth-line" d="M-22 -14 L22 -14 L20 -4 Q0 -1 -20 -4Z"/>
+ </g>
+</g>
+</svg>

@@ -46,15 +46,16 @@ function sculpt(x, y, z) {
         1.5 * bell(a, 0, 12) * bell(y, -111, 11));
   return [X, Y, Z];
 }
-function change(pt, n) {
+function change(pt, n, refine) {
+  const warp = (v) => (refine ? refine(...sculpt(...v)) : sculpt(...v));
   const h = 0.025,
-    q = sculpt(...pt);
+    q = warp(pt);
   if (!n) return [q];
   const jac = [];
   for (let i = 0; i < 3; i++) {
     const x = [...pt];
     x[i] += h;
-    jac.push(...sculpt(...x).map((v, j) => (v - q[j]) / h));
+    jac.push(...warp(x).map((v, j) => (v - q[j]) / h));
   }
   const m = new Matrix3().fromArray(jac);
   if (m.determinant() < 0.14) throw Error("Degenerate warp at " + pt);
@@ -66,7 +67,7 @@ function change(pt, n) {
       .toArray(),
   ];
 }
-export function register(g) {
+export function register(g, refine) {
   for (const m of g.json.meshes)
     for (const p of m.primitives) {
       if (p.attributes.JOINTS_0 != null) continue;
@@ -86,13 +87,14 @@ export function register(g) {
         const read = (v, s = 1) => [v[k] * s, v[k + 1] * s, v[k + 2] * s];
         const a = read(pos, 1000),
           n = read(norm),
-          [q, b] = change(a, n);
+          [q, b] = change(a, n, refine);
         for (const [dp, dn] of shapes) {
           if (!read(dp).some(Boolean) && (!dn || !read(dn).some(Boolean)))
             continue;
           const [target, normal] = change(
             a.map((v, i) => v + dp[k + i] * 1000),
             dn && n.map((v, i) => v + dn[k + i]),
+            refine,
           );
           for (let i = 0; i < 3; i++) {
             dp[k + i] = (target[i] - q[i]) / 1000;
