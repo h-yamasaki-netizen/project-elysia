@@ -30,11 +30,11 @@ MARKS = {
     'old': face([(313,335),(457,335),(274,328),(348,349),(422,349),(496,328)],
                 (271,499,400), (385,450), (385,516.5)),
     'A': face([(317,347),(453,347),(277,341),(351,355),(419,355),(493,341)],
-              (271.5,498.5,400), (385,456), (385,518)),
-    'B': face([(315.5,346),(454.5,346),(278.5,339),(350,354),(420,354),(491.5,339)],
-              (271.5,498.5,400), (385,455), (385,518)),
-    'C': face([(315.5,346),(454.5,346),(278.5,339),(350,354),(420,354),(491.5,339)],
-              (271.5,498.5,400), (385,455), (385,518)),
+              (270.5,499.5,400), (385,456), (385,517)),
+    'B': face([(316,347.5),(454,347.5),(278.5,339.5),(351,355.5),(419,355.5),(491.5,339.5)],
+              (270.5,499.5,400), (385,455.5), (385,517)),
+    'C': face([(316,347.5),(454,347.5),(278.5,339.5),(351,355.5),(419,355.5),(491.5,339.5)],
+              (270.5,499.5,400), (385,455.5), (385,517)),
 }
 BARE = dict(crown=(385,110), temples=[(234,270),(536,270)],
             brows=[(263,311),(296,304),(355,323),(416,323),(476,304),(507,311)],
@@ -59,7 +59,7 @@ FULL = {
     'old-full': torso(55, 1938, 322, 346, (938,1061,260), (829,1170,260), (751,1249,425)),
     'old-97': torso(62, 1938, 321, 346, (939,1060,260), (834,1164,260), (751,1249,425)),
     'old-95': torso(66, 1938, 320, 346, (940,1059,260), (838,1161,260), (751,1249,425)),
-    'C-full': torso(60, 1938, 322, 346, (940,1059,260), (831,1168,260), (751,1249,425)),
+    'C-full': torso(60, 1938, 321, 346, (939,1060,260), (829,1170,260), (751,1249,425)),
 }
 
 
@@ -155,7 +155,9 @@ def visible_features(im, view):
     x += x0
     cols = np.unique(x)
     eyes = {}
-    for pos in np.split(cols, np.flatnonzero(np.diff(cols)>2)+1):
+    # The dark pupil splits the coloured iris into two clusters in 30° C.
+    # Bridge gaps of <= 2 columns; count only actual blue pixels for area.
+    for pos in np.split(cols, np.flatnonzero(np.diff(cols)>3)+1):
         if not len(pos):
             continue
         hit = (x>=pos[0]) & (x<=pos[-1])
@@ -228,7 +230,7 @@ def main():
     parser = ArgumentParser(description=__doc__)
     parser.add_argument('refs',type=Path)
     parser.add_argument('--stills',type=Path,default=Path('/tmp/stills080'))
-    parser.add_argument('--out',type=Path,default=Path('docs/v080'))
+    parser.add_argument('--out',type=Path,default=Path('docs/v080/svg'))
     parser.add_argument('--grids',type=Path)
     parser.add_argument('--before', type=Path, help='Optional directory of first C captures')
     opts = parser.parse_args()

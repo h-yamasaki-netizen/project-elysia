@@ -1,5 +1,9 @@
 # PROJECT ELYSIA　セレナ v0.8.0
 
+**[SVG改修版の比較と編集手順](svg/README.md) ・ [最新の実装報告](svg/IMPLEMENTATION_REPORT.md)**
+
+以下は初版の記録です。このブランチの比較室と撮影ツールはSVG版を読み込みます。初版を再現するときは [88d0125 の作業コピー](https://github.com/h-yamasaki-netizen/project-elysia/tree/88d012527403e4df452344ae32be8a339c609047) を使用してください。
+
 **[07と旧版・A/B/Cの正面を比較](front.jpg)　／　[初稿からの修正](iterations.jpg)　／　[実装報告](IMPLEMENTATION_REPORT.md)**
 
 ![正面比較](front.jpg)

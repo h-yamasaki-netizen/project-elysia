@@ -11,6 +11,8 @@ const files = [
   ...[
     "front",
     "angles",
+    "trace",
+    "craft",
     "orbit",
     "base",
     "expression",
@@ -26,7 +28,7 @@ const files = [
 ];
 fs.mkdirSync(dist + "/review", { recursive: true });
 for (const file of files)
-  fs.copyFileSync("docs/v080/" + file, dist + "/review/" + file);
+  fs.copyFileSync("docs/v080/svg/" + file, dist + "/review/" + file);
 const hash = (f) =>
   createHash("sha256").update(fs.readFileSync(f)).digest("hex");
 const originals = fs
@@ -41,7 +43,7 @@ for (const file of fs.readdirSync(dist, { recursive: true }).sort()) {
   if (!fs.statSync(f).isFile()) continue;
   assert(!originals.includes(hash(f)), "Untransformed kit asset: " + file);
   if (file.endsWith(".glb")) {
-    assert.equal(hash(f), hash("assets/characters/v080/Serena080.glb"));
+    assert.equal(hash(f), hash("assets/characters/v080/svg/Serena080-SVG.glb"));
     model = true;
   }
   assert(!file.endsWith(".blend"));

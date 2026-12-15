@@ -22,4 +22,4 @@ for key in ('0', 'bald', 'clay', 'full', '180'):
 for key in ('-30', '30', '45', '60', '70'):
     assert out['B'][key][-1] != out['C'][key][-1], key
 columns = ['yaw', 'pitch', 'expression', 'scale', 'calls', 'triangles', 'sha256_RGB']
-Path('docs/v080/stills.json').write_text(json.dumps(dict(columns=columns, samples=out), indent=2)+'\n')
+Path('docs/v080/svg/stills.json').write_text(json.dumps(dict(columns=columns, samples=out), indent=2)+'\n')

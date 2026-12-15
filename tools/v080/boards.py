@@ -260,9 +260,9 @@ def hair(out, src, data):
 
 def iterations(out, src, before):
     """The same C cameras, before and after the visual review."""
-    b = Board(10, 'C案の初稿と再撮影',
-              '頭部の画角・照明・表情を統一。初稿はTポーズ、再撮影は自然立ちのため、肩まわりの見え方は変わる。', 1972, 3410)
-    for i, title in enumerate(['原画', 'C　初稿', 'C　再撮影']):
+    b = Board(10, 'C案の改修前後',
+              '原画と v0.8.0 の初版、SVG 版。改修前後は同じカメラ、照明、表情で比較。', 1972, 3410)
+    for i, title in enumerate(['原画', 'C　初版', 'C　SVG 版']):
         b.text(438+i*602, 224, title, 31, GOLD if not i else LILAC, 'mm', True)
     panels = [('正面','07','0'), ('素顔','15','bald'), ('30°','13','30'),
               ('70°','14','70'), ('90°','08','90'), ('閉眼','12','expr3')]

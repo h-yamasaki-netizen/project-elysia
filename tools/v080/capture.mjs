@@ -19,12 +19,6 @@ page.on("console", (msg) => {
 const url = process.env.STUDY || "http://127.0.0.1:5173/studies/serena080/";
 const args = process.argv.slice(2);
 try {
-  await page.goto(url + "?capture");
-  await page.waitForFunction(() => window.render080 != null, undefined, {
-    polling: 50,
-    timeout: 90000,
-  });
-
   let reports;
   async function shot(version, name, state) {
     const file = output + "/" + version + "-" + name + ".png";
@@ -42,6 +36,13 @@ try {
     console.log(file, stats.calls, stats.triangles);
   }
   for (const version of args[0]?.split(",") || ["old", "A", "B", "C"]) {
+    // Isolate the renderer and canvas rasterization state for each model.
+    await page.goto(url + "?capture");
+    await page.waitForFunction(() => window.render080 != null, undefined, {
+      polling: 50,
+      timeout: 90000,
+    });
+
     reports = {};
     const full = { full: true, width: 2000, height: 2000 };
     const poses = {

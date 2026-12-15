@@ -18,7 +18,7 @@ const url = new URL(
   process.env.SERENA_VIEWER || "http://127.0.0.1:5173/studies/serena080/",
 );
 url.searchParams.set("capture", "");
-const out = process.env.SERENA_FILMS || "docs/v080";
+const out = process.env.SERENA_FILMS || "docs/v080/svg";
 const modes =
   process.argv.length > 2
     ? process.argv.slice(2)

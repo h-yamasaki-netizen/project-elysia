@@ -104,3 +104,9 @@
 - Three.js、@pixiv/three-vrm 3.6.1 とその関連モジュール、React、React DOM、scheduler、Howler.js は MIT、Rapier は Apache-2.0。
 - 一般 UI アイコンは [Lucide](https://lucide.dev/) の lucide-react を利用。ISC、Feather 由来部分は MIT。OS フォントの再配布なし。
 - npm の依存バージョンは package-lock.json に固定。ライセンス本文は [THIRD_PARTY_NOTICES.txt](../public/THIRD_PARTY_NOTICES.txt) に収録。外部3D生成サービスや有料契約は利用していない。
+
+## セレナ v0.8.0　SVG改修
+
+[原画の用途と来歴](v080/ASSET_LICENSES.md) は初版を継承。提供された15枚を参照し、07・15の顔、03・11の髪と飾りに対応する曲線を本プロジェクト用に作成した。[SVG・JSON・Blender・GLB](../assets/characters/v080/svg/) のうち、配信用はGLBとブラウザで使用する曲線。原画07の表示ガイドと09由来の虹彩・頬は初版の変換結果を再利用した。ZIP、原画一式、編集用Blenderファイルは比較室の配信物に含めない。原画の権利は提供元の条件に従う。
+
+追加の制作ツールは [Inkscape](https://inkscape.org/)（GPL）と [svgelements 1.9.6](https://pypi.org/project/svgelements/1.9.6/)（MIT）。前者は編集と再保存、後者は輪郭曲線の解析に使い、いずれもブラウザには同梱しない。モデルの容量と識別値は [GLB](v080/svg/assets.json) と [Blender](v080/svg/blender.json) を参照。外部のモデル素材、生成サービス、公式プラグインのアセットは追加していない。

@@ -5,7 +5,7 @@ import { browser as launch } from "./browser.mjs";
 const browser = await launch();
 const url = process.env.SERENA_VIEWER || "http://127.0.0.1:4180/";
 const mode = process.argv[2];
-const out = "docs/v080/";
+const out = "docs/v080/svg/";
 const errors = [];
 async function tab(width, height, touch = true) {
   const page = await browser.newPage({
@@ -167,7 +167,7 @@ async function media() {
       if (i === 0) await save(p, k === "front" ? "gallery" : "player");
     }
   }
-  assert.equal(inspected.length, 13);
+  assert.equal(inspected.length, 15);
   fs.writeFileSync(
     out + "media.json",
     JSON.stringify({ inspected, errors }, null, 2) + "\n",

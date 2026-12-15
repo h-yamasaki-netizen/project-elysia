@@ -1,0 +1,248 @@
+{
+  "design": {
+    "sha256": {
+      "07_front_master.webp": "2833d53920b3e9e16d699bb259b69abcc68c54542d631a7359bcb73d493e1231",
+      "15_face_no_hair.jpeg": "41a545a5f812f5221830faa712891632f69e8a0397bbbdd087e7e8ea7d5af319"
+    },
+    "summary": {
+      "openArea": 1362.0,
+      "meanHeight": 23.89,
+      "upperTilt": 9.19,
+      "linerDepth": 8.39,
+      "irisCyanArea": 554.88,
+      "lipY": 454.25,
+      "cyanGap": 141.1,
+      "lipSpan": 57.0,
+      "browY": 315.46,
+      "browDepth": 5.42,
+      "upperMAE": 0.0,
+      "lowerMAE": 0.0,
+      "cheekMAE": 0.0,
+      "browMAE": 0.0
+    },
+    "screens": {
+      "left": {
+        "openArea": 1382.75,
+        "meanHeight": 24.26,
+        "upperTilt": 6.72,
+        "linerDepth": 8.3,
+        "irisCyanArea": 572.75,
+        "cyanX": 316.0,
+        "cyanY": 352.72,
+        "lipEndX": 357.25,
+        "lipY": 454.25
+      },
+      "right": {
+        "openArea": 1341.25,
+        "meanHeight": 23.53,
+        "upperTilt": 11.66,
+        "linerDepth": 8.48,
+        "irisCyanArea": 537.0,
+        "cyanX": 457.1,
+        "cyanY": 351.59,
+        "lipEndX": 414.25,
+        "lipY": 454.25,
+        "browY": 315.46,
+        "browDepth": 5.42
+      }
+    },
+    "colorChecks": {
+      "B-2 G+2": {
+        "openArea": 1339.88,
+        "meanHeight": 23.51,
+        "upperTilt": 9.7,
+        "linerDepth": 8.35,
+        "irisCyanArea": 556.38,
+        "lipY": 454.25,
+        "cyanGap": 141.16,
+        "lipSpan": 57.0,
+        "browY": 315.45,
+        "browDepth": 5.25,
+        "upperMAE": 0.13,
+        "lowerMAE": 0.34,
+        "cheekMAE": 0.01,
+        "browMAE": 0.06
+      },
+      "B+2 G-2": {
+        "openArea": 1371.5,
+        "meanHeight": 24.06,
+        "upperTilt": 8.6,
+        "linerDepth": 8.38,
+        "irisCyanArea": 552.25,
+        "lipY": 454.25,
+        "cyanGap": 141.03,
+        "lipSpan": 57.0,
+        "browY": 315.42,
+        "browDepth": 5.61,
+        "upperMAE": 0.16,
+        "lowerMAE": 0.22,
+        "cheekMAE": 0.01,
+        "browMAE": 0.07
+      }
+    }
+  },
+  "before": {
+    "sha256": {
+      "C-0.png": "2807e16195cf51ccd5d4b0ec3a45091a9bafee5822472f5fef2d710b8c03f21b",
+      "C-bald.png": "a1e96eda66aba341ab9178c40a88f6c252f1022eae68d3d57efb9e06ac037ae5"
+    },
+    "summary": {
+      "openArea": 1396.38,
+      "meanHeight": 24.5,
+      "upperTilt": 10.02,
+      "linerDepth": 8.68,
+      "irisCyanArea": 718.75,
+      "lipY": 453.75,
+      "cyanGap": 141.64,
+      "lipSpan": 56.5,
+      "browY": 309.71,
+      "browDepth": 8.92,
+      "upperMAE": 0.81,
+      "lowerMAE": 1.03,
+      "cheekMAE": 1.86,
+      "browMAE": 5.75
+    },
+    "screens": {
+      "left": {
+        "openArea": 1397.25,
+        "meanHeight": 24.51,
+        "upperTilt": 9.97,
+        "linerDepth": 8.67,
+        "irisCyanArea": 718.5,
+        "cyanX": 314.18,
+        "cyanY": 352.43,
+        "lipEndX": 356.75,
+        "lipY": 453.75
+      },
+      "right": {
+        "openArea": 1395.5,
+        "meanHeight": 24.48,
+        "upperTilt": 10.06,
+        "linerDepth": 8.7,
+        "irisCyanArea": 719.0,
+        "cyanX": 455.82,
+        "cyanY": 352.44,
+        "lipEndX": 413.25,
+        "lipY": 453.75,
+        "browY": 309.71,
+        "browDepth": 8.92
+      }
+    },
+    "colorChecks": {
+      "B-2 G+2": {
+        "openArea": 1386.75,
+        "meanHeight": 24.33,
+        "upperTilt": 9.94,
+        "linerDepth": 8.61,
+        "irisCyanArea": 717.38,
+        "lipY": 453.75,
+        "cyanGap": 141.69,
+        "lipSpan": 56.5,
+        "browY": 309.72,
+        "browDepth": 8.82,
+        "upperMAE": 0.8,
+        "lowerMAE": 1.0,
+        "cheekMAE": 1.85,
+        "browMAE": 5.74
+      },
+      "B+2 G-2": {
+        "openArea": 1403.38,
+        "meanHeight": 24.62,
+        "upperTilt": 9.86,
+        "linerDepth": 8.72,
+        "irisCyanArea": 720.5,
+        "lipY": 453.75,
+        "cyanGap": 141.6,
+        "lipSpan": 56.5,
+        "browY": 309.69,
+        "browDepth": 9.07,
+        "upperMAE": 0.8,
+        "lowerMAE": 1.04,
+        "cheekMAE": 1.86,
+        "browMAE": 5.77
+      }
+    }
+  },
+  "after": {
+    "sha256": {
+      "C-0.png": "fda032631b31d24b832521ab467b71e75042f4fdb058f22d7d19d0c0aa924c27",
+      "C-bald.png": "0a356cf3923631ee0141996a5ff370cc1773d5a5a99335508a13168bcfba57c7"
+    },
+    "summary": {
+      "openArea": 1370.88,
+      "meanHeight": 24.05,
+      "upperTilt": 9.21,
+      "linerDepth": 8.31,
+      "irisCyanArea": 563.62,
+      "lipY": 454.75,
+      "cyanGap": 141.05,
+      "lipSpan": 56.5,
+      "browY": 315.46,
+      "browDepth": 5.5,
+      "upperMAE": 0.82,
+      "lowerMAE": 0.9,
+      "cheekMAE": 0.63,
+      "browMAE": 0.11
+    },
+    "screens": {
+      "left": {
+        "openArea": 1371.0,
+        "meanHeight": 24.05,
+        "upperTilt": 9.22,
+        "linerDepth": 8.31,
+        "irisCyanArea": 563.5,
+        "cyanX": 314.48,
+        "cyanY": 350.68,
+        "lipEndX": 356.75,
+        "lipY": 454.75
+      },
+      "right": {
+        "openArea": 1370.75,
+        "meanHeight": 24.05,
+        "upperTilt": 9.21,
+        "linerDepth": 8.31,
+        "irisCyanArea": 563.75,
+        "cyanX": 455.52,
+        "cyanY": 350.67,
+        "lipEndX": 413.25,
+        "lipY": 454.75,
+        "browY": 315.46,
+        "browDepth": 5.5
+      }
+    },
+    "colorChecks": {
+      "B-2 G+2": {
+        "openArea": 1359.62,
+        "meanHeight": 23.85,
+        "upperTilt": 8.93,
+        "linerDepth": 8.27,
+        "irisCyanArea": 562.12,
+        "lipY": 454.75,
+        "cyanGap": 141.1,
+        "lipSpan": 56.5,
+        "browY": 315.45,
+        "browDepth": 5.43,
+        "upperMAE": 0.82,
+        "lowerMAE": 0.95,
+        "cheekMAE": 0.63,
+        "browMAE": 0.1
+      },
+      "B+2 G-2": {
+        "openArea": 1369.62,
+        "meanHeight": 24.03,
+        "upperTilt": 8.89,
+        "linerDepth": 8.36,
+        "irisCyanArea": 565.0,
+        "lipY": 454.75,
+        "cyanGap": 140.92,
+        "lipSpan": 56.5,
+        "browY": 315.45,
+        "browDepth": 5.63,
+        "upperMAE": 0.82,
+        "lowerMAE": 0.94,
+        "cheekMAE": 0.63,
+        "browMAE": 0.09
+      }
+    }
+  }
+}
