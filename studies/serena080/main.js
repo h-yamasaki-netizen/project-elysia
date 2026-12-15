@@ -25,7 +25,7 @@ async function build(old) {
         "../../assets/characters/v074/Serena074-Master.glb.gz",
         import.meta.url,
       )
-    : new URL("../../assets/characters/v080/Serena080.glb", import.meta.url);
+    : new URL("../../assets/characters/v080/svg/Serena080-SVG.glb", import.meta.url);
   if (old) {
     const response = await fetch(url);
     if (!response.ok) throw Error("旧モデルを取得できません");

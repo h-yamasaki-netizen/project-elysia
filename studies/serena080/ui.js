@@ -20,6 +20,8 @@ const versions = {
 };
 const plates = {
   front: "原画と正面",
+  trace: "目と輪郭",
+  craft: "毛束と髪飾り",
   angles: "斜め",
   orbit: "各方向",
   base: "髪なし・無彩色",
@@ -28,9 +30,9 @@ const plates = {
   tpose: "全身",
   proportion: "頭身・肩幅",
   marks: "測定点",
-  iterations: "修正前後",
+  iterations: "前版との比較",
 };
-const archive = import.meta.env.DEV ? "../../docs/v080/" : "./review/";
+const archive = import.meta.env.DEV ? "../../docs/v080/svg/" : "./review/";
 const clips = {
   look: "振り向き・表情",
   turn: "全周回転",

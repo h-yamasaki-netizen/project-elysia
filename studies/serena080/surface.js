@@ -152,16 +152,15 @@ function cheeks(geo) {
       const x =
         threeQ *
           (far
-            ? -3.85 * o - 1.8 * c - 0.92 * j
+            ? -4.8 * o - 1.68 * c - 1.82 * j
             : 0.9 * o + 1.4 * c + 0.96 * j) +
         1.23 * profile * j;
       const z =
         threeQ *
           (far * (4.25 * o - 2.45 * c) - 2.02 * j + 2.25 * n - 2.26 * t) +
-        profile * (3.7 * n - 4.5 * t - 1.6 * j - 1.32 * c) +
+        profile * (3.7 * n - 4.5 * t - 1.6 * j - 1.32 * c + 4.8 * far * o) +
         lift * (1.3 * j + 3 * t);
-      out[k] =
-        rest[k] + 0.001 * (h * x + sign * threeQ * (2.65 * t + 1.32 * j));
+      out[k] = rest[k] + 0.001 * (h * x + sign * threeQ * (5.1 * t + 4.12 * j));
       out[k + 1] =
         rest[k + 1] +
         0.001 * (lift * (2.3 * n - 2.7 * t) - threeQ * (0.71 * j + 0.79 * c));

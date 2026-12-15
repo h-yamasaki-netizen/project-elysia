@@ -2,7 +2,7 @@
 // Coordinates are traced on a 770-unit copy of 07 and 15, origin (385,348).
 import * as T from "three";
 import irisMap from "../../assets/characters/v080/parts/lagoon.png?url";
-import browMap from "../../assets/characters/v080/parts/brow.png?url";
+import { path } from "./paths.js";
 import blushMap from "../../assets/characters/v080/parts/blush.png?url";
 
 const mix = (a, b, t) => a + (b - a) * t;
@@ -50,206 +50,117 @@ function pose(expression, blink, smile, talk) {
     talk,
     tension: focus * 0.64 + anger + hurt * 0.81,
     lift: joy * 4 + delight * 6 + stare * 9 + sorrow * 4,
-    flush: 0.23 + 0.5 * delight + 0.32 * struggle + 0.04 * joy,
+    flush: 0.14 + 0.5 * delight + 0.32 * struggle + 0.04 * joy,
     pupilScale: 1 - stare * 0.14,
   };
 }
 
-function eye(c, mask, brow, p) {
+function eye(c, mask, p, hair) {
   const { joy, delight, stare, hurt, sorrow, anger, tension, closed, lift } = p;
-  const ink = "#321828",
-    amber = "#652c36";
-  const x = (t) => 34 + 74 * t;
-  // Both edge functions converge on the same cubic arc at blink=1.
-  const shut = (t) => 12 + 5.4 * Math.sin(t * Math.PI) - 6 * t;
-  const hi = (t) =>
-    mix(
-      7 -
-        52 * t +
-        40 * t * t -
-        4 * t ** 3 -
-        (joy * 5 + sorrow * 5 + stare * 8) * (1 - t) -
-        12 * stare * Math.sin(t * Math.PI) +
-        delight * 7 * Math.sin(t * Math.PI) +
-        tension * (8 - 12 * t) +
-        hurt * 7,
-      shut(t),
-      closed,
-    );
-  const lo = (t) =>
-    mix(
-      7 +
-        25 * Math.sqrt(t) -
-        16 * t * t -
-        25 * t ** 7 -
-        (joy * 5 + sorrow * 5 + stare * 8) * (1 - t) ** 4 +
-        tension * (8 - 12 * t) * (1 - t) ** 5 +
-        hurt * 7 * (1 - t) ** 5 +
-        Math.sin(t * Math.PI) *
-          (4 * stare - 7 * delight - 6 * hurt - 4 * sorrow),
-      shut(t),
-      closed,
-    );
-  function band(a, b, start = 0, end = 1) {
-    const path = new Path2D();
-    for (let j = 0; j <= 80; j++) {
-      const t = mix(start, end, j / 80);
-      path.lineTo(x(t), a(t));
-    }
-    for (let j = 80; j >= 0; j--) {
-      const t = mix(start, end, j / 80);
-      path.lineTo(x(t), b(t));
-    }
-    path.closePath();
-    return path;
-  }
-  // A separate aperture, so neither the lagoon nor its glint can escape.
+  // The upper and lower endpoints of the aperture deform together. The ink
+  // converges on the 12 closed eye line independent of iris masking.
+  const active = joy || stare || sorrow || tension || closed;
+  const warp = active
+    ? (x, y) => {
+        const t = sat((x - 33.5) / 73.5),
+          arch = Math.sin(t * Math.PI);
+        const u = sat((y - 7 + 20 * t) / 14);
+        const shift =
+          -(joy * 5 + sorrow * 5 + stare * 8) * (1 - t) +
+          tension * (8 - 12 * t) +
+          hurt * 7 +
+          arch *
+            mix(
+              delight * 7 - 12 * stare,
+              4 * stare - 7 * delight - 6 * hurt - 4 * sorrow,
+              u,
+            );
+        return mix(y + shift, 12 + 4.9 * arch - 6 * t, closed);
+      }
+    : null;
   if (closed < 1) {
-    const hole = band(hi, (t) => Math.max(hi(t), lo(t)));
+    const hole = path("aperture", warp);
     mask.save();
     mask.clip(hole);
-    // Taper the tear duct into skin below the tip of the liner.
-    mask.beginPath();
-    mask.ellipse(79, -5, 41, 33, 0, 0, Math.PI * 2);
-    mask.clip();
-    mask.fillStyle = "#fffefe";
-    mask.fillRect(30, -44, 85, 78);
-    mask.fillStyle = gradient(mask, 0, -14, 0, 15, [
-      [0, "#b6a5b5"],
-      [0.7, "#ded5d9"],
-      [1, "#eee8eb"],
+    mask.fillStyle = gradient(mask, 0, -10, 0, 18, [
+      [0, "#ede9ee"],
+      [1, "#fffefe"],
     ]);
-    mask.fill(band(hi, (t) => hi(t) + 9.8 - 3.5 * t));
+    mask.fillRect(28, -44, 88, 82);
+    mask.fillStyle = gradient(mask, 0, -15, 0, 14, [
+      [0, "#aa98ac"],
+      [0.7, "#d9cfd7"],
+      [1, "#ebe2e5"],
+    ]);
+    mask.fill(path("shade", warp));
     mask.restore();
   }
-  // Soft socket and the fine, tapered double lid.
-  const crease = (t) =>
-    hi(t) - mix(10 + 5 * Math.sin(t * Math.PI) - 4 * t, 10, closed);
-  c.fillStyle = gradient(c, 34, 0, 108, 0, [
-    [0, "#b8503200"],
-    [0.23, "#b850321b"],
-    [0.74, "#b850322b"],
-    [1, "#b8503200"],
-  ]);
-  c.fill(band((t) => crease(t) - 6 * Math.sin(t * Math.PI), hi));
-  c.fillStyle = gradient(c, 33, 0, 112, 0, [
-    [0, "#9e624144"],
-    [0.22, "#77302c"],
-    [0.84, "#843b39ab"],
-    [1, "#78363800"],
-  ]);
-  c.fill(
-    band(
-      (t) => crease(t) - 0.7 * Math.sin(Math.PI * t),
-      (t) => crease(t) + 1.1 * Math.sin(Math.PI * t),
-    ),
-  );
-  // Inner liner, upper curl and its three outward-facing, individually tapered lashes.
-  const width = (t) =>
-    mix(
-      10 * sat(t * 3.5) ** 0.95 * (0.68 + 0.32 * t),
-      7.2 * (0.02 + 0.96 * Math.sin(Math.PI * t) ** 0.65),
-      closed,
-    );
-  const top = (t) => hi(t) - width(t);
-  c.fillStyle = gradient(c, 33, 0, 110, 0, [
-    [0, "#6c3240"],
-    [0.3, "#351526"],
-    [0.68, "#281422"],
-    [1, "#451f2d"],
-  ]);
-  c.fill(
-    band(
-      (t) => top(t),
-      (t) => hi(t) + 0.32,
-    ),
-  );
   c.save();
-  c.globalAlpha = 1 - closed;
-  pen(
-    c,
-    `M36 ${hi(0) - 6} Q45 ${top(0.21) + 1} 65 ${top(0.4) + 1} Q47 ${top(0.18) + 2} 36 ${hi(0) - 6}`,
-    "#542432",
-  );
+  c.translate(0, 12 * closed - joy * 2 - stare * 8 + tension * 2);
+  c.globalAlpha = 1 - 0.6 * closed;
+  c.fillStyle = "#bf684f2b";
+  c.fill(path("crease-shadow"));
+  c.fillStyle = "#823937d9";
+  c.fill(path("crease"));
   c.restore();
-  const wing = hi(1);
-  pen(
-    c,
-    `M97 ${top(0.85)} Q119 ${wing - 4} 130 ${wing - 10} Q118 ${wing - 2} 113 ${wing + 4} Q107 ${wing + 9} 104 ${lo(0.94)} L107 ${hi(0.98)} Z`,
-    ink,
-  );
-  c.fillStyle = gradient(c, 38, 0, 110, 0, [
-    [0, "#ef928322"],
-    [0.5, "#db838552"],
-    [1, "#97485311"],
-  ]);
-  c.fill(
-    band(
-      (t) => top(t) + 2,
-      (t) => top(t) + 2 + 1.05 * Math.sin(Math.PI * t),
-      0.15,
-      0.96,
-    ),
-  );
-  for (const [t, reach, len] of [
-    [0.63, 5, -6],
-    [0.77, 8, -5],
-    [0.9, 9, -6],
-  ]) {
-    const xx = x(t),
-      yy = mix(top(t) + 1.4, hi(t) - 1.5, closed),
-      d = mix(len, 7, closed);
-    pen(
-      c,
-      `M${xx - 4} ${yy} q${reach * 0.52} ${d * 0.03} ${reach + 5} ${d} q${-reach * 0.48} ${-d * 0.94} ${-reach + 1} ${-d + 0.98}Z`,
-      ink,
-    );
+  const ink = "#301325";
+  if (closed < 1) {
+    c.fillStyle = gradient(c, 33, 2, 115, 0, [
+      [0, "#672838"],
+      [0.28, "#391424"],
+      [0.72, "#271022"],
+      [1, "#401b2a"],
+    ]);
+    c.fill(path("upper", warp));
+    for (const id of ["tuft-a", "tuft-b", "tuft-c", "corner"])
+      c.fill(path(id, warp));
+    c.fillStyle = gradient(c, 52, 0, 103, 0, [
+      [0, "#81393942"],
+      [0.5, "#642637"],
+      [1, ink],
+    ]);
+    c.fill(path("lower", warp));
+    for (const id of ["lower-a", "lower-b", "lower-c", "lower-d"])
+      c.fill(path(id, warp));
+    if (sorrow) {
+      pen(c, "M79 18 Q84 12 91 14 Q97 10 101 15 Q98 23 86 20Z", "#effaffa8");
+      pen(c, "M92 16q3-5 6-2q0 3-6 2", "#fff");
+      stroke(c, "M83 20Q101 25 102 14", "#ab7a7788", 0.85);
+    }
   }
-  c.save();
-  c.globalAlpha = 1 - closed;
-  c.fillStyle = gradient(c, 58, 0, 109, 0, [
-    [0, "#8139394a"],
-    [0.38, amber],
-    [1, ink],
-  ]);
-  c.fill(
-    band(
-      (t) => lo(t) - 0.29 - 1.7 * t ** 14,
-      (t) => lo(t) + 1.02 + 10 * t ** 14,
-      0.29,
-    ),
-  );
-  for (const [t, dx, dy] of [
-    [0.62, 3, 4],
-    [0.73, 5, 4],
-    [0.83, 6, 3],
-    [0.9, 6, 0.4],
-  ]) {
-    const xx = x(t),
-      yy = lo(t);
-    pen(
-      c,
-      `M${xx - 1.4} ${yy + 0.2} q${dx} -.45 ${dx + 1.4} ${dy} q-1.6 ${-dy - 0.9} ${-dx + 0.8} ${-dy - 1.4}Z`,
-      amber,
-    );
+  if (closed > 0) {
+    c.save();
+    c.globalAlpha = closed * closed;
+    c.translate(0, -(1 - closed) * 15);
+    c.fillStyle = ink;
+    c.fill(path("closed"));
+    c.fill(path("closed-tips"));
+    c.restore();
   }
-  if (sorrow) {
-    pen(c, "M79 18 Q84 12 91 14 Q97 10 101 15 Q98 23 86 20Z", "#effaffa8");
-    pen(c, "M92 16q3-5 6-2q0 3-6 2", "#fff");
-    stroke(c, "M83 20Q101 25 102 14", "#ab7a7788", 0.85);
-  }
-  c.restore();
   c.save();
   c.translate(30, -26 - lift + 6 * tension - 12 * sorrow + 1.7 * closed);
   c.rotate(
-    -0.015 +
-      0.104 * joy +
+    0.104 * joy +
       0.14 * closed +
       0.075 * stare +
       0.28 * sorrow -
       0.132 * tension,
   );
-  c.drawImage(brow, -6, -25, 104, 31);
+  c.translate(-30, 26);
+  const brow = path(hair ? "brow" : "brow-base");
+  c.fillStyle = gradient(c, 40, -44, 40, -20, [
+    [0, "#b49ac9"],
+    [0.65, "#a58bb8"],
+    [1, "#8f709c"],
+  ]);
+  c.fill(brow);
+  c.lineWidth = 0.82;
+  c.strokeStyle = "#644376";
+  c.stroke(brow);
+  c.clip(brow);
+  c.lineWidth = 0.55;
+  c.strokeStyle = "#4c34639a";
+  c.stroke(path("brow-ribs"));
   c.restore();
   if (anger) stroke(c, "M19 0 Q26 2 27 5", "#9b554466", 1.2);
 }
@@ -261,7 +172,7 @@ function mouth(c, p) {
     28 + 3 * joy + 3 * delight - 4 * sorrow - 3 * focus - 10 * stare - 4 * talk;
   const gap = 22 * delight + 21 * stare + 13 * struggle + 2 * hurt + 20 * talk;
   c.save();
-  c.translate(0, 106);
+  c.translate(0, 106.6);
   c.scale(spread / 28, 1);
   c.save();
   c.scale(1, 0.41);
@@ -278,17 +189,14 @@ function mouth(c, p) {
     for (const sign of [1, -1]) {
       c.save();
       c.scale(sign, 1);
-      const end = -2 - smile;
-      const color = gradient(c, 1, 0, 28, 0, [
-        [0, "#b06a6466"],
-        [0.53, "#853e3c"],
-        [1, "#351219"],
+
+      c.fillStyle = gradient(c, 1, 0, 28, 0, [
+        [0, "#9f554db4"],
+        [0.4, "#843838"],
+        [1, "#351119"],
       ]);
-      pen(
-        c,
-        `M1 1 Q7 -1 14 -.7 Q22 ${mix(-0.7, end, 0.3)} 26 ${end - 0.35}
-      Q30 ${end - 2} 27 ${end + 1} Q22 ${mix(0.88, end, 0.43)} 14 .67 Q7 .55 1 1`,
-        color,
+      c.fill(
+        path("lip-half", smile ? (x, y) => y - smile * (x / 28) ** 2 : null),
       );
       c.restore();
     }
@@ -297,10 +205,13 @@ function mouth(c, p) {
   if (struggle) {
     c.save();
     c.scale(1, gap / 13);
-    const teeth =
-      "M-28 3 Q-26 -8 -18 -6 Q0 -3 18 -6 Q26 -8 28 3 Q28 7 22 6.5 Q1 5 -21 6.5 Q-29 7 -28 3Z";
-    pen(c, teeth, "#fffdfb");
-    stroke(c, teeth, "#562530", 1.9);
+
+    const teeth = path("teeth");
+    c.fillStyle = "#fffdfb";
+    c.fill(teeth);
+    c.strokeStyle = "#562530";
+    c.lineWidth = 1.9;
+    c.stroke(teeth);
     stroke(c, "M-26 2Q-20 -.8 -7 1M25 1.8Q19 -.7 12 1", "#ab7a81", 1);
     c.restore();
   } else if (part > 0) {
@@ -314,15 +225,20 @@ function mouth(c, p) {
     c.save();
     c.clip(new Path2D(line));
     c.scale(1, gap / 22);
-    pen(c, "M-24 5Q-19 -2 0 .6Q19 -2 24 5L28 16H-28Z", "#f5aeab");
-    pen(c, "M-22 -14H22L20 -4Q0 -1 -20 -4Z", "#fffaf7");
+    c.fillStyle = "#f5aeab";
+    c.fill(path("tongue"));
+    c.fillStyle = "#fffaf7";
+    c.fill(path("tooth-line"));
     c.restore();
     stroke(c, line, "#5f292b", 1.4);
     c.restore();
   }
   c.translate(0, gap * 0.56);
-  stroke(c, "M-8 5Q-5 6 -3 5M0 5l1 0M4 5l.3 0", "#ffffffb7", 1.1);
-  pen(c, "M-8 12Q0 11 8 12Q1 19 -8 12", "#c975683e");
+  c.strokeStyle = "#ffffffb7";
+  c.lineWidth = 1.1;
+  c.stroke(path("lip-light"));
+  c.fillStyle = "#c975683e";
+  c.fill(path("lip-shadow"));
   c.restore();
 }
 
@@ -370,7 +286,7 @@ const declarations = `
     float farHalf=smoothstep(.0,.84,-nearYaw);
     float profile=smoothstep(.53,1.38,nearYaw);
     float front=smoothstep(23.,45.,mm.z);
-    float fade=(1.-smoothstep(.85,1.22,-nearYaw))*(1.-smoothstep(1.71,2.1,a));
+    float fade=(1.-smoothstep(1.195,1.35,-nearYaw))*(1.-smoothstep(1.71,2.1,a));
     // Local position in painted coordinates. Ease the inner edge toward the
     // bridge on the receding half, and shorten the near wing. No angle bins.
     vec2 q=vec2(abs(mm.x),-mm.y)/.565-vec2(0.,35.);
@@ -378,6 +294,10 @@ const declarations = `
     vec2 eye=q;
     eye.x=70.+(q.x-70.+6.*farHalf)*(1.+.064*nearHalf-.15*farHalf);
     eye.y+=2.5*nearHalf-1.2*farHalf + clamp(pitch,-.42,.42)*(q.x-70.)*.27;
+    float quarter=smoothstep(.0,.51,a)*(1.-smoothstep(.53,1.09,a));
+    float recede=smoothstep(.67,1.19,-nearYaw);
+    eye.x+=smoothstep(0.,18.,eye.x)*(quarter*mix(14.2,-10.25,step(0.,nearYaw))+recede*14.5);
+    eye.y+=quarter*mix(1.1,6.9,step(0.,nearYaw))-recede*6.7;
     eye.y+=profile*(4.*smoothstep(70.,105.,eye.x)-1.35);
     // Keep eyebrow tails from wrapping over the far ridge in three-quarter views.
     float brow=1.-smoothstep(-26.,-20.,eye.y);
@@ -386,11 +306,18 @@ const declarations = `
     vec4 sclera=texture2D(faceWhite080,uv);
     if(sclera.a>0.){
       // Foreshortening of the iris exceeds that of the eyelid in sheets 13/14.
-      vec2 radii=vec2(20.*(1.-.42*profile-(.17-.08*profile)*nearHalf+.225*farHalf),22.7)*facePose080.x;
-      vec2 pupil=(eye-vec2(69.5-3.8*profile+1.1*farHalf,-2.1))/radii;
+      vec2 radii=vec2(20.*(1.-.46*profile-(.30-.19*profile)*nearHalf+(.005+.22*recede)*farHalf),21.8)*facePose080.x;
+      vec2 pupil=(eye-vec2(69.-3.8*profile+1.1*farHalf,-2.35))/radii;
       float radius=length(pupil);
       float edge=min(.28,max(.01,fwidth(radius)*.58));
       vec3 lagoon=texture2D(faceIris080,.5+.5*pupil).rgb;
+      // Small radial pen marks and a deep plum pupil framed by the 09 iris.
+      float rays=sin(57.*atan(pupil.y,pupil.x))*.5+.5;
+      lagoon*=1.-.073*rays*smoothstep(.55,.76,radius);
+      float pupilInk=length((pupil-vec2(0.,.096))*vec2(3.75,2.32));
+      lagoon=mix(lagoon,vec3(.26,.095,.19),.87*(1.-smoothstep(.84,1.04,pupilInk)));
+      lagoon=mix(lagoon,vec3(.13,.08,.19),.50*smoothstep(.89,.995,radius));
+      lagoon+=vec3(.18,.047,.04)*smoothstep(.47,.97,pupil.y);
       // Narrow the pupil ellipse more slowly than the iris, retaining the
       // dark centre even where the visible pupil becomes subpixel-thin.
       float rim=smoothstep(.77,.95,radius);
@@ -398,7 +325,7 @@ const declarations = `
       lagoon*=1.-profile*(.32*rim+.46*pupilShade+.08);
       vec2 spec=(pupil-vec2(-.054-.04*sin(nearYaw),-.11-.06*pitch))*radii;
       float r=length(spec*vec2(1.+.52*profile,1.));
-      float glint=1.-smoothstep(2.67-.5*fwidth(r),3.26+.5*fwidth(r),r);
+      float glint=1.-smoothstep(2.59-.5*fwidth(r),3.12+.5*fwidth(r),r);
       lagoon=mix(lagoon,vec3(1.),glint);
       sclera.rgb=mix(sclera.rgb,lagoon*sclera.a,1.-smoothstep(1.-edge,1.+edge,radius));
     }
@@ -424,8 +351,8 @@ const declarations = `
 
 export async function projection(material) {
   const loader = new T.ImageLoader();
-  const [iris, brow, blush] = await Promise.all(
-    [irisMap, browMap, blushMap].map((url) => loader.loadAsync(url)),
+  const [iris, blush] = await Promise.all(
+    [irisMap, blushMap].map((url) => loader.loadAsync(url)),
   );
   const white = layer(768, 576),
     ink = layer(1024, 768);
@@ -477,12 +404,13 @@ export async function projection(material) {
     talk = 0,
     grayscale = false,
     enabled = true,
+    hair = true,
   }) => {
     uniforms.faceOn080.value = enabled;
     uniforms.faceGrey080.value = grayscale;
     if (!enabled) return;
     view.set(yaw, pitch);
-    const state = [expression, blink, smile, talk].join(",");
+    const state = [expression, blink, smile, talk, hair].join(",");
     if (last === state) return;
     last = state;
     const p = pose(expression, blink, smile, talk);
@@ -494,7 +422,7 @@ export async function projection(material) {
         c.save();
         c.scale(side, 1);
       }
-      eye(ink.c, white.c, brow, p);
+      eye(ink.c, white.c, p, hair);
       ink.c.restore();
       white.c.restore();
     }
