@@ -65,6 +65,49 @@ try {
       ctx.fillStyle = col;
       ctx.fillText(str, x, y);
     };
+    window.widths = async () => {
+      // Uniform px per 05 unit. Hair measurements deliberately include
+      // the outline ink and trim at the temples (no skin colour threshold).
+      const sheet=refs[1], x=document.createElement('canvas');
+      x.width=1536;x.height=864;
+      const c=x.getContext('2d',{willReadFrequently:true});
+      c.drawImage(sheet,0,0);
+      const refsData=c.getImageData(0,0,1536,864).data, step=3;
+      const sides=[[261,0],[950,90],[1286,180]];
+      const out={};
+      for(const [cx,angle] of sides){
+        const sample=(pixel)=>{
+          const rows={};
+          for(const [key,y] of Object.entries({crown:161,temple:193,cheek:219,aboveShoulder:247,scapula:316,waist:356,hem:378})){
+            const scans=[];
+            for(let v=y-2;v<=y+2;v++){
+              const hits=[];let holes=0;
+              for(let u=-135;u<136;u++)if(pixel(u,v)){
+                if(hits.length&&u-hits.at(-1)>3)holes+=u-hits.at(-1)-1;
+                hits.push(u);
+              }
+              if(hits.length)scans.push({span:hits.at(-1)-hits[0]+1,holes});
+            }
+            const median=k=>scans.map(a=>a[k]).sort((a,b)=>a-b)[scans.length>>1]??null;
+            rows[key]={span:median('span'),holes:median('holes')};
+          }
+          return rows;
+        };
+        const orig=(u,v)=>{
+          const k=4*(v*1536+cx+u),R=refsData[k],G=refsData[k+1],B=refsData[k+2];
+          return (B-G>9 && B>R+2 && G<234)|| G<110;
+        };
+        out[angle]={design:sample(orig)};
+        for(const variant of ['A','B','New']){
+          await window.study.draw({version:'Master',variant,view:'bust',angle,pose:'T',sway:false},342*step,342*step);
+          c.clearRect(0,0,x.width,x.height);
+          x.width=x.height=342*step; c.drawImage(source,0,0);
+          const data=c.getImageData(0,0,x.width,x.height).data;
+          out[angle][variant]=sample((u,v)=>data[4*((v-108)*step*x.width+(u+171)*step)+3]>150);
+        }
+      }
+      return out;
+    };
     window.layout = async ({
       title,
       w,
@@ -108,7 +151,7 @@ try {
           if (col.variant === "Ref") {
             const [id, cx, top, sh] = row.ref,
               sw = (sh * w) / h;
-            const panelWidth = Math.min([354,488,300,320,512,500][id], sw);
+            const panelWidth = Math.min([354,466,323,320,512,500][id], sw);
             const rw = (panelWidth * w) / sw;
             ctx.save();
             if(row.reverse){ctx.translate(2*x+w,0);ctx.scale(-1,1)}
@@ -213,12 +256,12 @@ try {
   const angles=[0,31,-31,45,-45,90,180];
   const portrait=angles.map((angle,i)=>({
     angle,version:'Master',pose:'T',sway:false,
-    ref:[0,[240,604,604,604,604,958,1318][i],168,359],
+    ref:[0,[240,604,604,604,604,947,1318][i],168,359],
     reverse:angle<0,caption:angle+'°'
   }));
   const skull=portrait.map((row,i)=>({...row,view:'base',hair:false,
-    ref:[2,[236,591,591,591,591,953,1317][i],113,515]}));
-  const standard={w:398,h:425,ss:1.45,cols:reference};
+    ref:[2,[236,591,591,591,591,958,1317][i],118,508]}));
+  const standard={w:426,h:425,ss:1.45,cols:reference};
   const note='①② 斜めの原画は1枚。左右の比較では原画のみ反転。3Dは同一形状・同じ正投影。';
   await board('face',{...standard,rows:[0,1,5].map(i=>portrait[i]),title:'PORTRAIT    01',note});
   await board('angles',{...standard,rows:portrait.slice(1,5),title:'TURN    ±31°   ±45°',note});
@@ -226,11 +269,12 @@ try {
   await board('outline',{...standard,rows:[0,1,5].map(i=>skull[i]),cols:[reference[0],...ABN.map(o=>({...o,overlay:true}))],title:'CONTOUR   02',note:'赤は原画の濃色境界、青は立体の外周。原画の補助線と内側の描線も赤で表示。'});
   await board('clay',{...standard,rows:[skull[1],portrait[0],portrait[5],portrait[6]].map(r=>({...r,mode:'clay'})),title:'CLAY',note});
   await board('full',{w:500,h:568,ss:1.35,cols:reference,rows:[0,31,90,180].map((angle,i)=>({
-    angle,view:'body',version:'Master',sway:false,pose:'T',ref:[1,[261,624,952,1286][i],102,722]
+    angle,view:'body',version:'Master',sway:false,pose:'T',ref:[1,[261,624,952,1286][i],104,718]
   })),title:'BODY    05',note:'⑤の肩幅と股下を基準に原画を等方拡大。原画の腕先は隣の人物と一部重なる。'});
   await board('hair',{w:422,h:474,ss:1.32,cols:reference,rows:[180,90,0].map((angle,i)=>({
     angle,view:'bust',version:'Master',pose:'T',sway:false,ref:[1,[1286,950,261][i],108,342]
   })),title:'HAIR    05',note:'外側のカール、肩越しの抜け、背中の交差を比較。'});
   await board('expression',{...standard,w:352,h:362,cols:ABN,rows:['Neutral','Blink','Smile','Resolve','Open'].map(expression=>({expression,version:'Game',angle:22,pose:'T'})),title:'EXPRESSION'});
+  await writeFile(out+'/sections.json', JSON.stringify(await page.evaluate(()=>window.widths()),null,2)+'\n');
   await writeFile(out+'/renders.json',JSON.stringify(report,null,2)+'\n');
 }finally{await browser.close();await ui.close()}

@@ -33,8 +33,16 @@ jobs:
       - run: npx playwright install chromium --with-deps
       - name: Reproduce fixed-camera comparisons
         run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq fonts-noto-cjk ffmpeg
           npx vite build studies/serena --base ./
-          node tools/v074/poses.mjs
+          node tools/v074/review.mjs
+          npm run dev -- --port 3000 --strictPort >/tmp/serena-vite.log 2>&1 &
+          VITE_JOB=$!
+          trap 'kill "$VITE_JOB" || true' EXIT
+          curl --retry 20 --retry-delay 1 --retry-connrefused -fsSL http://localhost:3000/ > /dev/null
+          npm test
+          npm run smoke
       - uses: actions/upload-artifact@v4
         with:
           name: serena-review

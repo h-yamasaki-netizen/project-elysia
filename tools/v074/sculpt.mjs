@@ -8,19 +8,19 @@ function profile(x,y,z){
   const cheek=bell(y,-38,29), orbit=bell(y,-13,22)*front;
   const corners=bell(a,58,13), eye=bell(a,39,31);
   // Slightly lower and separate the eyes. Taper the wing before the temple.
-  const ox=orbit*(1.5*eye-.85*corners);
-  const oy=orbit*(-1.9*eye-.53*corners+.4*bell(a,22,9));
+  const ox=orbit*(2.2*eye-.62*corners);
+  const oy=orbit*(1.54*eye+.66*corners+.62*bell(a,22,9)+.068*(y+13)*eye);
   const jaw=smooth(z,-22,42)*smooth(a,4,42);
   const X = x+side*(ox+1.2*bell(y,5,32)*smooth(a,57,85)-
-      (1.9*cheek+2.35*bell(y,-76,16)+.98*bell(y,-98,13))*jaw);
+      (1.1*cheek+1.06*bell(y,-76,16)+.98*bell(y,-98,13))*jaw);
   const Y = y+oy-1.65*bell(y,-114,11)*bell(a,0,21)
       -.77*bell(y,-75,12)*bell(a,0,22)*front;
   // Relax the rim lateral to the far eye. Keep a convex cheek below it
   // and a short plane under the nasal tip. Avoid camera-dependent deltas.
   const Z = z+front*(
-     3.55*eye*bell(y,-16,24)+2.8*corners*bell(y,-11,24)
+     2.25*eye*bell(y,-16,24)+2.8*corners*bell(y,-11,24)
      -2.4*bell(a,61,17)*cheek-1.5*bell(y,-61,18)*bell(a,40,16)
-     +1.7*bell(a,0,7)*bell(y,-44,5)-1.15*bell(a,0,11)*bell(y,-53,6)
+     +1.05*bell(a,0,7)*bell(y,-44,5)-1.15*bell(a,0,11)*bell(y,-53,6)
      -.85*bell(a,0,13)*bell(y,-87,7)+1.2*bell(a,0,17)*bell(y,-111,12));
   return [X,Y,Z];
 }
@@ -72,13 +72,15 @@ export function fittings(g){
       const x=P[k]*1000,y=P[k+1]*1000,z=P[k+2]*1000;
       const tile=Math.floor(8*u[k*2/3])+8*Math.floor(4*(1-u[k*2/3+1]));
       if(jewel && tile>3 && y>1460 && Math.abs(x)>55){
-        const s=Math.sign(x), ang=-s*.238,c=Math.cos(ang),sn=Math.sin(ang);
+        const s=Math.sign(x), ang=-s*.276,c=Math.cos(ang),sn=Math.sin(ang);
         const X=x-111*s,Z=z-30;
-        const feather=tile===4;
-        const radius=feather?.88:1;
-        P[k]=(106*s+radius*(c*X+sn*Z))*.001;
-        P[k+1]=(1744+(y-1756)*radius)*.001;
-        P[k+2]=(26+radius*(c*Z-sn*X))*.001;
+        // Keep the vane trim and the vane on one continuous transform.
+        const wing=smooth(-Z,31,97);
+        const radius=1-.21*wing;
+        const fall=smooth(1750-y,48,149);
+        P[k]=(112*s+radius*(c*X+sn*Z)-s*wing*13)*.001;
+        P[k+1]=(1760+(y-1756)*(1-.07*wing-.068*fall))*.001;
+        P[k+2]=(53+(c*Z-sn*X)-wing*39-fall*21)*.001;
         const nx=N[k],nz=N[k+2];
         N[k]=c*nx+sn*nz; N[k+2]=c*nz-sn*nx;
         ornaments++;
