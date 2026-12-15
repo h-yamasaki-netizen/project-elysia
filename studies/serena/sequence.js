@@ -57,7 +57,7 @@ export function simulate(model, old, hz=60, interrupt=Infinity,gait){
    if(prior!==mode)age=0;
    age+=dt;
    phase=(phase+dt*pace/strides[pace<=3?0:1])%1;
-   const source=old?({idle:'073 · steps/idle',run:'073 · GLB/run',strike:'073 · GLB/strike01',dodge:'073 · steps/evade'})[mode]:source074[mode];
+   const source=old?({idle:'073 · motion/idle',run:'073 · GLB/run',strike:'073 · GLB/strike01',dodge:'073 · steps/evade'})[mode]:source074[mode];
    if(old)model.apply({pose:mode,swords:true,sway:true,
      phase:mode==='idle'?age/3.6%1:mode==='run'?phase:mode==='dodge'?clock.t/dodgeSeconds:c.progress});
    else controller.step(dt,state);

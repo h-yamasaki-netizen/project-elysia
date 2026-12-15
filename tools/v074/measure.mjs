@@ -64,9 +64,14 @@ try{
         (angular(f,hold[i]).peak>.22 || f.hip.distanceTo(hold[i].hip)>.0006));
       latency.push([sec,found===-1?null:rnd((found-start)*1000/hz)]);
     }
+    assert.equal(byMode.find(m=>m.action==='idle').source,old?'073 · motion/idle':'074 · breath + balance');
+    assert.equal(byMode.find(m=>m.action==='run').source,old?'073 · GLB/run':'074 · stride + contact IK');
     for(const [kind,start,duration,next] of [['dodge',2.3,dodgeSeconds,'idle'],['strike',3.2,firstStrike.duration,'run']]){
       const event=byMode.findIndex(m=>m.action===kind);
       assert(event>=0);
+      assert.equal(byMode[event].source,old?
+        (kind==='dodge'?'073 · steps/evade':'073 · GLB/strike01'):
+        (kind==='dodge'?'074 · vault + recovery':'074 · weight transfer + follow-through'));
       const exit=byMode[event+1];
       assert.equal(exit.action,next);
       assert(Math.abs(exit.at-start-duration)<=1/hz+.0002);

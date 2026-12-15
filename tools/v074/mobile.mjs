@@ -45,7 +45,11 @@ try {
    await tap('#back');await page.waitForFunction(()=>document.querySelector('#seek').value==='0');
    await tap('#play');
    await page.waitForFunction(()=>Number(document.querySelector('#seek').value)>5);
-   await tap('#play');await page.selectOption('#moment','3.2');
+   await tap('#play');
+   for(const [choice,mode] of [[5,'dodge'],[6,'idle'],[7,'strike'],[8,'run'],[9,'idle'],[7,'strike']]){
+     await page.selectOption('#moment',{index:choice});
+     await check(mode);
+   }
    await tap('#next');await check('strike');
    if(local&&key==='mobile')await page.screenshot({path:'docs/v074/touch.jpg',quality:91});
    assert.deepEqual(errors,[]);await page.close();console.log(key,'OK');

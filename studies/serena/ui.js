@@ -47,6 +47,12 @@ async function original(view,angle,zoom,canvas,w,h,pose){
 export function init(draw,canvas){
   resources();
   const params=new URLSearchParams(location.search);
+  // Input is evaluated at the beginning of a step. The two releases,
+  // however, are observed on the first sample at or beyond the end.
+  const jumpFrame=changes.map(([time],i)=>{
+    const f=time*sampleRate;
+    return i===0?0:i===6||i===8?Math.ceil(f-1e-6):Math.floor(f+1e-6)+1;
+  });
   let model='New',view=params.has('action')?'action':'face',angle=0,t=0,playing=false;
   let dirty=false,revision=0,waiting=false,lastKey='',previous;
   const size=node=>{
@@ -91,7 +97,7 @@ export function init(draw,canvas){
     $('play').textContent=playing?'Ⅱ 停止':t>=length?'▶ 最初から':'▶ 再生';
     $('seek').value=Math.round(t*sampleRate);
     $('clock').value=t.toFixed(2)+' s  /  '+Math.round(t*sampleRate)+' コマ';
-    $('moment').value=changes.filter(([s])=>s<=(t+.00001)).at(-1)[0];
+    $('moment').selectedIndex=jumpFrame.filter(f=>f<=Math.round(t*sampleRate)).length-1;
     $('label').textContent=(model==='New'?'新版 07.4':model+' 07.3')+'   '+$('quality').value;
     const frame=view==='face'&&!$('hair').checked?'base':view;
     const zoom=Number($('zoom').value),pose=$('pose').value;
@@ -139,7 +145,7 @@ export function init(draw,canvas){
   $('back').onclick=()=>scrub(t-1/sampleRate);
   $('next').onclick=()=>scrub(t+1/sampleRate);
   $('seek').oninput=()=>scrub(Number($('seek').value)/sampleRate);
-  $('moment').onchange=()=>scrub(Number($('moment').value));
+  $('moment').onchange=()=>scrub(jumpFrame[$('moment').selectedIndex]/sampleRate);
   for(const id of ['zoom','pair','spin','pose','hair','expression','quality','clay','follow','speed']){
     $(id).oninput=()=>{previous=undefined;update()};
   }
