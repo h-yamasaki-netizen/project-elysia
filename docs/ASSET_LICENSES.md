@@ -110,3 +110,10 @@
 [原画の用途と来歴](v080/ASSET_LICENSES.md) は初版を継承。提供された15枚を参照し、07・15の顔、03・11の髪と飾りに対応する曲線を本プロジェクト用に作成した。[SVG・JSON・Blender・GLB](../assets/characters/v080/svg/) のうち、配信用はGLBとブラウザで使用する曲線。原画07の表示ガイドと09由来の虹彩・頬は初版の変換結果を再利用した。ZIP、原画一式、編集用Blenderファイルは比較室の配信物に含めない。原画の権利は提供元の条件に従う。
 
 追加の制作ツールは [Inkscape](https://inkscape.org/)（GPL）と [svgelements 1.9.6](https://pypi.org/project/svgelements/1.9.6/)（MIT）。前者は編集と再保存、後者は輪郭曲線の解析に使い、いずれもブラウザには同梱しない。モデルの容量と識別値は [GLB](v080/svg/assets.json) と [Blender](v080/svg/blender.json) を参照。外部のモデル素材、生成サービス、公式プラグインのアセットは追加していない。
+
+## セレナ v0.8.1
+
+- [v0.8.0の素材記録](v080/ASSET_LICENSES.md) に従い、提供された正式設計資料15枚を本作の比較に使用。原画・ZIPの再配布や新デザインの生成は行わない。検証室の原画07の縮小表示、比較図、09由来の虹彩と頬は従来の制作目的の範囲で使用。
+- [新版](../assets/characters/v081/) は既存のセレナv0.7.1 Master、制作コード、SVGとJSONに基づく自作の追加形状・質感・制御データ。GLBのテクスチャ名、バイト、解像度、SHA-256は [Master](v081/Master.json) と [Game](v081/Game.json) に収録。Blenderファイルは [再読込記録](v081/blender.json) を参照。外部ゲームのキャラクター、テクスチャ、動画素材を使用していない。
+- 参考動画はユーザー添付の manaimovie-2132791365281120381-video-1280x720.mp4。工程の目視分析に使用。動画、音声、静止画はリポジトリ・配信・ZIPに含めない。
+- 造形・出力にBlender 4.3.2（GPL）、検査にKhronos glTF Validator（Apache-2.0）、PNG処理にpngjs（MIT）、軽量化にmeshoptimizer 1.1.1（MIT）を使用。検証室はThree.js（MIT）、同梱版fflate（MIT）を使用。FFmpegとlibx264は生成用ツールで、実行ファイルは配布物に含めない。ライブラリのライセンスによってセレナ原画に別途の利用権が付与されることはない。

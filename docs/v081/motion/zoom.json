@@ -1,0 +1,13 @@
+{
+  "codec_name": "h264",
+  "width": 756,
+  "height": 1260,
+  "avg_frame_rate": "24/1",
+  "duration": "6.000000",
+  "nb_read_frames": "144",
+  "side_data_list": [
+    {}
+  ],
+  "bytes": 6072015,
+  "sourceSHA256": "33a81937be349b3fba229c45b8c1a6b26ab92e26cfb025d53115f00ce2b3c7ee"
+}

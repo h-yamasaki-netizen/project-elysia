@@ -1,0 +1,188 @@
+{
+  "chromium": "156.0.8078.79",
+  "inspected": [
+    {
+      "href": "./review/front.jpg",
+      "dimensions": [
+        1608,
+        1965
+      ]
+    },
+    {
+      "href": "./review/revision.jpg",
+      "dimensions": [
+        1608,
+        2545
+      ]
+    },
+    {
+      "href": "./review/angles.jpg",
+      "dimensions": [
+        1608,
+        2180
+      ]
+    },
+    {
+      "href": "./review/views.jpg",
+      "dimensions": [
+        1608,
+        2810
+      ]
+    },
+    {
+      "href": "./review/camera.jpg",
+      "dimensions": [
+        1680,
+        1900
+      ]
+    },
+    {
+      "href": "./review/depth.jpg",
+      "dimensions": [
+        1608,
+        4740
+      ]
+    },
+    {
+      "href": "./review/crown.jpg",
+      "dimensions": [
+        1608,
+        1680
+      ]
+    },
+    {
+      "href": "./review/profile.jpg",
+      "dimensions": [
+        1608,
+        1552
+      ]
+    },
+    {
+      "href": "./review/back.jpg",
+      "dimensions": [
+        1608,
+        3590
+      ]
+    },
+    {
+      "href": "./review/body.jpg",
+      "dimensions": [
+        1608,
+        3090
+      ]
+    },
+    {
+      "href": "./review/light.jpg",
+      "dimensions": [
+        1608,
+        2000
+      ]
+    },
+    {
+      "href": "./review/expression.jpg",
+      "dimensions": [
+        1608,
+        2164
+      ]
+    },
+    {
+      "href": "./review/blink.jpg",
+      "dimensions": [
+        1608,
+        2808
+      ]
+    },
+    {
+      "href": "./review/overlay.jpg",
+      "dimensions": [
+        1608,
+        3220
+      ]
+    },
+    {
+      "href": "./review/base.jpg",
+      "dimensions": [
+        1608,
+        2588
+      ]
+    },
+    {
+      "href": "./review/mobile.jpg",
+      "dimensions": [
+        1608,
+        3768
+      ]
+    },
+    {
+      "href": "./review/phone.jpg",
+      "dimensions": [
+        1608,
+        2120
+      ]
+    },
+    {
+      "href": "./review/poses.jpg",
+      "dimensions": [
+        1608,
+        1060
+      ]
+    },
+    {
+      "href": "./review/layers.jpg",
+      "dimensions": [
+        1608,
+        2000
+      ]
+    },
+    {
+      "href": "./review/blender.jpg",
+      "dimensions": [
+        2540,
+        1570
+      ]
+    },
+    {
+      "href": "./review/turn.mp4",
+      "dimensions": [
+        960,
+        960
+      ]
+    },
+    {
+      "href": "./review/full.mp4",
+      "dimensions": [
+        756,
+        1260
+      ]
+    },
+    {
+      "href": "./review/profileTurn.mp4",
+      "dimensions": [
+        960,
+        960
+      ]
+    },
+    {
+      "href": "./review/look.mp4",
+      "dimensions": [
+        960,
+        960
+      ]
+    },
+    {
+      "href": "./review/idle.mp4",
+      "dimensions": [
+        756,
+        1260
+      ]
+    },
+    {
+      "href": "./review/zoom.mp4",
+      "dimensions": [
+        756,
+        1260
+      ]
+    }
+  ],
+  "errors": []
+}

@@ -1,0 +1,306 @@
+{
+  "chromium": "156.0.8078.79",
+  "screens": {
+    "portrait": {
+      "viewport": [
+        390,
+        844
+      ],
+      "page": [
+        390,
+        844
+      ],
+      "stage": [
+        368,
+        394
+      ],
+      "dpr": 2,
+      "clipped": []
+    },
+    "full": {
+      "viewport": [
+        390,
+        844
+      ],
+      "page": [
+        390,
+        844
+      ],
+      "stage": [
+        368,
+        394
+      ],
+      "dpr": 2,
+      "clipped": []
+    },
+    "folded": {
+      "viewport": [
+        390,
+        844
+      ],
+      "page": [
+        390,
+        844
+      ],
+      "stage": [
+        368,
+        554
+      ],
+      "dpr": 2,
+      "clipped": []
+    },
+    "overlay": {
+      "viewport": [
+        390,
+        844
+      ],
+      "page": [
+        390,
+        844
+      ],
+      "stage": [
+        368,
+        394
+      ],
+      "dpr": 2,
+      "clipped": []
+    },
+    "closed": {
+      "viewport": [
+        390,
+        844
+      ],
+      "page": [
+        390,
+        844
+      ],
+      "stage": [
+        368,
+        394
+      ],
+      "dpr": 2,
+      "clipped": []
+    },
+    "landscape": {
+      "viewport": [
+        844,
+        390
+      ],
+      "page": [
+        844,
+        390
+      ],
+      "stage": [
+        497,
+        281
+      ],
+      "dpr": 2,
+      "clipped": []
+    },
+    "desktop": {
+      "viewport": [
+        1380,
+        820
+      ],
+      "page": [
+        1380,
+        820
+      ],
+      "stage": [
+        848,
+        706
+      ],
+      "dpr": 1,
+      "clipped": []
+    }
+  },
+  "bounds": {
+    "pinch": {
+      "width": 736,
+      "height": 788,
+      "margins": [
+        240,
+        41,
+        240,
+        41
+      ],
+      "modelPixels": 103765
+    },
+    "pan": {
+      "width": 736,
+      "height": 788,
+      "margins": [
+        280,
+        69,
+        200,
+        13
+      ],
+      "modelPixels": 103787
+    },
+    "tpose": {
+      "width": 736,
+      "height": 788,
+      "margins": [
+        75,
+        41,
+        76,
+        41
+      ],
+      "modelPixels": 110212
+    },
+    "landscape": {
+      "width": 994,
+      "height": 562,
+      "margins": [
+        430,
+        29,
+        399,
+        29
+      ],
+      "modelPixels": 51330
+    }
+  },
+  "gestures": [
+    "pinch to full body",
+    "two-finger pan",
+    "pinch to face",
+    "double tap to reset",
+    "one-finger orbit"
+  ],
+  "layouts": [
+    {
+      "viewport": [
+        667,
+        375
+      ],
+      "page": [
+        667,
+        375
+      ],
+      "stage": [
+        377,
+        266
+      ],
+      "dpr": 2,
+      "clipped": []
+    },
+    {
+      "viewport": [
+        568,
+        320
+      ],
+      "page": [
+        568,
+        320
+      ],
+      "stage": [
+        278,
+        211
+      ],
+      "dpr": 2,
+      "clipped": []
+    },
+    {
+      "viewport": [
+        320,
+        568
+      ],
+      "page": [
+        320,
+        568
+      ],
+      "stage": [
+        298,
+        206
+      ],
+      "dpr": 2,
+      "clipped": []
+    },
+    {
+      "viewport": [
+        390,
+        640
+      ],
+      "page": [
+        390,
+        640
+      ],
+      "stage": [
+        368,
+        277
+      ],
+      "dpr": 2,
+      "clipped": []
+    },
+    {
+      "viewport": [
+        1024,
+        768
+      ],
+      "page": [
+        1024,
+        768
+      ],
+      "stage": [
+        587,
+        662
+      ],
+      "dpr": 2,
+      "clipped": []
+    },
+    {
+      "viewport": [
+        1150,
+        650
+      ],
+      "page": [
+        1150,
+        650
+      ],
+      "stage": [
+        702,
+        554
+      ],
+      "dpr": 2,
+      "clipped": []
+    },
+    {
+      "viewport": [
+        740,
+        620
+      ],
+      "page": [
+        740,
+        620
+      ],
+      "stage": [
+        432,
+        511
+      ],
+      "dpr": 2,
+      "clipped": []
+    },
+    {
+      "viewport": [
+        860,
+        520
+      ],
+      "page": [
+        860,
+        520
+      ],
+      "stage": [
+        507,
+        411
+      ],
+      "dpr": 2,
+      "clipped": []
+    }
+  ],
+  "models": [
+    "Serena081-Game-ConbhqR2.glb.gz",
+    "Serena080-SVG-DXUHEcA3.glb.gz",
+    "Serena081-Master-lK_-q62G.glb.gz"
+  ],
+  "errors": []
+}

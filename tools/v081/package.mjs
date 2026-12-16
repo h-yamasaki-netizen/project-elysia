@@ -54,6 +54,11 @@ for (const f of fs
   fs.unlinkSync(path); // uncompressed build copy only
 }
 assert.equal(models.size, 0);
+const notices = ["three", "fflate"].map(
+  (name) =>
+    name + "\n" + fs.readFileSync("node_modules/" + name + "/LICENSE", "utf8"),
+);
+fs.writeFileSync(dist + "/THIRD_PARTY.txt", notices.join("\n\n"));
 const manifest = {};
 for (const f of fs.readdirSync(dist, { recursive: true }).sort()) {
   const file = dist + "/" + f;

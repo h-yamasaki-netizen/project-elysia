@@ -1,0 +1,161 @@
+{
+  "bytes": 88244269,
+  "files": {
+    "THIRD_PARTY.txt": {
+      "sha256": "6d35d7461f9e6ecd12fee8a19c89da9f9c8aee4420cfdf7906e5e4ed608b96b8",
+      "bytes": 2165
+    },
+    "assets/Serena080-SVG-DXUHEcA3.glb.gz": {
+      "sha256": "db739659e8e7fb2e8dd792c40860f3ae815eb4f4d2398442c066823bb804a901",
+      "bytes": 10597915
+    },
+    "assets/Serena081-Game-ConbhqR2.glb.gz": {
+      "sha256": "807ce7ff66a8154d415614cada69e20f9b5606f1db1f85ccfd68f75ca5277c7b",
+      "bytes": 8266256
+    },
+    "assets/Serena081-Master-lK_-q62G.glb.gz": {
+      "sha256": "b91dc11584d17d467f75941fb6722f72ad7eb002e348eefb92c7f267dbfed74e",
+      "bytes": 11050737
+    },
+    "assets/blush-CpXrJVR8.png": {
+      "sha256": "060a4c6850df68955199be3d1cc1c65b79c1e8530b392d9b3d6c7dd502f0cec0",
+      "bytes": 5895
+    },
+    "assets/fflate.module-DVTTPdyi.js": {
+      "sha256": "730e95ab6ef49ca666ad54995b4fcd8fa1837de833de7ee7f545a41422193a8f",
+      "bytes": 4020
+    },
+    "assets/guide-Cwo1Kt6v.webp": {
+      "sha256": "429a42da485a51fd4fb07a084800abbf837d6b1d15eb33b68b40f04bff6ce7f3",
+      "bytes": 194606
+    },
+    "assets/index-DRQVyfVt.css": {
+      "sha256": "76bd49447a42891ec9fdcc03162100dd12419521a85d509805f81d7199e7be7f",
+      "bytes": 12816
+    },
+    "assets/index-DUrCK6R-.js": {
+      "sha256": "eb8726bd789bbad4f15a6d69c3eeb2d9465c16e143393159da346a09275312e4",
+      "bytes": 2705
+    },
+    "assets/lagoon-DikwHsEi.png": {
+      "sha256": "591c8f47a11815bb0f86ccbcc3c1871ea4ea1d9a79a582859dde6bdfcf4006e1",
+      "bytes": 75417
+    },
+    "assets/main-5u9qDCLj.js": {
+      "sha256": "c5ed9130a82a4f8b6e1793b9d7103802e41ce9d5bbb8d1c543fd2cd804f520eb",
+      "bytes": 729320
+    },
+    "assets/ui-SJ-8dLN6.js": {
+      "sha256": "bbe367925df89ab2fdcd4a251dabffeada9727dd026adf255db7639a88501d1d",
+      "bytes": 11394
+    },
+    "index.html": {
+      "sha256": "2db5ef68032db7d41a88ee27d81cecce95c7704b8d48e69ae3c57bf7958c4302",
+      "bytes": 14015
+    },
+    "review/angles.jpg": {
+      "sha256": "7ee9111737db98e508cd7d9aab95f8e88b5914b1db06fa84a553407e496ce09f",
+      "bytes": 960766
+    },
+    "review/back.jpg": {
+      "sha256": "8c8030de0d5479996c0e0a0eb714fce974383334ec3eff2711cd5f8cf27381cf",
+      "bytes": 1354225
+    },
+    "review/base.jpg": {
+      "sha256": "9425a805b16de266947bbd9d8a180a9df1f9f4aaa1907b825f0d0dd711997e95",
+      "bytes": 666203
+    },
+    "review/blender.jpg": {
+      "sha256": "0d497caa4e53a98511849e976d9d29d192a86d2329b04bd0e93e2c7f07eeb2a2",
+      "bytes": 1567042
+    },
+    "review/blink.jpg": {
+      "sha256": "338b22aa5eb632a638b22f6995b7297db6552e5447fd365fab128ed8f7998bdb",
+      "bytes": 1185539
+    },
+    "review/body.jpg": {
+      "sha256": "d9a5e72a420d7df3b3300f08c1eee8b4cc33c72c3169b9ad2875b5d789ec1704",
+      "bytes": 883418
+    },
+    "review/camera.jpg": {
+      "sha256": "261d748f43ac92e331ba6e7dfa97a5b54090ad60a654b3ae78aee468d12db750",
+      "bytes": 406974
+    },
+    "review/crown.jpg": {
+      "sha256": "f8c60de1bd1fda01074d0f157c53dec418dca6f30e8786e5fe83c8c7928dc3da",
+      "bytes": 358689
+    },
+    "review/depth.jpg": {
+      "sha256": "ee27f12d07cc3533c1d93ea66f745b87f9fae7352b3204d7d770e3bc70465ecc",
+      "bytes": 1888615
+    },
+    "review/expression.jpg": {
+      "sha256": "1b51fe773ff5ef09377a28be3a1f481042abb3234c637bf800e6531d14581710",
+      "bytes": 1020545
+    },
+    "review/front.jpg": {
+      "sha256": "ea4d4a114a1253a4c7a548f6f01c2b3a1df976fed7e9e0d62b5e10185250faf6",
+      "bytes": 664037
+    },
+    "review/full.mp4": {
+      "sha256": "abd536b1c36dce767a449bd6fd75dcf692dcdc324b97ff7423139fc9bbf38e50",
+      "bytes": 6444917
+    },
+    "review/idle.mp4": {
+      "sha256": "fb80706c70c82b313d170ee9dae0b43ddb35f352f41e24bac0368f1fcdc2287d",
+      "bytes": 2995350
+    },
+    "review/layers.jpg": {
+      "sha256": "b5a09014bbc13f4b3a34d9829b474d06a9d1b7f172f25512096e465bdc5b90d6",
+      "bytes": 783768
+    },
+    "review/light.jpg": {
+      "sha256": "c589874945eafd36abfb48c3c8e8c529ac1bb2ddf838c0e9e1adedfc861e64c6",
+      "bytes": 830506
+    },
+    "review/look.mp4": {
+      "sha256": "e264372d6d434ea36392ea807ea5880a0cdace179f2fa148adbc8a5af3487dcb",
+      "bytes": 7295936
+    },
+    "review/mobile.jpg": {
+      "sha256": "faab477112ae59fa6a29aade51831e886da7b7dee0e5957a0819566365a52d8d",
+      "bytes": 1408130
+    },
+    "review/overlay.jpg": {
+      "sha256": "3f647ea9d634b5a72ae5bf87e7442b6fd02a2d0ca0a63fa49f6b1b304e31b12e",
+      "bytes": 1441581
+    },
+    "review/phone.jpg": {
+      "sha256": "f7f081b824c5ba4df61105039b9907feb9a0657b6093815080a89a036ec099da",
+      "bytes": 662704
+    },
+    "review/poses.jpg": {
+      "sha256": "8141b85b606a89fc52f09765c24b457acabcc96007d45f0b2c2111a467b1f60d",
+      "bytes": 292596
+    },
+    "review/profile.jpg": {
+      "sha256": "3ba18292bcc8fa1868f24d666626cb527134c95090da241f3a964cd16c1be5c8",
+      "bytes": 558325
+    },
+    "review/profileTurn.mp4": {
+      "sha256": "b2a297e483f9c6bc6da27bb68d192a7052da8075365e74424ec7f8824f0fea4e",
+      "bytes": 5223258
+    },
+    "review/revision.jpg": {
+      "sha256": "2bbd906f4c1de4d73200391c2eae223cbe996163025d84c2b36f8aae63e660e4",
+      "bytes": 1059542
+    },
+    "review/turn.mp4": {
+      "sha256": "cc7a006d6ae9fceb6c0152ac5abcd5688a0001861af0e263906f3155de820d50",
+      "bytes": 9830679
+    },
+    "review/views.jpg": {
+      "sha256": "b5daf623508114ffda0967fb9f08b40dd003d29ac2b64b58d6302279dba0e3ad",
+      "bytes": 1421648
+    },
+    "review/zoom.mp4": {
+      "sha256": "fd8f4966c2567b2cdc795b8d2f805ebf8d76fb06f5340f5fbc424da9a0b23a83",
+      "bytes": 6072015
+    }
+  }
+}
