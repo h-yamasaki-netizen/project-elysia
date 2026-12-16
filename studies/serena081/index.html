@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#faf9fc">
+  <title>セレナの3D比較室 ｜ PROJECT ELYSIA v0.8.1</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <svg width="0" height="0" aria-hidden="true" class="symbols">
+    <defs>
+      <path id="spark" d="M0-22Q2-2 14 0Q2 2 0 22Q-2 2-14 0Q-2-2 0-22"/>
+      <symbol id="movie" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m10 9 5 3-5 3z"/></symbol>
+      <symbol id="still" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="m3 17 5-5 4 4 3-3 6 6"/><circle cx="15.5" cy="8.5" r="1.5"/></symbol>
+      <symbol id="moon" viewBox="0 0 24 24"><path d="M10 3a9.3 9.3 0 1 0 11 11A8.4 8.4 0 0 1 10 3Z"/></symbol>
+      <symbol id="home" viewBox="0 0 24 24"><path d="M3 9a9 9 0 1 1 1 8M3 4v5h5"/></symbol>
+      <symbol id="playmark" viewBox="0 0 24 24"><path d="M7 4 20 12 7 20Z" fill="currentColor"/></symbol>
+      <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="4"/></symbol>
+      <symbol id="nextmark" viewBox="0 0 24 24"><path d="M18 5v14M6 5l9 7-9 7Z"/></symbol>
+      <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
+      <symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V4h5m8 0h5v5m0 6v5h-5m-8 0H3v-5"/></symbol>
+      <symbol id="orbit" viewBox="0 0 24 24"><path d="M10 17C5 17 2 15 2 12c0-2 2-3 4-4m12 0c2 1 4 2 4 4 0 3-3 4-7 5l2-3m-2 3 3 2"/><circle cx="12" cy="9.5" r="3.5"/></symbol>
+
+      <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+      <symbol id="portrait" viewBox="0 0 24 24"><path d="M3 8V3h5m8 0h5v5M3 16v5h5m8 0h5v-5"/><path d="M7.5 10.8c0-6.8 9-6.8 9 0 0 3-2 6.6-4.5 6.6s-4.5-3.6-4.5-6.6ZM8 11q3-1 4-3 1 2 4 3"/></symbol>
+      <symbol id="bust" viewBox="0 0 24 24"><path d="M8 8c0-6.4 8-6.4 8 0 0 2.5-2 5.1-4 5.1S8 10.5 8 8ZM3 21c0-2 0-4.2 3-5.3l2-.7 4 3 4-3 2 .7c3 1.1 3 3.3 3 5.3Z"/></symbol>
+      <symbol id="figure" viewBox="0 0 24 24"><circle cx="12" cy="4.5" r="2.4"/><path d="M5 15l2.9-5.1Q8.5 9 10 9h4q1.5 0 2.1.9L19 15M9.5 12.5 9 22m5.5-9.5L15 22"/></symbol>
+      <symbol id="move" viewBox="0 0 24 24"><path d="M12 2v20M2 12h20M9 5l3-3 3 3M5 9l-3 3 3 3M19 9l3 3-3 3M9 19l3 3 3-3"/></symbol>
+      <symbol id="hide-ui" viewBox="0 0 24 24"><path d="M2 3l20 18M8 6c6.7-2.2 11.8 2.3 14 6-1 1.4-2.3 2.9-4.1 4M14 18C8.1 18.6 4.4 15.5 2 12c.8-1.5 1.8-2.7 3-3.7M9.1 10c-2.2 3 1.3 6.5 4 4.8"/></symbol>
+      <symbol id="show-ui" viewBox="0 0 24 24"><path d="M2 12c5.5-8.9 14.5-8.9 20 0-5.5 8.9-14.5 8.9-20 0Z"/><circle cx="12" cy="12" r="3.5"/></symbol>
+      <symbol id="foldmark" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+      <symbol id="stand" viewBox="0 0 24 32"><circle cx="12" cy="5" r="3"/><path d="m5 19 2-8h9l3 8m-9-4 1 4-1 11m4-15 1 4 3 11m-7-11h4"/></symbol>
+      <symbol id="idle" viewBox="0 0 24 32"><circle cx="11" cy="5" r="3"/><path d="m5 19 2-8h8l4 5-4 3m-5-4 1 4-4 11m7-15 1 4v11m-4-11h4M18 4q1 .5 1 2M20 1q2 1 2 4"/></symbol>
+      <symbol id="apose" viewBox="0 0 24 32"><circle cx="12" cy="5" r="3"/><path d="m2 18 6-7h8l6 7m-12-3v4L7 30m7-15v4l3 11m-7-11h4"/></symbol>
+      <symbol id="tpose" viewBox="0 0 24 32"><circle cx="12" cy="5" r="3"/><path d="M1 11h22m-13 4v4L7 30m7-15v4l3 11m-7-11h4"/></symbol>
+    </defs>
+  </svg>
+  <header>
+    <div class="brand">
+      <svg viewBox="0 0 48 52" aria-hidden="true">
+        <circle cx="24" cy="26" r="16" fill="none" stroke="#bf9964"/>
+        <path d="M24 0Q29 22 47 26Q29 30 24 52Q19 30 1 26Q19 22 24 0" fill="#bc925b"/>
+        <path d="M24 6V26H6Q20 22 24 6M24 46V26H42Q28 30 24 46" fill="#ffe19d"/>
+        <path d="M24 10Q27 24 39 26Q27 28 24 42Q21 28 9 26Q21 24 24 10" fill="#4b4275"/>
+        <path d="m24 15 5 11-5 11-5-11Z" fill="#62c9da"/>
+        <path d="m24 15 5 11h-5v11l-5-11h5Z" fill="#f8feff"/>
+      </svg>
+      PROJECT ELYSIA
+    </div>
+
+    <span class="study">3D比較室</span>
+    <nav aria-label="収録資料">
+      <button id="stills"><svg><use href="#still"/></svg>比較画像</button>
+      <button id="movies"><svg><use href="#movie"/></svg>動画</button>
+    </nav>
+  </header>
+  <main>
+    <div class="intro">
+      <span>セレナ</span><h1>Serena</h1>
+      <svg viewBox="0 0 84 72" aria-hidden="true">
+        <g fill="none" stroke="currentColor" stroke-width=".75"><circle cx="42" cy="36" r="22"/>
+          <path d="M3 45 24 34l8-20 13 17 17-5 17-17M5 58l27-7 13-20 9 24 14 10"/>
+        </g>
+        <g fill="currentColor">
+          <use href="#spark" x="45" y="31" transform="translate(18 12.4) scale(.6)"/>
+          <circle cx="3" cy="45" r="2"/><circle cx="24" cy="34" r="2"/><circle cx="32" cy="14" r="2"/>
+          <circle cx="62" cy="26" r="2.7"/><circle cx="79" cy="9" r="1.7"/><circle cx="54" cy="55" r="2"/>
+          <circle cx="32" cy="51" r="1.9"/><circle cx="68" cy="65" r="1.3"/>
+        </g>
+      </svg>
+    </div>
+    <div class="segmented" id="variants" role="group" aria-label="比較対象">
+      <button data-model="Ref">原画 07</button><button data-model="old">旧版 0.8.0</button><button data-model="new" aria-pressed="true">新版 0.8.1</button>
+    </div>
+    <section class="stage" aria-label="正面原画と3Dモデル">
+      <div class="viewport" id="viewport">
+        <svg aria-hidden="true" class="halo" viewBox="-300 -300 600 600">
+          <g fill="none" stroke="currentColor" stroke-width=".65">
+            <circle r="260"/><circle r="269" stroke-dasharray=".82 6.22" stroke-width="4"/>
+            <circle r="232" stroke-dasharray="168 14"/>
+            <path d="M-250-170Q-300 0-250 170M250-170Q300 0 250 170"/>
+          </g>
+          <g fill="currentColor">
+            <use href="#spark" x="-260"/><use href="#spark" x="260"/>
+            <use href="#spark" x="-412" y="210" transform="scale(.65)"/>
+            <use href="#spark" x="458" y="-272" transform="scale(.5)"/>
+          </g>
+        </svg>
+        <div id="surface" tabindex="0" aria-label="ドラッグまたは矢印キーで向きを変え、ピンチで拡大縮小、2本指で移動">
+          <canvas id="model" aria-label="3Dモデルの実描画"></canvas>
+          <img id="art" alt="原画07の縮小表示" draggable="false" hidden>
+        </div>
+        <div class="readout"><span id="source"></span><span id="degrees"></span></div>
+
+        <button id="dark" aria-label="暗い背景" title="背景の明暗を切り替え"><svg><use href="#moon"/></svg></button>
+        <button id="restore" title="UIを表示" aria-label="UIを表示" hidden><svg><use href="#show-ui"/></svg></button>
+        <div class="magnify">
+          <button aria-label="拡大" id="plus">＋</button>
+          <button aria-label="ズームをリセット" id="zoom">1.0×</button>
+          <button aria-label="縮小" id="minus">−</button>
+        </div>
+        <div id="wait" role="status">モデルを読み込み中…</div>
+      </div>
+    </section>
+    <div class="cameras" role="group" aria-label="カメラ">
+      <button data-camera="face"><svg><use href="#portrait"/></svg>顔</button>
+      <button data-camera="bust"><svg><use href="#bust"/></svg>上半身</button>
+      <button data-camera="full"><svg><use href="#figure"/></svg>全身</button>
+      <button data-camera="free" title="ドラッグで上下左右に移動"><svg><use href="#move"/></svg>自由カメラ</button>
+      <button id="reset"><svg><use href="#home"/></svg>リセット</button>
+      <button id="focus"><svg><use href="#hide-ui"/></svg>UI非表示</button>
+    </div>
+    <div id="angles" role="group" aria-label="固定アングル">
+      <button data-angle="-90">−90°</button><button data-angle="-45">−45°</button>
+      <button data-angle="0">正面</button><button data-angle="45">45°</button>
+      <button data-angle="90">90°</button><button data-angle="180">背面</button>
+      <select id="preset" aria-label="その他の角度">
+        <option value="" disabled selected>ほか</option>
+        <option value="-135">−135°</option><option value="-70">−70°</option><option value="-60">−60°</option><option value="-30">−30°</option>
+        <option value="30">30°</option><option value="60">60°</option><option value="70">70°</option><option value="135">135°</option>
+        <option value="up">上から15°</option><option value="down">下から15°</option><option value="top">上面</option>
+      </select>
+    </div>
+    <div id="controls">
+      <div class="tabs" role="group" aria-label="操作パネル">
+        <button data-pane="pose">ポーズ</button><button data-pane="face">表情</button>
+        <button data-pane="compare">比較</button><button data-pane="tuning">表示</button>
+        <button data-pane="motion">再生</button>
+        <button id="fold" aria-expanded="true" aria-controls="options" aria-label="パネルを閉じる"><svg><use href="#foldmark"/></svg></button>
+      </div>
+      <div id="options">
+        <section class="pane" id="pose" aria-label="ポーズ">
+          <div id="poses" class="grid">
+            <button data-pose="stand"><svg><use href="#stand"/></svg>自然立ち</button>
+            <button data-pose="idle"><svg><use href="#idle"/></svg>待機</button>
+            <button data-pose="A"><svg><use href="#apose"/></svg>Aポーズ</button>
+            <button data-pose="T"><svg><use href="#tpose"/></svg>Tポーズ</button>
+          </div>
+        </section>
+        <section class="pane" id="face" aria-label="表情" hidden>
+          <div class="grid" id="expressions">
+            <button data-exp="0">通常</button><button data-exp="1">微笑</button><button data-exp="2">笑顔</button>
+            <button data-exp="3">閉眼</button><button data-exp="4">真剣</button><button data-exp="5">怒り</button>
+            <button data-exp="6">驚き</button><button data-exp="7">悲しみ</button><button data-exp="8">苦痛</button>
+          </div>
+        </section>
+        <section class="pane" id="compare" aria-label="原画と奥行きの比較" hidden>
+          <div class="field">
+            <label for="depth">後ろ髪の厚み</label>
+            <select id="depth"><option value="0">A　基準</option><option value="0.1">B　−10％</option><option value="0.2" selected>C　−20％</option></select>
+          </div>
+          <div class="field">
+            <label for="amount">輪郭補正</label><input type="range" id="amount" min="0" max="100" value="100"><output for="amount" id="strength"></output>
+          </div>
+          <div class="field">
+            <label><input type="checkbox" id="overlay">原画を重ねる</label>
+            <input hidden type="range" aria-label="原画の不透明度" min="0" max="100" id="opacity" value="40">
+            <output for="opacity" hidden id="alpha"></output>
+          </div>
+        </section>
+        <section class="pane" id="tuning" aria-label="表示設定" hidden>
+          <div id="display">
+            <label><input type="checkbox" checked id="hair">髪</label>
+            <label><input type="checkbox" checked id="ornaments">髪飾り</label>
+            <label><input type="checkbox" id="clay">無彩色</label>
+            <label><input type="checkbox" checked id="shade">陰影</label>
+            <label><input type="checkbox" checked id="outline">輪郭線</label>
+            <label><input type="checkbox" id="night">暗背景</label>
+          </div>
+          <div class="field">
+            <label for="light">光</label>
+            <select id="light"><option value="front">正面光</option><option value="diagonal" selected>斜め光</option><option value="side">横光</option><option value="back">逆光</option></select>
+            <label for="quality">画質</label>
+            <select id="quality"><option value="high">高品質</option><option value="mobile">スマホ</option></select>
+          </div>
+        </section>
+        <section class="pane" id="motion" aria-label="再生" hidden>
+          <div class="playback">
+            <select id="loop" aria-label="動作の選択">
+              <option value="turn">自動回転</option>
+              <option value="look">振り向き・表情</option><option value="arc">左右往復・表情</option>
+            </select>
+            <div class="shuttle">
+              <button id="back" aria-label="前のコマ"><svg><use href="#nextmark"/></svg></button>
+              <button id="play" aria-label="再生"><svg><use href="#playmark"/></svg></button>
+              <button id="next" aria-label="次のコマ"><svg><use href="#nextmark"/></svg></button>
+            </div>
+            <input type="range" id="seek" min="0" value="0" step="1" aria-label="コマ番号">
+            <output id="counter" for="seek"></output>
+          </div>
+        </section>
+      </div>
+    </div>
+    <p class="tip"><svg><use href="#orbit"/></svg><span id="hint">ドラッグで回転・ピンチで拡大</span></p>
+  </main>
+  <dialog id="gallery" aria-labelledby="media-title">
+    <div class="modal-head">
+      <h2 id="media-title"></h2>
+      <button id="dismiss" aria-label="閉じる"><svg><use href="#close"/></svg></button>
+    </div>
+    <div id="links"></div>
+    <p id="media-error" role="status" hidden>読み込めませんでした。別のタブで開くか、再度お試しください。</p>
+    <video id="video" muted loop controls playsinline preload="none" hidden></video>
+    <img id="plate" alt="" hidden>
+    <p class="modal-foot"><a id="open-media" rel="noopener" target="_blank">別のタブで開く ↗</a></p>
+  </dialog>
+  <script type="module">
+    import("./main.js").catch(error => {
+      if (new URLSearchParams(location.search).has("capture")) throw error;
+      // The artwork and recorded comparisons remain available without WebGL.
+      console.error(error);
+      import("./ui.js").then(({init})=>init(null,document.querySelector("#model")));
+    });
+  </script>
+</body>
+</html>

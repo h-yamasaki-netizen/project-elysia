@@ -1,0 +1,183 @@
+{
+  "vertices": {
+    "Master": 88859,
+    "Game": 29451
+  },
+  "guides": 139,
+  "locks": 131,
+  "partIds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13
+  ],
+  "lod": {
+    "0": {
+      "iouPercent": 99.66,
+      "unmatchedSamples2x": 4450,
+      "over6px": 0,
+      "p95UnmatchedPx": 1.12,
+      "p99UnmatchedPx": 1.58
+    },
+    "30": {
+      "iouPercent": 99.58,
+      "unmatchedSamples2x": 5440,
+      "over6px": 0,
+      "p95UnmatchedPx": 1.41,
+      "p99UnmatchedPx": 2.83
+    },
+    "45": {
+      "iouPercent": 99.46,
+      "unmatchedSamples2x": 6672,
+      "over6px": 0,
+      "p95UnmatchedPx": 1.5,
+      "p99UnmatchedPx": 2.69
+    },
+    "70": {
+      "iouPercent": 98.77,
+      "unmatchedSamples2x": 12742,
+      "over6px": 0,
+      "p95UnmatchedPx": 1.5,
+      "p99UnmatchedPx": 2.5
+    },
+    "90": {
+      "iouPercent": 98.99,
+      "unmatchedSamples2x": 8965,
+      "over6px": 0,
+      "p95UnmatchedPx": 1.8,
+      "p99UnmatchedPx": 2.69
+    },
+    "135": {
+      "iouPercent": 99.39,
+      "unmatchedSamples2x": 7277,
+      "over6px": 0,
+      "p95UnmatchedPx": 1.5,
+      "p99UnmatchedPx": 2.83
+    },
+    "180": {
+      "iouPercent": 99.66,
+      "unmatchedSamples2x": 4450,
+      "over6px": 0,
+      "p95UnmatchedPx": 1.12,
+      "p99UnmatchedPx": 1.58
+    },
+    "-30": {
+      "iouPercent": 99.57,
+      "unmatchedSamples2x": 5499,
+      "over6px": 0,
+      "p95UnmatchedPx": 1.8,
+      "p99UnmatchedPx": 3.2
+    },
+    "-45": {
+      "iouPercent": 99.39,
+      "unmatchedSamples2x": 7277,
+      "over6px": 0,
+      "p95UnmatchedPx": 1.5,
+      "p99UnmatchedPx": 2.83
+    },
+    "-70": {
+      "iouPercent": 98.81,
+      "unmatchedSamples2x": 12131,
+      "over6px": 0,
+      "p95UnmatchedPx": 1.58,
+      "p99UnmatchedPx": 2.24
+    },
+    "-90": {
+      "iouPercent": 98.99,
+      "unmatchedSamples2x": 8975,
+      "over6px": 0,
+      "p95UnmatchedPx": 1.8,
+      "p99UnmatchedPx": 2.69
+    },
+    "-135": {
+      "iouPercent": 99.46,
+      "unmatchedSamples2x": 6674,
+      "over6px": 0,
+      "p95UnmatchedPx": 1.5,
+      "p99UnmatchedPx": 2.69
+    },
+    "top": {
+      "iouPercent": 99.4,
+      "unmatchedSamples2x": 7565,
+      "over6px": 0,
+      "p95UnmatchedPx": 1.41,
+      "p99UnmatchedPx": 3.54
+    }
+  },
+  "crown": {
+    "from": 245,
+    "to": 525,
+    "step": 10,
+    "master": [
+      138.93,
+      125.57,
+      115.39,
+      105.76,
+      96.99,
+      89.51,
+      83.2,
+      77.94,
+      73.85,
+      71.26,
+      70.74,
+      73.04,
+      73.98,
+      65.56,
+      62.93,
+      63.68,
+      66.41,
+      70.5,
+      73.22,
+      75.57,
+      79.09,
+      83.3,
+      87.52,
+      92.54,
+      98.32,
+      105.36,
+      114.07,
+      124.39,
+      138.48
+    ],
+    "game": [
+      139.9,
+      126.02,
+      115.78,
+      107.12,
+      98.11,
+      90.87,
+      84.27,
+      79.05,
+      75.14,
+      72.19,
+      72.92,
+      73.53,
+      74.2,
+      66.05,
+      63.12,
+      63.83,
+      66.58,
+      70.62,
+      73.9,
+      76.11,
+      79.87,
+      83.53,
+      87.68,
+      92.63,
+      98.29,
+      105.95,
+      114.78,
+      125.09,
+      140.55
+    ]
+  }
+}

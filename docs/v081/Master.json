@@ -1,0 +1,105 @@
+{
+  "file": "assets/characters/v081/Serena081-Master.glb",
+  "reduction": {},
+  "vertices": 219494,
+  "sha256": "fa80298ac7857d2bc3525750a3fcf13e5d049cf6b8833cc9df370098a3606ab6",
+  "bytes": 19229016,
+  "triangles": 385816,
+  "joints": 71,
+  "errors": 0,
+  "warnings": 12,
+  "parts": {
+    "Anatomy": 32796,
+    "Brows.L": 792,
+    "Brows.R": 792,
+    "Iris.L": 2376,
+    "Iris.R": 2376,
+    "Lashes.L": 720,
+    "Lashes.R": 720,
+    "Lip edges": 464,
+    "Lower lid.L": 310,
+    "Lower lid.R": 310,
+    "Ocular.L": 2520,
+    "Ocular.R": 2520,
+    "Oral lining": 2704,
+    "Pinna.L": 4796,
+    "Pinna.R": 4796,
+    "Reflections.L": 540,
+    "Reflections.R": 540,
+    "Serena • Head": 43716,
+    "Silks.L": 810,
+    "Silks.R": 810,
+    "Upper lid.L": 704,
+    "Upper lid.R": 704,
+    "Aster_Wings": 20432,
+    "Capelet": 12384,
+    "Corset": 3152,
+    "Filigree": 44624,
+    "Hair_Crown": 34656,
+    "Hair_Fringe": 38776,
+    "Hair_Mantle": 71536,
+    "Hair_Temples": 10800,
+    "Hair_Wisps": 18368,
+    "Taffeta": 13840,
+    "Twin_Stars": 10432
+  },
+  "expressions": [
+    "Smile",
+    "Resolve",
+    "GazeLeft",
+    "GazeRight",
+    "Blink.L",
+    "Upper.L",
+    "Blink.R",
+    "Upper.R",
+    "Open",
+    "Lower.L",
+    "Lower.R"
+  ],
+  "images": [
+    [
+      "Serena • Woven Light",
+      "5227b061b02e0ca9631a794144f71dfe20f023c419adf726f2a0241e143e4eca",
+      1338986,
+      2048,
+      2048
+    ],
+    [
+      "B • Star lagoon",
+      "e4d08f04d91dba8e6067300b686bfeeaa0baa3648bd71461cc5dd952eee1d44b",
+      196829,
+      512,
+      512
+    ],
+    [
+      "B • Sclera",
+      "3dc66b2dd769e1c71526122e26b2fed638db578564bc02249a354d07f6a48823",
+      3648,
+      256,
+      256
+    ],
+    [
+      "Anthelix • baked",
+      "15dee5f4d9f7de4ba8a9c525bba3646bd796fc5adbc103adb4c7228d963c43c2",
+      32877,
+      256,
+      256
+    ],
+    [
+      "B • Apricot",
+      "c7ea48a271a73df6a37dfc3f939664d4ae770662d679f71748f8adfb8edeb823",
+      149028,
+      1024,
+      1024
+    ]
+  ],
+  "actions": [
+    "Grip",
+    "Relax",
+    "run",
+    "strike01"
+  ],
+  "warningCodes": [
+    "NODE_SKINNED_MESH_NON_ROOT"
+  ]
+}

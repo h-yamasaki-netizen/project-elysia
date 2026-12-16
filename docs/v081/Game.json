@@ -1,0 +1,141 @@
+{
+  "file": "assets/characters/v081/Serena081-Game.glb",
+  "reduction": {
+    "Anatomy": {
+      "source": 32796,
+      "triangles": 13774,
+      "error": 0.0004044965608045459
+    },
+    "Aster_Wings": {
+      "source": 20432,
+      "triangles": 14302,
+      "error": 0.00016693932411726564
+    },
+    "Capelet": {
+      "source": 12384,
+      "triangles": 6810,
+      "error": 0.00036572973476722836
+    },
+    "Corset": {
+      "source": 3152,
+      "triangles": 2268,
+      "error": 0.00032259704312309623
+    },
+    "Filigree": {
+      "source": 44624,
+      "triangles": 24984,
+      "error": 0.00023996754316613078
+    },
+    "Taffeta": {
+      "source": 13840,
+      "triangles": 8304,
+      "error": 0.00028131683939136565
+    },
+    "Twin_Stars": {
+      "source": 10432,
+      "triangles": 6780,
+      "error": 0.000192171341041103
+    }
+  },
+  "vertices": 127421,
+  "sha256": "91381ba546160ae19e41c54973d4727342ae0ab56f5e960bcac9d89a5b560d6c",
+  "bytes": 12885484,
+  "triangles": 207910,
+  "joints": 71,
+  "errors": 0,
+  "warnings": 12,
+  "parts": {
+    "Anatomy": 13774,
+    "Brows.L": 792,
+    "Brows.R": 792,
+    "Iris.L": 2376,
+    "Iris.R": 2376,
+    "Lashes.L": 720,
+    "Lashes.R": 720,
+    "Lip edges": 464,
+    "Lower lid.L": 310,
+    "Lower lid.R": 310,
+    "Ocular.L": 2520,
+    "Ocular.R": 2520,
+    "Oral lining": 2704,
+    "Pinna.L": 4796,
+    "Pinna.R": 4796,
+    "Reflections.L": 540,
+    "Reflections.R": 540,
+    "Serena • Head": 43716,
+    "Silks.L": 810,
+    "Silks.R": 810,
+    "Upper lid.L": 704,
+    "Upper lid.R": 704,
+    "Aster_Wings": 14302,
+    "Capelet": 6810,
+    "Corset": 2268,
+    "Filigree": 24984,
+    "Hair_Crown": 11712,
+    "Hair_Fringe": 15084,
+    "Hair_Mantle": 20584,
+    "Hair_Temples": 3304,
+    "Hair_Wisps": 5984,
+    "Taffeta": 8304,
+    "Twin_Stars": 6780
+  },
+  "expressions": [
+    "Smile",
+    "Resolve",
+    "GazeLeft",
+    "GazeRight",
+    "Blink.L",
+    "Upper.L",
+    "Blink.R",
+    "Upper.R",
+    "Open",
+    "Lower.L",
+    "Lower.R"
+  ],
+  "images": [
+    [
+      "Serena • Woven Light",
+      "5227b061b02e0ca9631a794144f71dfe20f023c419adf726f2a0241e143e4eca",
+      1338986,
+      2048,
+      2048
+    ],
+    [
+      "B • Star lagoon",
+      "e4d08f04d91dba8e6067300b686bfeeaa0baa3648bd71461cc5dd952eee1d44b",
+      196829,
+      512,
+      512
+    ],
+    [
+      "B • Sclera",
+      "3dc66b2dd769e1c71526122e26b2fed638db578564bc02249a354d07f6a48823",
+      3648,
+      256,
+      256
+    ],
+    [
+      "Anthelix • baked",
+      "15dee5f4d9f7de4ba8a9c525bba3646bd796fc5adbc103adb4c7228d963c43c2",
+      32877,
+      256,
+      256
+    ],
+    [
+      "B • Apricot",
+      "e330bac83843d5801c48437a1cfd017718e495bbd8844ee6fb1fe7e546b3711c",
+      148519,
+      1024,
+      1024
+    ]
+  ],
+  "actions": [
+    "Grip",
+    "Relax",
+    "run",
+    "strike01"
+  ],
+  "warningCodes": [
+    "NODE_SKINNED_MESH_NON_ROOT"
+  ]
+}
